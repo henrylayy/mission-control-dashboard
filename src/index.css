@@ -1,0 +1,14 @@
+:root {
+  --bg-gradient: linear-gradient(#1E1A17, #685B50);
+  --text-color: #1a1a1a;
+  --primary-color: #3b82f6;
+  --font-main: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+body {
+  background: var(--bg-gradient);
+  color: var(--text-color);
+  font-family: var(--font-main);
+  line-height: 1.5;
+  min-height: 100vh;
+}

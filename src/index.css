@@ -1,0 +1,23 @@
+@import url('https://rsms.me/inter/inter.css');
+
+:root {
+  --bg-colour: #1E1A17;
+  --text-colour: #ffffff;
+  --primary-colour: #3b82f6;
+  --font-main: Inter, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-feature-settings: 'liga' 1, 'calt' 1;
+}
+
+@supports (font-variation-settings: normal) {
+  :root {
+    --font-main: InterVariable, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+}
+
+body {
+  background: var(--bg-colour);
+  color: var(--text-colour);
+  font-family: var(--font-main);
+  line-height: 1.5;
+  min-height: 100vh;
+}

@@ -1,0 +1,75 @@
+/* NOTE : to add transitions + fill of button boxes when associated pages have been created */
+
+.pageHeader {
+  background-color: #3A312A;
+  width: 100%;
+  height: 60px;
+  margin-bottom: 10px;
+  position: sticky;
+  top: 0;
+  font-family: var(--font-main);
+
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+}
+
+.pageHeaderTitle {
+  color: #ffffff;
+  font-size: medium;
+  font-weight: bold;
+  padding-left: 20px;
+}
+
+.pageHeaderIcon {
+  justify-self: right;
+  padding-right: 20px;
+  width: 50px;
+  height: auto;
+}
+
+.pageHeaderButtonGroup {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  padding-left: 10px;
+  padding-right: 10px;
+}
+
+.pageHeaderDashboardButton:hover,
+.pageHeaderMessageButton:hover {
+  border-color: #B5AA9E;
+  border-width: 2px;
+}
+
+/* Dashboard button icon elements */
+.pageHeaderDashboardButton,
+.pageHeaderMessageButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #3A312A;
+  color: #ffffff;
+  font-size: small;
+  font-weight: bold;
+  width: 115px;
+  height: 35px;
+  border: 1px solid #A09487;
+  border-color: #A09487;
+  border-radius: 7.5px;
+  padding: 5px 10px;
+  transition: background-color 0.15s, color 0.15s, border-color 0.15s;
+}
+
+.dashboardButtonIcon {
+  width: 16px;
+  height: 16px;
+  padding-right: 5px;
+}
+
+.messageButtonIcon {
+  width: 18px;
+  height: 18px;
+  padding-right: 5px;
+}

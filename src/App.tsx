@@ -1,3 +1,4 @@
+import { PageHeader } from "./components/pageHeader/PageHeader";
 import { SummaryRow } from "./components/summary/SummaryRow";
 
 function App() {
@@ -9,7 +10,10 @@ function App() {
   ];
 
   return (
-    <SummaryRow cards={testCards}/>
+    <main>
+      <PageHeader/>
+      <SummaryRow cards={testCards}/>
+    </main>
   );
 }
 

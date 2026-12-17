@@ -4,12 +4,13 @@
   border-color: #3A312A;
   border-width: 1px;
   border-radius: 20px;
-  height: 100px;
-  width: 250px;
+  height: auto;
+  width: auto;
   padding: 20px 25px;
   font-family: var(--font-main);
 
   display: flex;
+  flex: 1;
   flex-direction: column;
   justify-content: space-between;
   align-items: flex-start;

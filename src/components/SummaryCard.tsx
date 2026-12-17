@@ -2,7 +2,7 @@
 
 import "./SummaryCard.css";
 
-type SummaryCardComp = {
+export type SummaryCardComp = {
   label: string,
   value: string | number,
   desc: string

@@ -1,12 +1,14 @@
 // Summary Card of dashboard
 
+import "./SummaryCard.css";
+
 type SummaryCardComp = {
   label: string,
   value: string | number,
   desc: string
 }
 
-function SummaryCard({ label, value, desc } : SummaryCardComp) {
+export function SummaryCard({ label, value, desc } : SummaryCardComp) {
   return (
     <div className="summaryCard">
       <div className="summaryCardLabel">{label}</div>

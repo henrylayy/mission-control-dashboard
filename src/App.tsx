@@ -12,7 +12,6 @@ function App() {
     latestUpdate: 2
   }
 
-
   const testCards = [
     { label: "Overall Status", value: "SAFE", desc: "3 issues require attention" },
     { label: "Active Alerts", value: 3, desc: "3 active alerts" },

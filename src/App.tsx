@@ -1,5 +1,6 @@
 import { PageHeader } from "./components/pageHeader/PageHeader";
 import { SummaryRow } from "./components/summary/SummaryRow";
+import { BatteryCard } from "./components/health/BatteryCard";
 
 function App() {
   const testCards = [
@@ -13,6 +14,7 @@ function App() {
     <main>
       <PageHeader/>
       <SummaryRow cards={testCards}/>
+      <BatteryCard/>
     </main>
   );
 }

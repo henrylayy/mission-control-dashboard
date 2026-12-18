@@ -26,9 +26,11 @@
   color: #DCD5CD;
   font-size: xx-large;
   font-weight: bold;
+  margin: 0;
 }
 
 .summaryCardDesc {
   color: #A89F96;
   font-size: medium;
+  margin: 0;
 }

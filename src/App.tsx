@@ -4,6 +4,7 @@ import { BatteryCard } from "./components/health/BatteryCard";
 import { TemperatureCard } from "./components/health/TemperatureCard";
 import { LatencyCard } from "./components/health/LatencyCard";
 import { SignalCard } from "./components/health/SignalCard";
+import { HealthRow } from "./components/health/HealthRow";
 
 function App() {
   const testCards = [
@@ -17,10 +18,7 @@ function App() {
     <main>
       <PageHeader/>
       <SummaryRow cards={testCards}/>
-      <BatteryCard/>
-      <TemperatureCard/>
-      <LatencyCard/>
-      <SignalCard/>
+      <HealthRow/>
     </main>
   );
 }

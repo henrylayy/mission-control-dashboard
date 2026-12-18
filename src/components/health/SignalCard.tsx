@@ -10,7 +10,7 @@ export function SignalCard() {
 
       <div className="signalStat">
         <strong>7</strong>
-        <span>/10</span>
+        <span>/ 10</span>
       </div>
 
 

@@ -31,6 +31,7 @@
 }
 
 .temperatureStat {
+  color: #DCD5CD;
   display: flex;
   justify-content: center;
   align-items: baseline;
@@ -42,6 +43,7 @@
 }
 
 .temperatureStat span {
+  opacity: 0.5;
   font-size: 15px;
   padding-left: 5px;
 }

@@ -1,3 +1,4 @@
+import { HealthCard } from "../HealthCard";
 import "./LatencyCard.css";
 
 export type LatencyCardComp = {
@@ -8,17 +9,11 @@ export type LatencyCardComp = {
 export function LatencyCard({ latencyTime } : LatencyCardComp) {
   // to determine units of latency
   return (
-    <div className="latencyCard">
-      <div className="header">
-          <h1>Latency</h1>
-          <p>NORMAL</p>
-      </div>
-
+    <HealthCard title="Latency" status="NORMAL">
       <div className="latencyStat">
-          <strong>{latencyTime}</strong>
-          <span>ms</span>
+        <strong>{latencyTime}</strong>
+        <span>ms</span>
       </div>
-
-    </div>
+    </HealthCard>
   )
 }

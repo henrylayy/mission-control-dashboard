@@ -2,6 +2,7 @@ import { PageHeader } from "./components/pageHeader/PageHeader";
 import { SummaryRow } from "./components/summary/SummaryRow";
 import { BatteryCard } from "./components/health/BatteryCard";
 import { TemperatureCard } from "./components/health/TemperatureCard";
+import { LatencyCard } from "./components/health/LatencyCard";
 
 function App() {
   const testCards = [
@@ -17,6 +18,7 @@ function App() {
       <SummaryRow cards={testCards}/>
       <BatteryCard/>
       <TemperatureCard/>
+      <LatencyCard/>
     </main>
   );
 }

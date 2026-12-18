@@ -1,9 +1,5 @@
 import { PageHeader } from "./components/pageHeader/PageHeader";
 import { SummaryRow } from "./components/summary/SummaryRow";
-import { BatteryCard } from "./components/health/BatteryCard";
-import { TemperatureCard } from "./components/health/TemperatureCard";
-import { LatencyCard } from "./components/health/LatencyCard";
-import { SignalCard } from "./components/health/SignalCard";
 import { HealthRow } from "./components/health/HealthRow";
 
 function App() {

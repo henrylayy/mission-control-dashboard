@@ -4,7 +4,7 @@ export function BatteryCard() {
   return (
     <div className="batteryCard">
       <div className="header">
-        <h1>Battery Status</h1>
+        <h1>BATTERY STATUS</h1>
         <p>CHARGED</p>
       </div>
 

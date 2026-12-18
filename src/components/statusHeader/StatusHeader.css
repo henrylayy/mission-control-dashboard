@@ -1,0 +1,78 @@
+.statusHeader {
+  font-family: var(--font-main);
+  padding-bottom: 10px;
+}
+
+.statusHeaderTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-sizing: border-box;
+  width: 100%;
+  padding-left: 15px;
+  padding-right: 15px;
+  margin-top: 10px;
+}
+
+.statusHeaderTitle {
+  color: #CFC6BA;
+  font-size: 28px;
+  font-weight: 700;
+  margin: 0;
+}
+
+.statusHeaderState {
+  background-color: #2B2520;
+  border-style: solid;
+  border-color: #3A312A;
+  border-width: 1px;
+  border-radius: 20px;
+  padding: 2.5px 10px;
+  font-size: 15px;
+  font-weight: 550;
+
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.statusHeaderCircle {
+  width: 10px;
+  height: 10px;
+  background-color: #87AE73;
+  border-radius: 50%;
+  display: block;
+  flex-shrink: 0;
+}
+
+.statusHeaderBot {
+  color: #A89F96;
+  display: flex;
+  flex-direction: row;
+  align-self: flex-start;
+  align-items: center; 
+  margin-right: auto;
+  padding-left: 15px;
+  padding-right: 15px;
+  gap: 7.5px;
+  margin-top: 1px;
+  margin-bottom: 10px;
+}
+
+.statusHeader p {
+  margin: 0;
+  font-size: smaller;
+}
+
+.statusHeaderBot .p1 {
+  font-weight: 600;
+}
+
+.statusHeaderBot .p2 {
+  color: #ffffff;
+  font-weight: bolder;
+  background: #87AE73;
+  padding: 3px 5px;
+  border-radius: 5px;
+  line-height: 1;
+}

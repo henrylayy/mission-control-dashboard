@@ -1,0 +1,79 @@
+.signalCard {
+  background-color: #2B2520;
+  border-style: solid;
+  border-color: #3A312A;
+  border-width: 1px;
+  border-radius: 20px;
+  height: auto;
+  width: auto;
+  padding: 20px 25px;
+  font-family: var(--font-main);
+
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 40px;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  margin-bottom: -5px;
+}
+
+.header h1 {
+  font-size: 16px;
+  color: #A89F96;
+  font-weight: 500;
+}
+
+.signalStat {
+  color: #DCD5CD;
+  display: flex;
+  justify-content: center;
+  align-items: baseline;
+  margin-bottom: 10px;
+}
+
+.signalStat strong {
+  font-size: 55px;
+  font-weight: bold;
+}
+
+.signalStat span {
+  opacity: 0.5;
+  font-size: 15px;
+  padding-left: 5px;
+}
+
+.segmented-bar {
+  display: flex;
+  gap: 6px;
+  width: 100%;
+  max-width: 400px;
+  height: 12px;
+}
+
+.segment {
+  flex: 1;
+  background-color: #e2e8f0;
+  border-radius: 10px;
+  transition: background-color 0.3s ease;
+}
+
+.segmented-bar[data-progress="1"] .segment:nth-child(-n+1),
+.segmented-bar[data-progress="2"] .segment:nth-child(-n+2),
+.segmented-bar[data-progress="3"] .segment:nth-child(-n+3),
+.segmented-bar[data-progress="4"] .segment:nth-child(-n+4),
+.segmented-bar[data-progress="5"] .segment:nth-child(-n+5),
+.segmented-bar[data-progress="6"] .segment:nth-child(-n+6),
+.segmented-bar[data-progress="7"] .segment:nth-child(-n+7),
+.segmented-bar[data-progress="8"] .segment:nth-child(-n+8),
+.segmented-bar[data-progress="9"] .segment:nth-child(-n+9),
+.segmented-bar[data-progress="10"] .segment:nth-child(-n+10) {
+  background-color: #87AE73;
+}

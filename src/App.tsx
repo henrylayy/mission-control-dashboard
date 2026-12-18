@@ -1,5 +1,6 @@
 import { PageHeader } from "./components/pageHeader/PageHeader";
 import { SummaryRow } from "./components/summary/SummaryRow";
+import { HealthRow } from "./components/health/HealthRow";
 
 function App() {
   const testCards = [
@@ -9,10 +10,19 @@ function App() {
     { label: "Data State", value: "FRESH", desc: "Current dashboard information is up-to-date" },
   ];
 
+  const testTelemetry = {
+    charging: false,
+    batteryPercent: 67,
+    temperatureDeg: 21,
+    latencyTime: 420,
+    signalTime: 7
+  }
+
   return (
     <main>
       <PageHeader/>
       <SummaryRow cards={testCards}/>
+      <HealthRow telemetry={testTelemetry}/>
     </main>
   );
 }

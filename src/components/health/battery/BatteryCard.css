@@ -1,0 +1,90 @@
+.batteryCard {
+  background-color: #2B2520;
+  border-style: solid;
+  border-color: #3A312A;
+  border-width: 1px;
+  border-radius: 20px;
+  height: auto;
+  width: auto;
+  padding: 20px 25px;
+  font-family: var(--font-main);
+
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 40px;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  margin-bottom: 30px;
+}
+
+.header h1 {
+  font-size: 16px;
+  color: #A89F96;
+  font-weight: 500;
+}
+
+.header p {
+  font-size: 10px;
+  font-weight: 600;
+  background: #87AE73;
+  padding: 6px 8px;
+  border-radius: 4px;
+}
+
+.progressWrapper {
+  width: 200px;
+  height: 100px;
+  position: relative;
+  overflow: hidden;
+  margin: 0 auto;
+}
+
+.bg {
+  width: 200px;
+  height: 100px;
+  background-color: #eee;
+  border-radius: 999px 999px 0 0;
+  position: absolute;
+  top: 0;
+  bottom: 0;
+}
+
+.progress {
+  width: 200px;
+  height: 100px;
+  background-color: #87AE73;
+  border-radius: 0 0 999px 999px;
+  position: absolute;
+  top: 100%;
+  bottom: 0;
+  transform: rotate(calc(67 / 100 * 180deg));
+  transform-origin: center top;
+}
+
+.circle {
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  background: #2B2520;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: -80px;
+}
+
+.data {
+  color: #DCD5CD;
+  position: absolute;
+  left: 50%;
+  bottom: -15px;
+  transform: translateX(-50%);
+  z-index: 1;
+}

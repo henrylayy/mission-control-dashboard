@@ -1,9 +1,9 @@
 import "./HealthRow.css"
 
-import { BatteryCard } from "./BatteryCard";
-import { LatencyCard } from "./LatencyCard";
-import { SignalCard } from "./SignalCard";
-import { TemperatureCard } from "./TemperatureCard";
+import { BatteryCard } from "./battery/BatteryCard";
+import { LatencyCard } from "./latency/LatencyCard";
+import { SignalCard } from "./signal/SignalCard";
+import { TemperatureCard } from "./temperature/TemperatureCard";
 
 export function HealthRow() {
   return (

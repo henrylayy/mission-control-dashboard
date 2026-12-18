@@ -1,8 +1,18 @@
 import { PageHeader } from "./components/pageHeader/PageHeader";
+import { StatusHeader } from "./components/statusHeader/StatusHeader";
 import { SummaryRow } from "./components/summary/SummaryRow";
 import { HealthRow } from "./components/health/HealthRow";
 
 function App() {
+  const testStatusHeaderComp = {
+    satelliteName: "SIGMA",
+    satelliteState: "ACTIVE",
+    satcatID: 67420,
+    beaconName: "TUNG",
+    latestUpdate: 2
+  }
+
+
   const testCards = [
     { label: "Overall Status", value: "SAFE", desc: "3 issues require attention" },
     { label: "Active Alerts", value: 3, desc: "3 active alerts" },
@@ -21,6 +31,7 @@ function App() {
   return (
     <main>
       <PageHeader/>
+      <StatusHeader {...testStatusHeaderComp} />
       <SummaryRow cards={testCards}/>
       <HealthRow telemetry={testTelemetry}/>
     </main>

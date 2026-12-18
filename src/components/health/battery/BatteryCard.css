@@ -65,7 +65,7 @@
   position: absolute;
   top: 100%;
   bottom: 0;
-  transform: rotate(calc(69 / 100 * 180deg));
+  transform: rotate(calc(67 / 100 * 180deg));
   transform-origin: center top;
 }
 

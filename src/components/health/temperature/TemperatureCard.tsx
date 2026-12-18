@@ -1,6 +1,11 @@
 import "./TemperatureCard.css";
 
-export function TemperatureCard() {
+export type TemperatureCardComp = {
+  temperatureDeg: number
+}
+
+// TO ADD : logic for temperature state
+export function TemperatureCard({ temperatureDeg } : TemperatureCardComp) {
   return (
     <div className="temperatureCard">
       <div className="header">
@@ -9,7 +14,7 @@ export function TemperatureCard() {
       </div>
 
       <div className="temperatureStat">
-          <strong>00.00</strong>
+          <strong>{temperatureDeg}</strong>
           <span>°C</span>
       </div>
 

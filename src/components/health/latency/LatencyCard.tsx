@@ -1,6 +1,11 @@
 import "./LatencyCard.css";
 
-export function LatencyCard() {
+export type LatencyCardComp = {
+  latencyTime: number
+}
+
+// TO ADD : logic for latency state
+export function LatencyCard({ latencyTime } : LatencyCardComp) {
   // to determine units of latency
   return (
     <div className="latencyCard">
@@ -10,7 +15,7 @@ export function LatencyCard() {
       </div>
 
       <div className="latencyStat">
-          <strong>000</strong>
+          <strong>{latencyTime}</strong>
           <span>ms</span>
       </div>
 

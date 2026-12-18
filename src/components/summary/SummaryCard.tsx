@@ -11,9 +11,9 @@ export type SummaryCardComp = {
 export function SummaryCard({ label, value, desc } : SummaryCardComp) {
   return (
     <div className="summaryCard">
-      <div className="summaryCardLabel">{label}</div>
+      <h1 className="summaryCardLabel">{label}</h1>
       <div className="summaryCardValue">{value}</div>
-      <div className="summaryCardDesc">{desc}</div>
+      <p className="summaryCardDesc">{desc}</p>
     </div>
   );
 }

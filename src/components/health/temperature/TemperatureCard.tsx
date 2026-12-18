@@ -1,3 +1,4 @@
+import { HealthCard } from "../HealthCard";
 import "./TemperatureCard.css";
 
 export type TemperatureCardComp = {
@@ -7,17 +8,12 @@ export type TemperatureCardComp = {
 // TO ADD : logic for temperature state
 export function TemperatureCard({ temperatureDeg } : TemperatureCardComp) {
   return (
-    <div className="temperatureCard">
-      <div className="header">
-          <h1>Temperature</h1>
-          <p>NORMAL</p>
-      </div>
-
+    <HealthCard title="Temperature" status="NORMAL">
       <div className="temperatureStat">
           <strong>{temperatureDeg}</strong>
           <span>°C</span>
       </div>
 
-    </div>
+    </HealthCard>
   )
 }

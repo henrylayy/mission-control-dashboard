@@ -26,6 +26,7 @@ export type AttitudeCardComp = {
 
 export function AttitudeCard({ acceleration, rotation, orientation, precision, firmware, crc_state } : AttitudeCardComp
 ) {
+  // TO ADD : box case RED for unverified
   let crc_verified = "UNVERFIED"
   if (crc_state) {
     crc_verified = "VERIFIED"

@@ -26,12 +26,19 @@
 .attitudeCardRow .p1 {
   color: #A89F96;
   margin: 0;
+  padding-right: 10px;
 }
 
-.attitudeCardRow .p2,
+.attitudeCardRow .p2 {
+  color: #DCD5CD;
+  margin: 0;
+  padding-left: 10px;
+}
+
 .attitudeCardRow .p3 {
   color: #DCD5CD;
   margin: 0;
+  padding-left: 10px;
 }
 
 .attitudeCardRow .verifyBox {

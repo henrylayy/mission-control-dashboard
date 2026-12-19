@@ -26,9 +26,11 @@
 .coordinateCardRow .p1 {
   color: #A89F96;
   margin: 0;
+  padding-right: 10px;
 }
 
 .coordinateCardRow .p2 {
   color: #DCD5CD;
   margin: 0;
+  padding-right: 10px;
 }

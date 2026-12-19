@@ -1,7 +1,7 @@
 import "./CoordinateCard.css";
 
 // TO DO : change 'timestamp' to correct type DD/MM/YYYY
-type CoordinateCardComp = {
+export type CoordinateCardComp = {
   latitude: number,
   longitude: number,
   altitude: number,

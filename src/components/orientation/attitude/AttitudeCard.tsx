@@ -1,6 +1,6 @@
 import "./AttitudeCard.css";
 
-type attitudeCardComp = {
+export type AttitudeCardComp = {
   acceleration: {
     x: number,
     y: number,
@@ -24,7 +24,7 @@ type attitudeCardComp = {
   crc_state: boolean
 }
 
-export function AttitudeCard({ acceleration, rotation, orientation, precision, firmware, crc_state } : attitudeCardComp
+export function AttitudeCard({ acceleration, rotation, orientation, precision, firmware, crc_state } : AttitudeCardComp
 ) {
   let crc_verified = "UNVERFIED"
   if (crc_state) {

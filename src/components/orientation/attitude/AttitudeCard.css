@@ -10,6 +10,12 @@
   font-family: var(--font-main);
 }
 
+.attitudeCard h1 {
+  color: #A89F96;
+  font-size: medium;
+  margin: 0;
+}
+
 .attitudeCardRow {
   display: flex;
   justify-content: space-between;
@@ -19,10 +25,13 @@
 
 .attitudeCardRow .p1 {
   color: #A89F96;
+  margin: 0;
 }
 
-.attitudeCardRow .p2 .p3 {
+.attitudeCardRow .p2,
+.attitudeCardRow .p3 {
   color: #DCD5CD;
+  margin: 0;
 }
 
 .attitudeCardRow .verifyBox {
@@ -31,4 +40,5 @@
   background: #87AE73;
   padding: 6px 8px;
   border-radius: 4px;
+  margin: 0;
 }

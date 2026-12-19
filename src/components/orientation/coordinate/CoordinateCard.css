@@ -10,6 +10,12 @@
   font-family: var(--font-main);
 }
 
+.coordinateCard h1 {
+  color: #A89F96;
+  font-size: medium;
+  margin: 0;
+}
+
 .coordinateCardRow {
   display: flex;
   justify-content: space-between;
@@ -19,8 +25,10 @@
 
 .coordinateCardRow .p1 {
   color: #A89F96;
+  margin: 0;
 }
 
 .coordinateCardRow .p2 {
   color: #DCD5CD;
+  margin: 0;
 }

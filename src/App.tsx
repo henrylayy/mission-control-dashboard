@@ -2,8 +2,6 @@ import { PageHeader } from "./components/pageHeader/PageHeader";
 import { StatusHeader } from "./components/statusHeader/StatusHeader";
 import { SummaryRow } from "./components/summary/SummaryRow";
 import { HealthRow } from "./components/health/HealthRow";
-import { CoordinateCard } from "./components/orientation/coordinate/CoordinateCard";
-import { AttitudeCard } from "./components/orientation/attitude/AttitudeCard";
 import { OrientationRow } from "./components/orientation/OrientationRow";
 
 function App() {

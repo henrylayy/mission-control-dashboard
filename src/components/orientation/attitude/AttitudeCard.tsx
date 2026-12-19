@@ -1,0 +1,67 @@
+import "./AttitudeCard.css";
+
+type attitudeCardComp = {
+  acceleration: {
+    x: number,
+    y: number,
+    z: number
+  },
+  rotation: {
+    x: number,
+    y: number,
+    z: number
+  },
+  orientation: {
+    x: number,
+    y: number
+  },
+  precision: {
+    acceleration: number,
+    rotation: number,
+    orientation: number
+  },
+  firmware: string,
+  crc_state: boolean
+}
+
+export function AttitudeCard({ acceleration, rotation, orientation, precision, firmware, crc_state } : attitudeCardComp
+) {
+  let crc_verified = "UNVERFIED"
+  if (crc_state) {
+    crc_verified = "VERIFIED"
+  }
+
+  return (
+    <div className="attitudeCard">
+      <h1>Attitude</h1>
+      <hr/>
+      <div className="attitudeCardRow">
+        <p className="p1">Acceleration X/Y/Z (g)</p>
+        <p className="p2">{acceleration.x} / {acceleration.y} / {acceleration.z} </p>
+        <p className="p3">± {precision.acceleration}</p>
+      </div>
+      <hr/>
+      <div className="attitudeCardRow">
+        <p className="p1">Rotation X/Y/Z (DPS)</p>
+        <p className="p2">{rotation.x} / {rotation.y} / {rotation.z}</p>
+        <p className="p3">± {precision.rotation}</p>
+      </div>
+      <hr/>
+      <div className="attitudeCardRow">
+        <p className="p1">Orientation X/Y (°)</p>
+        <p className="p2">{orientation.x} / {orientation.y}</p>
+        <p className="p3">± {precision.orientation}</p>
+      </div>
+      <hr/>
+      <div className="attitudeCardRow">
+        <p className="p1">Firmware Version</p>
+        <p className="p2">{firmware}</p>
+      </div>
+      <hr/>
+      <div className="attitudeCardRow">
+        <p className="p1">CRC Status</p>
+        <p className="verifyBox">{crc_verified}</p>
+      </div>
+    </div>
+  );
+}

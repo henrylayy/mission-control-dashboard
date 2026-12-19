@@ -1,0 +1,26 @@
+.coordinateCard {
+  background-color: #2B2520;
+  border-style: solid;
+  border-color: #3A312A;
+  border-width: 1px;
+  border-radius: 20px;
+  height: auto;
+  width: auto;
+  padding: 20px 25px;
+  font-family: var(--font-main);
+}
+
+.coordinateCardRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+
+.coordinateCardRow .p1 {
+  color: #A89F96;
+}
+
+.coordinateCardRow .p2 {
+  color: #DCD5CD;
+}

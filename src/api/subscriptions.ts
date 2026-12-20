@@ -18,13 +18,20 @@ const WATCH_NEW_TELEMETRY = `
       battery_remaining
       battery_charging
       imu_acc_x
+      imu_acc_y
       imu_acc_z
       imu_rot_x
+      imu_rot_y
       imu_rot_z
       orientation_x
       orientation_y
+      location_precision 
+      imu_acc_precision
+      imu_rot_precision
+      orientation_precision
       latency
       firmware_version
+      crc_verified
     }
   }
 `;

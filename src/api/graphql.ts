@@ -1,7 +1,7 @@
 import { createClient } from "graphql-ws";
 
 // For GraphQL queries + mutations
-export async function gqlFetch(token: string, query: string, variables?: Record<string, unknown>) {
+export async function gqlFetch<T>(token: string, query: string, variables?: Record<string, unknown>) : Promise<T> {
   const url = import.meta.env.VITE_GRAPHQL_URL
 
   const response = await fetch(url, {
@@ -34,7 +34,7 @@ export function gqlSubscribe(
   variables?: Record<string, unknown>
 ) {
   const client = createClient({
-    url: import.meta.env.VITE_GRAPHQL_URL.replace("https", "ws"),
+    url: import.meta.env.VITE_GRAPHQL_URL.replace("https", "wss"),
     connectionParams: {
       headers: {
         "Content-type": "application/json",
@@ -58,5 +58,6 @@ export function gqlSubscribe(
 
   return () => {
     subscription.return?.();
+    client.dispose();
   };
 }

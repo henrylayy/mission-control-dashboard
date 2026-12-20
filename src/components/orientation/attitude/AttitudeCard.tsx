@@ -50,7 +50,7 @@ export function AttitudeCard({ acceleration, rotation, orientation, precision, f
       <hr/>
       <div className="attitudeCardRow">
         <p className="p1">Orientation X/Y (°)</p>
-        <p className="p2">{orientation.x} / {orientation.y}</p>
+        <p className="p2">{orientation.x.toFixed(3)} / {orientation.y.toFixed(3)}</p>
         <p className="p3">± {precision.orientation}</p>
       </div>
       <hr/>

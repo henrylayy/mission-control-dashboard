@@ -5,6 +5,7 @@ import { HealthRow } from "./components/health/HealthRow";
 import { OrientationRow } from "./components/orientation/OrientationRow";
 import { useEffect, useState } from "react";
 import { fetchJWT } from "./api/auth";
+import { subscribeToTelemetry } from "./api/subscriptions";
 
 function App() {
   const testStatusHeaderComp = {
@@ -30,38 +31,60 @@ function App() {
     signalTime: 7
   }
 
-  const testOrientationTelemetry = {
-    coordinate: {
-      latitude: 11.11,
-      longitude: 22.22,
-      altitude: 33.33,
-      precision: 44.44,
-      timestamp: "01/10/2026"
-    }, 
-    attitude: {
-      acceleration: {x: 11.11, y: 22.22, z: 33.33},
-      rotation: {x: 11.11, y: 22.22, z: 33.33},
-      orientation: {x: 11.11, y: 22.22},
-      precision: {acceleration: 9.99, rotation: 9.99, orientation: 9.99},
-      firmware: "1.00.00",
-      crc_state: true
-    }
-  }
-
-  const [ token, setToken ] = useState<string | null>(null);
+  const [telemetry, setTelemetry] = useState<any>(null); 
 
   useEffect(() => {
+    let stop: (() => void) | undefined;
+
     async function load() {
       try {
-        const jwt = await fetchJWT();
-
-      } catch {
-        throw new Error("Authentication failed");
+        const { token } = await fetchJWT();
+        stop = subscribeToTelemetry(token, (data) => {
+          console.log("Telemetry data:", data);
+          setTelemetry(data.beacon_telemetry_message[0]);
+        }
+      );
+      } catch (err) {
+        console.error("Authentication failed:", err);
       }
     }
 
     load();
+    return () => stop?.();
   }, []);
+
+  const orientationTelemetry = {
+    coordinate: {
+      latitude: telemetry?.location_latitude ?? 0,
+      longitude: telemetry?.location_longitude ?? 0,
+      altitude: telemetry?.location_altitude ?? 0,
+      precision: telemetry?.location_precision ?? 0,
+      timestamp: telemetry?.location_timestamp ?? "--"
+    }, 
+    attitude: {
+      acceleration: {
+        x: telemetry?.imu_acc_x ?? 0,
+        y: telemetry?.imu_acc_y ?? 0,
+        z: telemetry?.imu_acc_z ?? 0
+      },
+      rotation: {
+        x: telemetry?.imu_rot_x ?? 0,
+        y: telemetry?.imu_rot_y ?? 0,
+        z: telemetry?.imu_rot_z ?? 0
+      },
+      orientation: {
+        x: telemetry?.orientation_x ?? 0,
+        y: telemetry?.orientation_y ?? 0
+      },
+      precision: {
+        acceleration: telemetry?.imu_acc_precision ?? 0,
+        rotation: telemetry?.imu_rot_precision ?? 0,
+        orientation: telemetry?.orientation_precision ?? 0
+      },
+      firmware: telemetry?.firmware_version || "N/A",
+      crc_state: telemetry?.crc_verified ?? false
+    }
+  };
 
   return (
     <main>
@@ -69,7 +92,7 @@ function App() {
       <StatusHeader {...testStatusHeaderComp} />
       <SummaryRow cards={testCards}/>
       <HealthRow telemetry={testHealthTelemetry}/>
-      <OrientationRow telemetry={testOrientationTelemetry}/>
+      <OrientationRow telemetry={orientationTelemetry}/>
     </main>
   );
 }

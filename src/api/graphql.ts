@@ -26,7 +26,7 @@ export async function gqlFetch(token: string, query: string, variables?: Record<
   return json.data;
 }
 
-// fOR GraphQL Subscriptions
+// For GraphQL subscriptions
 export function gqlSubscribe(
   token: string,
   query: string, 

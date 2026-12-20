@@ -3,6 +3,8 @@ import { StatusHeader } from "./components/statusHeader/StatusHeader";
 import { SummaryRow } from "./components/summary/SummaryRow";
 import { HealthRow } from "./components/health/HealthRow";
 import { OrientationRow } from "./components/orientation/OrientationRow";
+import { useEffect, useState } from "react";
+import { fetchJWT } from "./api/auth";
 
 function App() {
   const testStatusHeaderComp = {
@@ -44,8 +46,22 @@ function App() {
       firmware: "1.00.00",
       crc_state: true
     }
-
   }
+
+  const [ token, setToken ] = useState<string | null>(null);
+
+  useEffect(() => {
+    async function load() {
+      try {
+        const jwt = await fetchJWT();
+
+      } catch {
+        throw new Error("Authentication failed");
+      }
+    }
+
+    load();
+  }, []);
 
   return (
     <main>

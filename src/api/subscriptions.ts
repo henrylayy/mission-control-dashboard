@@ -33,27 +33,3 @@ const WATCH_ORIENTATION_TELEMETRY = `
 export function subscribeToOrientationTelemetry(token: string, onData: (data: any) => void) {
   return gqlSubscribe(token, WATCH_ORIENTATION_TELEMETRY, onData);
 }
-
-// Subscribe to task results
-const WATCH_TASK_RESULTS = `
-  subscription WatchTaskResults($beaconAlias: String!) {
-  task_result(
-    limit: 5
-    order_by: { created_at: desc }
-    where: { task_result_beacon: { alias: { _eq: $beaconAlias } } }
-  ) {
-    uid
-    created_at
-    operation_ID
-    payload_length
-    payload_crc
-    payload
-    error_description
-    task_type
-  }
-}
-`;
-
-export function subscribeToResults(token: string, onData: (data: any) => void, beaconAlias: string,) {
-  return gqlSubscribe(token, WATCH_TASK_RESULTS, onData, { beaconAlias });
-}

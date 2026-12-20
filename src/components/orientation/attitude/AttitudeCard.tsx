@@ -61,7 +61,7 @@ export function AttitudeCard({ acceleration, rotation, orientation, precision, f
       <hr/>
       <div className="attitudeCardRow">
         <p className="p1">CRC Status</p>
-        <p className="verifyBox">{crc_verified}</p>
+        <p className={`verifyBox ${crc_state ? "verified" : "unverified"}`}>{crc_verified}</p>
       </div>
     </div>
   );

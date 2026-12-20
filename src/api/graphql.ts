@@ -1,5 +1,6 @@
+import { createClient } from "graphql-ws";
 
-export async function gql(token: string, query: string, variables?: Record<string, unknown>) {
+export async function gqlFetch(token: string, query: string, variables?: Record<string, unknown>) {
   const url = import.meta.env.VITE_GRAPHQL_URL
 
   const response = await fetch(url, {
@@ -22,4 +23,31 @@ export async function gql(token: string, query: string, variables?: Record<strin
   }
 
   return json.data;
+}
+
+// FOR GQL Subscriptions : 
+
+const client = createClient({
+  url: import.meta.env.VITE_GRAPHQL_URL.replace("https:", "ws")
+});
+
+export async function gqlSubscribe(
+  query: string, 
+  onData: (data: any) => void,
+  variables?: Record<string, unknown>
+) {
+  const subscription = client.iterate({
+    query,
+    variables,
+  });
+
+  for await (const event of subscription) {
+    if (event.data) {
+      onData(event.data);
+    }
+  }
+
+  return () => {
+    subscription.return?.();
+  };
 }

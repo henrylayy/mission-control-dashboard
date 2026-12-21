@@ -36,7 +36,7 @@ export function CoordinateCard({ latitude, longitude, altitude, precision, times
       <hr/>
       <div className="coordinateCardRow">
         <p className="p1">Coordinate Acquired</p>
-        <p className="p2">{new Date(timestamp).toLocaleString()}</p>
+        <p className="p2">{new Date(timestamp).toLocaleString("en-AU")}</p>
       </div>
     </div>
   );

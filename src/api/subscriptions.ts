@@ -33,3 +33,21 @@ const WATCH_ORIENTATION_TELEMETRY = `
 export function subscribeToOrientationTelemetry(token: string, onData: (data: any) => void) {
   return gqlSubscribe(token, WATCH_ORIENTATION_TELEMETRY, onData);
 }
+
+const WATCH_BEACON_TELEMETRY = `
+  subscription WatchStatusTelemetry {
+    beacon(
+      where: { uid: { _eq: "985141ba-f0f6-44bd-81ff-31a91fdf1925" } }
+    ) {
+      alias
+      status
+      last_seen_at
+      updated_at
+    }
+  }
+`;
+
+export function subscribeToBeaconTelemetry(token: string, onData: (data: any) => void) {
+  return gqlSubscribe(token, WATCH_BEACON_TELEMETRY, onData);
+}
+

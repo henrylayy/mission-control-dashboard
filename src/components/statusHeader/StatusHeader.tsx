@@ -2,15 +2,14 @@ import "./StatusHeader.css";
 
 // TO ADD : API time + variable
 type StatusHeaderComp = {
-  satelliteName: string,
-  satelliteState: string,
-  satcatID: number,
   beaconName: string,
+  beaconState: string,
+  lastSeenAt: string,
   latestUpdate: number
 }
 
 // TO ADD : logic to find time difference for 'latestUpdate' + determining if mins/sec
-export function StatusHeader({ satelliteName, satelliteState, satcatID, beaconName, latestUpdate } : StatusHeaderComp) {
+export function StatusHeader({ beaconName, beaconState, lastSeenAt, latestUpdate } : StatusHeaderComp) {
   return (
     <div className="statusHeader">
       <div className="statusHeaderTop">
@@ -22,10 +21,10 @@ export function StatusHeader({ satelliteName, satelliteState, satcatID, beaconNa
       </div>
 
       <div className="statusHeaderBot">
-        <p className="p1">Satellite: {satelliteName}</p>
-        <p className="p2">{satelliteState}</p>
+        <p className="p1">Beacon: {beaconName}</p>
+        <p className="p2">{beaconState.toUpperCase()}</p>
         <p className="p3">
-          SATCAT ID: {satcatID} · Beacon {beaconName} · Last Seen 67/67/6767
+          · Last Seen {new Date(lastSeenAt).toLocaleString("en-AU")}
         </p>
       </div>
     </div>

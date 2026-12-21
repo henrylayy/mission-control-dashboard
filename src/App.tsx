@@ -3,16 +3,10 @@ import { StatusHeader } from "./components/statusHeader/StatusHeader";
 import { SummaryRow } from "./components/summary/SummaryRow";
 import { HealthRow } from "./components/health/HealthRow";
 import { OrientationRow } from "./components/orientation/OrientationRow";
-import { useTelemetry } from "./hooks/useTelemetry";
+import { useStatusTelemetry, useOrientationTelemetry } from "./hooks/useTelemetry";
 
 function App() {
-  const testStatusHeaderComp = {
-    satelliteName: "SIGMA",
-    satelliteState: "ACTIVE",
-    satcatID: 67420,
-    beaconName: "TUNG",
-    latestUpdate: 2
-  }
+  const statusTelemetry = useStatusTelemetry();
 
   const testCards = [
     { label: "Overall Status", value: "SAFE", desc: "3 issues require attention" },
@@ -29,12 +23,12 @@ function App() {
     signalTime: 7
   }
 
-  const orientationTelemetry = useTelemetry();
+  const orientationTelemetry = useOrientationTelemetry();
 
   return (
     <main>
       <PageHeader/>
-      <StatusHeader {...testStatusHeaderComp} />
+      <StatusHeader {...statusTelemetry} />
       <SummaryRow cards={testCards}/>
       <HealthRow telemetry={testHealthTelemetry}/>
       <OrientationRow telemetry={orientationTelemetry}/>

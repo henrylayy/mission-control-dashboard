@@ -1,9 +1,60 @@
 import { useEffect, useState } from "react";
 import { fetchJWT } from "../api/auth";
-import { subscribeToOrientationTelemetry } from "../api/subscriptions";
+import { subscribeToBeaconTelemetry, subscribeToOrientationTelemetry } from "../api/subscriptions";
+
+// TO FIX : all any types
+export function useStatusTelemetry() {
+  const [telemetry, setTelemetry] = useState<any>(null);
+
+  useEffect(() => {
+    let stop: (() => void) | undefined;
+    let cancelled = false;
+
+    async function load() {
+      // Token authentication
+      let token: string;
+      try {
+        ({ token } = await fetchJWT());
+      } catch (err) {
+        if (!cancelled) {
+          console.error("Authentication failed:", err);
+        }
+        return;
+      }
+      if (cancelled) return;
+
+      try {
+        stop = subscribeToBeaconTelemetry(token, (data) => {
+          console.log("Beacon Telemetry data:", data);
+          setTelemetry(data.beacon[0]);
+        });
+      } catch (err) {
+        if (!cancelled) {
+          console.error("Beacon telemetry subscription failed:", err);
+        }
+      }
+    }
+    
+    load();
+
+    return () => {
+      cancelled = true;
+      stop?.();
+    };
+  }, []);
+
+  const statusTelemetry = {
+    beaconName: telemetry?.alias ?? "N/A",
+    beaconState: telemetry?.status ?? "INVALID",
+    lastSeenAt: telemetry?.last_seen_at ?? "--",
+    latestUpdate: telemetry?.updated_at ?? "--",
+  };
+
+  return statusTelemetry;
+}
 
 // To replace type <any> with telemetry later
-export function useTelemetry() {
+export function useOrientationTelemetry() {
   const [telemetry, setTelemetry] = useState<any>(null);
 
   useEffect(() => {
@@ -16,7 +67,7 @@ export function useTelemetry() {
         if (cancelled) return;
         
         stop = subscribeToOrientationTelemetry(token, (data) => {
-          console.log("Telemetry data:", data);
+          console.log("Orientation Telemetry data:", data);
           setTelemetry(data.beacon_telemetry_message[0]);
         }
       );
@@ -70,4 +121,3 @@ export function useTelemetry() {
 
   return orientationTelemetry;
 }
-

@@ -3,7 +3,7 @@ import { StatusHeader } from "./components/statusHeader/StatusHeader";
 import { SummaryRow } from "./components/summary/SummaryRow";
 import { HealthRow } from "./components/health/HealthRow";
 import { OrientationRow } from "./components/orientation/OrientationRow";
-import { useStatusTelemetry, useOrientationTelemetry } from "./hooks/useTelemetry";
+import { useStatusTelemetry, useOrientationTelemetry, useHealthTelemetry } from "./hooks/useTelemetry";
 
 function App() {
   const statusTelemetry = useStatusTelemetry();
@@ -15,13 +15,7 @@ function App() {
     { label: "Data State", value: "FRESH", desc: "Current dashboard information is up-to-date" },
   ];
 
-  const testHealthTelemetry = {
-    charging: false,
-    batteryPercent: 67,
-    temperatureDeg: 21,
-    latencyTime: 420,
-    signalTime: 7
-  }
+  const healthTelemetry = useHealthTelemetry();
 
   const orientationTelemetry = useOrientationTelemetry();
 
@@ -30,7 +24,7 @@ function App() {
       <PageHeader/>
       <StatusHeader {...statusTelemetry} />
       <SummaryRow cards={testCards}/>
-      <HealthRow telemetry={testHealthTelemetry}/>
+      <HealthRow telemetry={healthTelemetry}/>
       <OrientationRow telemetry={orientationTelemetry}/>
     </main>
   );

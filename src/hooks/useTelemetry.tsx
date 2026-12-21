@@ -1,8 +1,10 @@
 import { useEffect, useState } from "react";
 import { fetchJWT } from "../api/auth";
-import { subscribeToBeaconTelemetry, subscribeToOrientationTelemetry } from "../api/subscriptions";
+import { subscribeToStatusTelemetry, subscribeToOrientationTelemetry, subscribeToHealthTelemetry } from "../api/subscriptions";
 
 // TO FIX : all any types
+
+
 export function useStatusTelemetry() {
   const [telemetry, setTelemetry] = useState<any>(null);
 
@@ -24,7 +26,7 @@ export function useStatusTelemetry() {
       if (cancelled) return;
 
       try {
-        stop = subscribeToBeaconTelemetry(token, (data) => {
+        stop = subscribeToStatusTelemetry(token, (data) => {
           console.log("Beacon Telemetry data:", data);
           setTelemetry(data.beacon[0]);
         });
@@ -53,7 +55,6 @@ export function useStatusTelemetry() {
   return statusTelemetry;
 }
 
-// To replace type <any> with telemetry later
 export function useOrientationTelemetry() {
   const [telemetry, setTelemetry] = useState<any>(null);
 
@@ -120,4 +121,47 @@ export function useOrientationTelemetry() {
   };
 
   return orientationTelemetry;
+}
+
+export function useHealthTelemetry() {
+  const [telemetry, setTelemetry] = useState<any>(null);
+
+  useEffect(() => {
+    let stop: (() => void) | undefined;
+    let cancelled = false;
+
+    async function load() {
+      try {
+        const { token } = await fetchJWT();
+        if (cancelled) return;
+        
+        stop = subscribeToHealthTelemetry(token, (data) => {
+          console.log("Health Telemetry data:", data);
+          setTelemetry(data.beacon_telemetry_message[0]);
+        }
+      );
+      } catch (err) {
+        if (!cancelled) {
+          console.error("Authentication failed:", err);
+        }
+      }
+    }
+
+    load();
+
+    return () => {
+      cancelled = true;
+      stop?.();
+    };
+  }, []);
+
+  const healthTelemetry = {
+    charging: telemetry?.battery_charging ?? false,
+    batteryPercent: telemetry?.battery_remaining ?? 0,
+    temperatureDeg: telemetry?.temperature ?? 0,
+    latencyTime: telemetry?.latency ?? 0,
+    signalTime: telemetry?.signal_quality ?? 0
+  };
+
+  return healthTelemetry;
 }

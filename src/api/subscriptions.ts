@@ -47,7 +47,7 @@ const WATCH_STATUS_TELEMETRY = `
   }
 `;
 
-export function subscribeToBeaconTelemetry(token: string, onData: (data: any) => void) {
+export function subscribeToStatusTelemetry(token: string, onData: (data: any) => void) {
   return gqlSubscribe(token, WATCH_STATUS_TELEMETRY, onData);
 }
 
@@ -67,5 +67,9 @@ const WATCH_HEALTH_TELEMETRY = `
   }
 `;
 
+export function subscribeToHealthTelemetry(token: string, onData: (data: any) => void) {
+  return gqlSubscribe(token, WATCH_HEALTH_TELEMETRY, onData);
+}
+ 
 
 

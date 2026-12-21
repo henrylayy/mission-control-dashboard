@@ -4,7 +4,6 @@ import { subscribeToStatusTelemetry, subscribeToOrientationTelemetry, subscribeT
 
 // TO FIX : all any types
 
-
 export function useStatusTelemetry() {
   const [telemetry, setTelemetry] = useState<any>(null);
 

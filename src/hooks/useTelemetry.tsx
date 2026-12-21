@@ -47,8 +47,8 @@ export function useStatusTelemetry() {
   const statusTelemetry = {
     beaconName: telemetry?.alias ?? "N/A",
     beaconState: telemetry?.status ?? "INVALID",
-    lastSeenAt: telemetry?.last_seen_at ?? "--",
-    latestUpdate: telemetry?.updated_at ?? "--",
+    lastSeenAt: telemetry?.last_seen_at ?? null,
+    latestUpdate: telemetry?.updated_at ?? null
   };
 
   return statusTelemetry;

@@ -1,4 +1,4 @@
-import { createClient } from "graphql-ws";
+import { createClient, type Client } from "graphql-ws";
 
 // For GraphQL queries + mutations
 export async function gqlFetch<T>(token: string, query: string, variables?: Record<string, unknown>) : Promise<T> {
@@ -27,21 +27,28 @@ export async function gqlFetch<T>(token: string, query: string, variables?: Reco
 }
 
 // For GraphQL subscriptions
+
+// Enables a singular WebSocket to be used instead of multiple for each subscription
+let client: Client | undefined;
+
 export function gqlSubscribe(
   token: string,
   query: string, 
   onData: (data: any) => void,
   variables?: Record<string, unknown>
 ) {
-  const client = createClient({
-    url: import.meta.env.VITE_GRAPHQL_URL.replace("https", "wss"),
-    connectionParams: {
-      headers: {
-        "Content-type": "application/json",
-        Authorization: `Bearer ${token}`
+  if (!client) {
+    client = createClient({
+      url: import.meta.env.VITE_GRAPHQL_URL.replace("https", "wss"),
+      connectionParams: {
+        headers: {
+          "Content-type": "application/json",
+          Authorization: `Bearer ${token}`
+        }
       }
-    }
-  });
+    });
+
+  }
 
   const subscription = client.iterate({
     query,
@@ -58,6 +65,5 @@ export function gqlSubscribe(
 
   return () => {
     subscription.return?.();
-    client.dispose();
   };
 }

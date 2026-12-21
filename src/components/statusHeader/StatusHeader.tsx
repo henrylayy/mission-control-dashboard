@@ -21,7 +21,7 @@ export function StatusHeader({ beaconName, beaconState, lastSeenAt, latestUpdate
       </div>
 
       <div className="statusHeaderBot">
-        <p className="p1">Beacon: {beaconName}</p>
+        <p className="p1">Beacon: <i>{beaconName}</i></p>
         <p className="p2">{beaconState.toUpperCase()}</p>
         <p className="p3">
           · Last Seen {new Date(lastSeenAt).toLocaleString("en-AU")}

@@ -87,9 +87,9 @@ function formatBeaconState(beaconState: string) : beaconState {
   return possibleStates[beaconState];
 }
 
-// HELPER FUNCTION : 
-function validDateCheck(lastSeenAt: string): boolean {
-  if (lastSeenAt === null) return false;
+// HELPER FUNCTION : checks if date is not null (backend will always provide a string)
+function validDateCheck(lastSeenAt: string | null): boolean {
+  if (!lastSeenAt) return false;
   return true;
 }
 

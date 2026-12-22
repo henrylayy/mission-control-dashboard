@@ -2,7 +2,7 @@ import "./BatteryCard.css";
 
 export type BatteryCardComp = {
   charging: boolean | null,
-  batteryPercent: number
+  batteryPercent: number | null
 }
 
 declare module "react" {
@@ -16,7 +16,7 @@ export function BatteryCard({ batteryPercent } : BatteryCardComp) {
   return (
     <div 
       className="progressWrapper"
-      style={{"--circle-rotation": batteryPercent}}
+      style={{"--circle-rotation": validBatteryPercent(batteryPercent) }}
     >
       <div className="bg"></div>
       <div className="progress"></div>
@@ -27,4 +27,12 @@ export function BatteryCard({ batteryPercent } : BatteryCardComp) {
       </div>
     </div>
   );
+}
+
+function validBatteryPercent(batteryPercent: number | null): number {
+  if (batteryPercent === null) {
+    return 0;
+  } else {
+    return batteryPercent;
+  }
 }

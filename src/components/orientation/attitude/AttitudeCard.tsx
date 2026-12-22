@@ -21,11 +21,12 @@ export type AttitudeCardComp = {
     orientation: number
   },
   firmware: string,
-  crc_state: boolean
+  crc_state: boolean | null
 }
 
 export function AttitudeCard({ acceleration, rotation, orientation, precision, firmware, crc_state } : AttitudeCardComp
 ) {
+
   const formattedCRCState = formatCRCState(crc_state);
 
   return (
@@ -70,7 +71,7 @@ type crcState = {
 }
 
 // Later put into a helper to minimise DRY
-function formatCRCState(crc_state: boolean): crcState {
+function formatCRCState(crc_state: boolean | null): crcState {
   let crc = "unknown";
   if (crc_state === true) {
     crc = "verified";

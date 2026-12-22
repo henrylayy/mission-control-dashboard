@@ -4,8 +4,8 @@ import "./StatusHeader.css";
 type StatusHeaderComp = {
   beaconName: string,
   beaconState: string,
-  lastSeenAt: string,
-  latestUpdate: number
+  lastSeenAt: string | null,
+  latestUpdate: number | null
 }
 
 export function StatusHeader({ beaconName, beaconState, lastSeenAt, latestUpdate } : StatusHeaderComp) {
@@ -18,7 +18,6 @@ export function StatusHeader({ beaconName, beaconState, lastSeenAt, latestUpdate
   }
 
   const formattedBeaconState = formatBeaconState(beaconState);
-  const validSeenDate = validDateCheck(lastSeenAt);
 
   return (
     <div className="statusHeader">
@@ -33,14 +32,14 @@ export function StatusHeader({ beaconName, beaconState, lastSeenAt, latestUpdate
       <div className="statusHeaderBot">
         <p className="p1">Beacon: <i>{beaconName}</i></p>
         <p className={`p2 ${formattedBeaconState.stateColour}`}>{formattedBeaconState.state}</p>
-        <p className="p3">{validSeenDate ? `· Last Seen ${new Date(lastSeenAt).toLocaleString("en-AU")}` : ""}</p>
+        <p className="p3">{lastSeenAt ? `· Last Seen ${new Date(lastSeenAt).toLocaleString("en-AU")}` : ""}</p>
       </div>
     </div>
   );
 }
 
 // HELPER FUNCTION : Calculates time difference of latestUpdate to current time
-function TimeDiffCalc(latestUpdate: number): string {
+function TimeDiffCalc(latestUpdate: number | null): string {
   const [now, setNow] = useState(() => Date.now());
 
   useEffect(() => {
@@ -83,10 +82,4 @@ function formatBeaconState(beaconState: string) : beaconState {
   };
 
   return possibleStates[beaconState];
-}
-
-// HELPER FUNCTION : checks if date is not null (backend will always provide a string)
-function validDateCheck(lastSeenAt: string | null): boolean {
-  if (!lastSeenAt) return false;
-  return true;
 }

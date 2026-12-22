@@ -1,6 +1,6 @@
 import { createClient, type Client } from "graphql-ws";
 
-// For GraphQL queries + mutations
+// FOR GRAPHQL QUERIES + MUTATIONS
 export async function gqlFetch<T>(token: string, query: string, variables?: Record<string, unknown>) : Promise<T> {
   const url = import.meta.env.VITE_GRAPHQL_URL
 
@@ -26,15 +26,16 @@ export async function gqlFetch<T>(token: string, query: string, variables?: Reco
   return json.data;
 }
 
-// For GraphQL subscriptions
+// FOR GRAPHQL SUBSCRIPTIONS
 
 // Enables a singular WebSocket to be used instead of multiple for each subscription
 let client: Client | undefined;
 
-export function gqlSubscribe(
+// Marking 'T = unknown' means it will change variable to what is passed in
+export function gqlSubscribe<T = unknown>(
   token: string,
   query: string, 
-  onData: (data: any) => void,
+  onData: (data: T) => void,
   variables?: Record<string, unknown>
 ) {
   if (!client) {
@@ -47,7 +48,6 @@ export function gqlSubscribe(
         }
       }
     });
-
   }
 
   const subscription = client.iterate({
@@ -58,7 +58,7 @@ export function gqlSubscribe(
   (async () => {
     for await (const event of subscription) {
       if (event.data) {
-        onData(event.data);
+        onData(event.data as T);
       }
     }
   })();

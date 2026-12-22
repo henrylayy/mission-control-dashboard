@@ -1,11 +1,11 @@
 import { useEffect, useState } from "react";
 import { fetchJWT } from "../api/auth";
-import { subscribeToStatusTelemetry, subscribeToOrientationTelemetry, subscribeToHealthTelemetry } from "../api/subscriptions";
+import { subscribeToStatusTelemetry, subscribeToOrientationTelemetry, subscribeToHealthTelemetry, type StatusTelemetry, type OrientationTelemetry, type HealthTelemetry } from "../api/subscriptions";
 
 // TO FIX : all any types
 
 export function useStatusTelemetry() {
-  const [telemetry, setTelemetry] = useState<any>(null);
+  const [telemetry, setTelemetry] = useState<StatusTelemetry | null>(null);
 
   useEffect(() => {
     let stop: (() => void) | undefined;
@@ -26,12 +26,12 @@ export function useStatusTelemetry() {
 
       try {
         stop = subscribeToStatusTelemetry(token, (data) => {
-          console.log("Beacon Telemetry data:", data);
+          console.log("Status Telemetry data:", data);
           setTelemetry(data.beacon[0]);
         });
       } catch (err) {
         if (!cancelled) {
-          console.error("Beacon telemetry subscription failed:", err);
+          console.error("Status telemetry subscription failed:", err);
         }
       }
     }
@@ -55,7 +55,7 @@ export function useStatusTelemetry() {
 }
 
 export function useOrientationTelemetry() {
-  const [telemetry, setTelemetry] = useState<any>(null);
+  const [telemetry, setTelemetry] = useState<OrientationTelemetry | null>(null);
 
   useEffect(() => {
     let stop: (() => void) | undefined;
@@ -123,7 +123,7 @@ export function useOrientationTelemetry() {
 }
 
 export function useHealthTelemetry() {
-  const [telemetry, setTelemetry] = useState<any>(null);
+  const [telemetry, setTelemetry] = useState<HealthTelemetry | null>(null);
 
   useEffect(() => {
     let stop: (() => void) | undefined;

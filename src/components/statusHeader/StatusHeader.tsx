@@ -9,9 +9,8 @@ type StatusHeaderComp = {
   latestUpdate: number
 }
 
-// TO ADD : logic to find time difference for 'latestUpdate' + determining if mins/sec
 export function StatusHeader({ beaconName, beaconState, lastSeenAt, latestUpdate } : StatusHeaderComp) {
-  const timeDiff = timeDiffCalc(latestUpdate); 
+  const timeDiff = TimeDiffCalc(latestUpdate); 
   let label = "Disconnected";
   let isConnected = false;
   if (timeDiff !== "--") {
@@ -42,7 +41,7 @@ export function StatusHeader({ beaconName, beaconState, lastSeenAt, latestUpdate
 }
 
 // HELPER FUNCTION : Calculates time difference of latestUpdate to current time
-function timeDiffCalc(latestUpdate: number): string {
+function TimeDiffCalc(latestUpdate: number): string {
   const [now, setNow] = useState(() => Date.now());
 
   useEffect(() => {

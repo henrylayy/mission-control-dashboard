@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
 import "./StatusHeader.css";
 
-// TO ADD : API time + variable
 type StatusHeaderComp = {
   beaconName: string,
   beaconState: string,
@@ -91,4 +90,3 @@ function validDateCheck(lastSeenAt: string | null): boolean {
   if (!lastSeenAt) return false;
   return true;
 }
-

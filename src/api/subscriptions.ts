@@ -123,4 +123,3 @@ const WATCH_ORIENTATION_TELEMETRY = `
 export function subscribeToOrientationTelemetry(token: string, onData: (data: RawOrientationTelemetry) => void) {
   return gqlSubscribe(token, WATCH_ORIENTATION_TELEMETRY, onData);
 }
- 

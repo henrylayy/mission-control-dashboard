@@ -2,8 +2,6 @@ import { useEffect, useState } from "react";
 import { fetchJWT } from "../api/auth";
 import { subscribeToStatusTelemetry, subscribeToOrientationTelemetry, subscribeToHealthTelemetry, type StatusTelemetry, type OrientationTelemetry, type HealthTelemetry } from "../api/subscriptions";
 
-// TO FIX : all any types
-
 export function useStatusTelemetry() {
   const [telemetry, setTelemetry] = useState<StatusTelemetry | null>(null);
 

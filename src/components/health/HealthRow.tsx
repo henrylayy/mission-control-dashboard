@@ -1,3 +1,4 @@
+import { HealthCard } from "./HealthCard";
 import "./HealthRow.css"
 
 import { BatteryCard, type BatteryCardComp } from "./battery/BatteryCard";
@@ -18,19 +19,21 @@ export type HealthRowItems = {
 export function HealthRow({ telemetry } : HealthRowItems) {
   return (
     <div className="healthRow">
-      <BatteryCard 
-        charging={telemetry.charging}
-        batteryPercent={telemetry.batteryPercent}
-      />
-      <TemperatureCard
-        temperatureDeg={telemetry.temperatureDeg}
-      />
-      <LatencyCard
-        latencyTime={telemetry.latencyTime}
-      />
-      <SignalCard
-        signalTime={telemetry.signalTime}
-      />
+      <HealthCard title="Battery">
+        <BatteryCard 
+          charging={telemetry.charging}
+          batteryPercent={telemetry.batteryPercent}
+        />
+      </HealthCard>
+      <HealthCard title="Temperature">
+        <TemperatureCard temperatureDeg={telemetry.temperatureDeg}/>
+      </HealthCard>
+      <HealthCard title="Latency">
+        <LatencyCard latencyTime={telemetry.latencyTime}/>
+      </HealthCard>
+      <HealthCard title="Signal">
+        <SignalCard signalTime={telemetry.signalTime}/>
+      </HealthCard>
     </div>
   )
 }

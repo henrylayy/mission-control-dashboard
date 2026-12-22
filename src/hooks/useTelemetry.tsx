@@ -155,11 +155,11 @@ export function useHealthTelemetry() {
   }, []);
 
   const healthTelemetry = {
-    charging: telemetry?.battery_charging ?? false,
-    batteryPercent: telemetry?.battery_remaining ?? 0,
-    temperatureDeg: telemetry?.temperature ?? 0,
-    latencyTime: telemetry?.latency ?? 0,
-    signalTime: telemetry?.signal_quality ?? 0
+    charging: telemetry?.battery_charging ?? null,
+    batteryPercent: telemetry?.battery_remaining ?? null,
+    temperatureDeg: telemetry?.temperature ?? null,
+    latencyTime: telemetry?.latency ?? null,
+    signalTime: telemetry?.signal_quality ?? null
   };
 
   return healthTelemetry;

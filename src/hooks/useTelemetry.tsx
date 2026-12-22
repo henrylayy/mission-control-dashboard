@@ -115,7 +115,7 @@ export function useOrientationTelemetry() {
         orientation: telemetry?.orientation_precision ?? 0
       },
       firmware: telemetry?.firmware_version || "N/A",
-      crc_state: telemetry?.crc_verified ?? false
+      crc_state: telemetry?.crc_verified ?? null
     }
   };
 

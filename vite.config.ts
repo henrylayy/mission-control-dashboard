@@ -8,4 +8,13 @@ export default defineConfig({
     apply: 'serve',
   },
   plugins: [react()],
+  server: {
+    proxy: {
+      '/auth-api': {
+        target: 'https://auth-demo.beacon.ant61.com/v1/auth/jwt',
+        changeOrigin: true,
+        rewrite: (path) => path.replace(/^\/auth-api/, ''),
+      },
+    },
+  },
 })

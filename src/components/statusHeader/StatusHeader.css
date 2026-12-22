@@ -36,10 +36,19 @@
   gap: 6px;
 }
 
-.statusHeaderCircle {
+.statusHeaderCircle.Connected {
   width: 10px;
   height: 10px;
   background-color: #87AE73;
+  border-radius: 50%;
+  display: block;
+  flex-shrink: 0;
+}
+
+.statusHeaderCircle.Disconnected {
+  width: 10px;
+  height: 10px;
+  background-color: #AE7373;
   border-radius: 50%;
   display: block;
   flex-shrink: 0;
@@ -68,10 +77,37 @@
   font-weight: 600;
 }
 
-.statusHeaderBot .p2 {
+.statusHeaderBot .p2.state-activated {
   color: #ffffff;
   font-weight: bolder;
   background: #87AE73;
+  padding: 3px 5px;
+  border-radius: 5px;
+  line-height: 1;
+}
+
+.statusHeaderBot .p2.state-deactivated {
+  color: #ffffff;
+  font-weight: bolder;
+  background: #AE7373;
+  padding: 3px 5px;
+  border-radius: 5px;
+  line-height: 1;
+}
+
+.statusHeaderBot .p2.state-not-activated {
+  color: #ffffff;
+  font-weight: bolder;
+  background: #AFA074;
+  padding: 3px 5px;
+  border-radius: 5px;
+  line-height: 1;
+}
+
+.statusHeaderBot .p2.state-unknown {
+  color: #ffffff;
+  font-weight: bolder;
+  background: #919191;
   padding: 3px 5px;
   border-radius: 5px;
   line-height: 1;

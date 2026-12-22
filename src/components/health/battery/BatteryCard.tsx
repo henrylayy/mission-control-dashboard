@@ -1,30 +1,38 @@
-import { HealthCard } from "../HealthCard";
 import "./BatteryCard.css";
 
 export type BatteryCardComp = {
-  charging: boolean
-  batteryPercent: number
+  charging: boolean | null,
+  batteryPercent: number | null
 }
 
-// TO ADD : logic for when battery is 0%
-// TO ADD : logic for gauge rotation to link with this later
-export function BatteryCard({ charging, batteryPercent } : BatteryCardComp) {
-  let label = "CHARGED";
-  if (charging) {
-    label = "CHARGING";
+declare module "react" {
+  interface CSSProperties {
+    "--circle-rotation": number;
   }
+}
 
+// TO ADD : logic for gauge rotation to link with this later
+export function BatteryCard({ batteryPercent } : BatteryCardComp) {
   return (
-    <HealthCard title="Battery" status={label}>
-      <div className="progressWrapper">
-        <div className="bg"></div>
-        <div className="progress"></div>
-        <div className="circle"></div>
+    <div 
+      className="progressWrapper"
+      style={{"--circle-rotation": validBatteryPercent(batteryPercent) }}
+    >
+      <div className="bg"></div>
+      <div className="progress"></div>
+      <div className="circle"></div>
 
-        <div className="data">
-          <h1>{batteryPercent}%</h1>
-        </div>
+      <div className="data">
+        <h1>{batteryPercent !== null ? batteryPercent : "--"}%</h1>
       </div>
-    </HealthCard> 
+    </div>
   );
+}
+
+function validBatteryPercent(batteryPercent: number | null): number {
+  if (batteryPercent === null) {
+    return 0;
+  } else {
+    return batteryPercent;
+  }
 }

@@ -1,16 +1,15 @@
-import { HealthCard } from "../HealthCard";
 import "./SignalCard.css";
 
 export type SignalCardComp = {
-  signalTime: number
+  signalTime: number | null
 }
 
 // TO ADD : logic for state of signal
 export function SignalCard({ signalTime } : SignalCardComp) {
   return (
-    <HealthCard title="Signal" status="NORMAL">
+    <div title="Signal">
       <div className="signalStat">
-        <strong>{signalTime}</strong>
+        <strong>{signalTime !== null ? signalTime : "--"}</strong>
         <span>/ 10</span>
       </div>
 
@@ -28,6 +27,6 @@ export function SignalCard({ signalTime } : SignalCardComp) {
           <div className="segment"></div>
         </div>
       </div>
-    </HealthCard>
+    </div>
   )
 }

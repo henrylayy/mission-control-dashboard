@@ -41,10 +41,28 @@
   padding-left: 10px;
 }
 
-.attitudeCardRow .verifyBox {
+.attitudeCardRow .verifyBox.state-verified {
   font-size: 10px;
   font-weight: 600;
   background: #87AE73;
+  padding: 6px 8px;
+  border-radius: 4px;
+  margin: 0;
+}
+
+.attitudeCardRow .verifyBox.state-unverified {
+  font-size: 10px;
+  font-weight: 600;
+  background: #AE7373;
+  padding: 6px 8px;
+  border-radius: 4px;
+  margin: 0;
+}
+
+.attitudeCardRow .verifyBox.state-unknown {
+  font-size: 10px;
+  font-weight: 600;
+  background: #919191;
   padding: 6px 8px;
   border-radius: 4px;
   margin: 0;

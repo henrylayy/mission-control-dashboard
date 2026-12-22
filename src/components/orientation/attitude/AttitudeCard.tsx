@@ -21,16 +21,13 @@ export type AttitudeCardComp = {
     orientation: number
   },
   firmware: string,
-  crc_state: boolean
+  crc_state: boolean | null
 }
 
 export function AttitudeCard({ acceleration, rotation, orientation, precision, firmware, crc_state } : AttitudeCardComp
 ) {
-  // TO ADD : box case RED for unverified
-  let crc_verified = "UNVERFIED"
-  if (crc_state) {
-    crc_verified = "VERIFIED"
-  }
+
+  const formattedCRCState = formatCRCState(crc_state);
 
   return (
     <div className="attitudeCard">
@@ -50,7 +47,7 @@ export function AttitudeCard({ acceleration, rotation, orientation, precision, f
       <hr/>
       <div className="attitudeCardRow">
         <p className="p1">Orientation X/Y (°)</p>
-        <p className="p2">{orientation.x} / {orientation.y}</p>
+        <p className="p2">{orientation.x.toFixed(3)} / {orientation.y.toFixed(3)}</p>
         <p className="p3">± {precision.orientation}</p>
       </div>
       <hr/>
@@ -61,8 +58,32 @@ export function AttitudeCard({ acceleration, rotation, orientation, precision, f
       <hr/>
       <div className="attitudeCardRow">
         <p className="p1">CRC Status</p>
-        <p className="verifyBox">{crc_verified}</p>
+        <p className={`verifyBox ${formattedCRCState.stateColour}`}>{formattedCRCState.state}</p>
       </div>
     </div>
   );
+}
+
+// HELPER TYPE + FUNCTION : formats CRC state + provides colour class
+type crcState = {
+  state: string,
+  stateColour: string
+}
+
+// Later put into a helper to minimise DRY
+function formatCRCState(crc_state: boolean | null): crcState {
+  let crc = "unknown";
+  if (crc_state === true) {
+    crc = "verified";
+  } else if (crc_state === false) {
+    crc = "unverifed";
+  }
+
+  const possibleStates: Record<string, crcState> = {
+    verified: { state: "VERIFIED", stateColour: "state-verified" },
+    unverifed: { state: "UNVERIFIED", stateColour: "state-unverified" },
+    unknown: { state: "UNKNOWN", stateColour: "state-unknown" }
+  }
+
+  return possibleStates[crc];
 }

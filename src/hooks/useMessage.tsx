@@ -3,7 +3,7 @@ import { fetchJWT } from "../api/auth";
 import { subscribeToMessages } from "../api/subscriptions";
 
 // Reruns when beaconAlias has changed
-export function useMessages(beaconAlias: string) {
+export function useMessage(beaconAlias: string) {
   const [telemetry, setTelemetry] = useState<any>();
 
   useEffect(() => {
@@ -16,7 +16,7 @@ export function useMessages(beaconAlias: string) {
         if (cancelled) return;
         
         stop = subscribeToMessages(token, (data) => {
-          console.log("Messages data:", data);
+          console.log("Message data:", data);
           setTelemetry(data.message[0]);
         }, beaconAlias
       );

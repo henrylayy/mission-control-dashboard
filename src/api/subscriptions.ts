@@ -152,7 +152,6 @@ const WATCH_MESSAGES = `
   }
 `;
 
-// TO FIX : change data type of 'any' later (make types)
 export function subscribeToMessages(token: string, onData: (data: RawMessages) => void, beaconAlias: string) {
   return gqlSubscribe(token, WATCH_MESSAGES, onData, { beaconAlias });
 }

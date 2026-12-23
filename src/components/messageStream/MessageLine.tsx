@@ -31,7 +31,7 @@ export function MessageLine({ messageID, direction, killed, currentNode }: Messa
 }
 
 // HELPER TYPE + FUNCTION : formats message state + provides colour class
-// TO ADD : percentage logic to confirm its actually been delivered
+// NOTE : add percentage progression for each bar for future iteration
 type msgState = {
   state: string,
   stateColour: string

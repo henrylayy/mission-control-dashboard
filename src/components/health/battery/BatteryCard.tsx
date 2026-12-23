@@ -11,15 +11,14 @@ declare module "react" {
   }
 }
 
-// TO ADD : logic for gauge rotation to link with this later
-export function BatteryCard({ batteryPercent } : BatteryCardComp) {
+export function BatteryCard({ charging, batteryPercent } : BatteryCardComp) {
   return (
     <div 
       className="progressWrapper"
       style={{"--circle-rotation": validBatteryPercent(batteryPercent) }}
     >
       <div className="bg"></div>
-      <div className="progress"></div>
+      <div className={`progress ${charging ? "state-batt-charging" : "state-batt-charged"}`}></div>
       <div className="circle"></div>
 
       <div className="data">
@@ -29,6 +28,7 @@ export function BatteryCard({ batteryPercent } : BatteryCardComp) {
   );
 }
 
+// HELPER FUNCTION : determines if battery percent is valid for gauge
 function validBatteryPercent(batteryPercent: number | null): number {
   if (batteryPercent === null) {
     return 0;

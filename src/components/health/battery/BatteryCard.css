@@ -16,10 +16,22 @@
   bottom: 0;
 }
 
-.progress {
+.progress.state-batt-charged {
   width: 200px;
   height: 100px;
   background-color: #87AE73;
+  border-radius: 0 0 999px 999px;
+  position: absolute;
+  top: 100%;
+  bottom: 0;
+  transform: rotate(calc(var(--circle-rotation) / 100 * 180deg));
+  transform-origin: center top;
+}
+
+.progress.state-batt-charging {
+  width: 200px;
+  height: 100px;
+  background-color: #AFA074;
   border-radius: 0 0 999px 999px;
   position: absolute;
   top: 100%;

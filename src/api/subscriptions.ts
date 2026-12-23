@@ -123,3 +123,24 @@ const WATCH_ORIENTATION_TELEMETRY = `
 export function subscribeToOrientationTelemetry(token: string, onData: (data: RawOrientationTelemetry) => void) {
   return gqlSubscribe(token, WATCH_ORIENTATION_TELEMETRY, onData);
 }
+
+// NOTE : may add percentage progression for each bar for future iteration
+const WATCH_MESSAGES = `
+  subscription WatchMessages($beaconAlias: String!) {
+    message(
+      limit: 5
+      order_by: { created_at: desc }
+      where: { direction: { _eq: upstream }, beacon: { alias: { _eq: $beaconAlias } } }
+    ) {
+      custom_id
+      direction
+      killed
+      current_node
+    }
+  }
+`;
+
+// TO FIX : change data type of 'any' later (make types)
+export function subscribeToMessages(token: string, onData: (data: any) => void, beaconAlias: string) {
+  return gqlSubscribe(token, WATCH_MESSAGES, onData, { beaconAlias });
+}

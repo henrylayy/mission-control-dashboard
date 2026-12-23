@@ -1,7 +1,11 @@
-import { MessageLine } from "./MessageLine";
+import { MessageLine, type MessageLineComp } from "./MessageLine";
 import "./MessageStreamCard.css";
 
-export function MessageStreamCard() {
+type MessagesCollection= {
+  messages: MessageLineComp[]
+}
+
+export function MessageStreamCard({ messages }: MessagesCollection) {
   return (
     <div className="messageStreamCard">
       <h1>Message Stream</h1>
@@ -16,18 +20,22 @@ export function MessageStreamCard() {
         <p>ANT61 Cloud</p>
         <p>Relay Ground</p>
         <p>Relay Constell.</p>
-        <p>Beacon Node</p>
-        <p>OBC Node</p>
+        <p>Beacon</p>
+        <p>OBC</p>
         <p>State</p>
       </div>
       <hr className="messageStreamCardHR"/>
       <div className="messageStreamCardLines">
-        <MessageLine></MessageLine>
-        <MessageLine></MessageLine>
-        <MessageLine></MessageLine>
+        {messages?.map((msg: any) => (
+          <MessageLine
+            key={msg.messageID}
+            messageID={msg.messageID}
+            direction={msg.direction}
+            killed={msg.killed}
+            currentNode={msg.currentNode}
+          ></MessageLine>
+        ))}
       </div>
-
     </div>
-    // gap for each message line
   );
 }

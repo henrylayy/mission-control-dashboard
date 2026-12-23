@@ -125,12 +125,14 @@ export function subscribeToOrientationTelemetry(token: string, onData: (data: Ra
 }
 
 // NOTE : may add percentage progression for each bar for future iteration
+
+// Acquires the 10 most recent messages (downstream + upstream)
 const WATCH_MESSAGES = `
   subscription WatchMessages($beaconAlias: String!) {
     message(
-      limit: 5
+      limit: 10
       order_by: { created_at: desc }
-      where: { direction: { _eq: upstream }, beacon: { alias: { _eq: $beaconAlias } } }
+      where: { direction: { _in: [downstream, upstream] }, beacon: { alias: { _eq: $beaconAlias } } }
     ) {
       custom_id
       direction

@@ -17,7 +17,7 @@ export function useMessage(beaconAlias: string) {
         
         stop = subscribeToMessages(token, (data) => {
           console.log("Message data:", data);
-          setTelemetry(data.message[0]);
+          setTelemetry(data.message);
         }, beaconAlias
       );
       } catch (err) {
@@ -35,12 +35,12 @@ export function useMessage(beaconAlias: string) {
     };
   }, [beaconAlias]);
 
-  const messages = {
-    messageID: telemetry?.custom_id ?? null,
-    direction: telemetry?.direction ?? null,
-    killed: telemetry?.killed ?? null,
-    currentNode: telemetry?.current_node ?? null
-  };
+  const messages = telemetry?.map((msg: any) => ({
+    messageID: msg.custom_id ?? null,
+    direction: msg.direction ?? null,
+    killed: msg.killed ?? null,
+    currentNode: msg.current_node ?? null
+  }));
 
   return messages;
 }

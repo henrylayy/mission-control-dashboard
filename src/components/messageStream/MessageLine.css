@@ -1,0 +1,15 @@
+.messageLine {
+  height: auto;
+  width: auto;
+  text-align: center;
+  font-size: small;
+  display: grid;
+  align-items: center;
+  grid-template-columns: 150px 150px 1fr 125px;
+  gap: 10px;
+  opacity: 75%;
+}
+
+.messageLineID {
+  font-style: italic;
+}

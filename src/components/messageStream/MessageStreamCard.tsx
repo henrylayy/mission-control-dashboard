@@ -1,14 +1,14 @@
+import { MessageLine } from "./MessageLine";
 import "./MessageStreamCard.css";
 
 export function MessageStreamCard() {
   return (
     <div className="messageStreamCard">
       <h1>Message Stream</h1>
-      <p>
+      <p className="messageStreamCardDesc">
         Upstream messages start and load from the left.
         Downstream message start and load from the right.
       </p>
-      <hr/>
       <div className="messageStreamCardHeadings">
         <p>Message ID</p>
         <p>Direction</p>
@@ -20,8 +20,12 @@ export function MessageStreamCard() {
         <p>OBC Node</p>
         <p>State</p>
       </div>
-      <hr/>
-      
+      <hr className="messageStreamCardHR"/>
+      <div className="messageStreamCardLines">
+        <MessageLine></MessageLine>
+        <MessageLine></MessageLine>
+        <MessageLine></MessageLine>
+      </div>
 
     </div>
     // gap for each message line

@@ -124,9 +124,19 @@ export function subscribeToOrientationTelemetry(token: string, onData: (data: Ra
   return gqlSubscribe(token, WATCH_ORIENTATION_TELEMETRY, onData);
 }
 
-// NOTE : may add percentage progression for each bar for future iteration
+// SUBSCRIPTION : MESSAGES
+// NOTE : add percentage progression for each bar for future iteration
+export type Message = {
+  custom_id: number,
+  direction: string,
+  killed: boolean,
+  current_node: string
+}
 
-// Acquires the 10 most recent messages (downstream + upstream)
+type RawMessages = {
+  message: Message[]
+}
+
 const WATCH_MESSAGES = `
   subscription WatchMessages($beaconAlias: String!) {
     message(
@@ -143,6 +153,6 @@ const WATCH_MESSAGES = `
 `;
 
 // TO FIX : change data type of 'any' later (make types)
-export function subscribeToMessages(token: string, onData: (data: any) => void, beaconAlias: string) {
+export function subscribeToMessages(token: string, onData: (data: RawMessages) => void, beaconAlias: string) {
   return gqlSubscribe(token, WATCH_MESSAGES, onData, { beaconAlias });
 }

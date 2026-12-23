@@ -27,7 +27,7 @@ export function MessageStreamCard({ messages }: MessagesCollection) {
       </div>
       <hr className="messageStreamCardHR"/>
       <div className="messageStreamCardLines">
-        {messages?.map((msg: any) => (
+        {messages?.map((msg: MessageLineComp) => (
           <MessageLine
             key={msg.messageID}
             messageID={msg.messageID}

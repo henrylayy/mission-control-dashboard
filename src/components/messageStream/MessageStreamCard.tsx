@@ -2,7 +2,7 @@ import { MessageLine, type MessageLineComp } from "./MessageLine";
 import "./MessageStreamCard.css";
 
 type MessagesCollection= {
-  messages: MessageLineComp[]
+  messages: MessageLineComp[] | undefined
 }
 
 export function MessageStreamCard({ messages }: MessagesCollection) {

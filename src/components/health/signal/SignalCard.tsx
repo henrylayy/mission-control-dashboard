@@ -6,6 +6,8 @@ export type SignalCardComp = {
 
 // TO ADD : logic for state of signal
 export function SignalCard({ signalTime } : SignalCardComp) {
+  const barColour = signalBarColour(signalTime);
+
   return (
     <div title="Signal">
       <div className="signalStat">
@@ -14,7 +16,7 @@ export function SignalCard({ signalTime } : SignalCardComp) {
       </div>
 
       <div className="signalBar">
-        <div className="segmented-bar" data-progress={signalTime}>
+        <div className="segmented-bar" data-colour={barColour.stateColour} data-progress={signalTime}>
           <div className="segment"></div>
           <div className="segment"></div>
           <div className="segment"></div>
@@ -29,4 +31,30 @@ export function SignalCard({ signalTime } : SignalCardComp) {
       </div>
     </div>
   )
+}
+
+// MAKE INTO A HELPER FUNCTION LATER - 'HealthCard.tsx' uses as well
+type signalState = {
+  state: string,
+  stateColour: string
+}
+
+function signalBarColour(signalTime: number | null): signalState {
+  let signalState = "unknown";
+  if (signalTime! <= 2) {
+    signalState = "critical"
+  } else if (signalTime! > 2 && signalTime! < 5) {
+    signalState = "warning";
+  } else if (signalTime! >= 5) {
+    signalState = "normal";
+  }
+
+  const possibleStates: Record<string, signalState> = {
+    critical: { state: "CRITICAL", stateColour: "state-critical" },
+    warning: { state: "WARNING", stateColour: "state-warning" },
+    normal: { state: "NORMAL", stateColour: "state-normal" },
+    unknown: { state: "UNKNOWN", stateColour: "state-unknown" }
+  }
+
+  return possibleStates[signalState];
 }

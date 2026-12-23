@@ -7,7 +7,7 @@
   align-items: center;
   grid-template-columns: 150px 150px 1fr 125px;
   gap: 10px;
-  opacity: 75%;
+  color: #DCD5CD;
 }
 
 .messageLineID {
@@ -17,6 +17,7 @@
 .messageLine .messageLineState.state-delivered {
   font-size: small;
   font-weight: 600;
+  color: #ffffff;
   background: #87AE73;
   background-size: 10px;
   padding: 6px 8px;
@@ -30,6 +31,7 @@
 .messageLine .messageLineState.state-transiting {
   font-size: small;
   font-weight: 600;
+  color: #ffffff;
   background: #AFA074;
   background-size: 10px;
   padding: 6px 8px;
@@ -42,6 +44,7 @@
 .messageLine .messageLineState.state-killed {
   font-size: small;
   font-weight: 600;
+  color: #ffffff;
   background: #AE7373;
   background-size: 10px;
   padding: 6px 8px;

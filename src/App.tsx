@@ -4,6 +4,7 @@ import { SummaryRow } from "./components/summary/SummaryRow";
 import { HealthRow } from "./components/health/HealthRow";
 import { OrientationRow } from "./components/orientation/OrientationRow";
 import { useStatusTelemetry, useOrientationTelemetry, useHealthTelemetry } from "./hooks/useTelemetry";
+import { MessageStreamCard } from "./components/messageStream/MessageStreamCard";
 
 function App() {
   const statusTelemetry = useStatusTelemetry();
@@ -26,6 +27,7 @@ function App() {
       <SummaryRow cards={testCards}/>
       <HealthRow telemetry={healthTelemetry}/>
       <OrientationRow telemetry={orientationTelemetry}/>
+      <MessageStreamCard></MessageStreamCard>
     </main>
   );
 }

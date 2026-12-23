@@ -19,7 +19,7 @@ function App() {
 
   const healthTelemetry = useHealthTelemetry();
   const orientationTelemetry = useOrientationTelemetry();
-  const testMessages = useMessage(statusTelemetry.beaconName);
+  const messageStream = useMessage(statusTelemetry.beaconName);
 
   return (
     <main>
@@ -28,7 +28,7 @@ function App() {
       <SummaryRow cards={testCards}/>
       <HealthRow telemetry={healthTelemetry}/>
       <OrientationRow telemetry={orientationTelemetry}/>
-      <MessageStreamCard messages={testMessages}></MessageStreamCard>
+      <MessageStreamCard messages={messageStream}></MessageStreamCard>
     </main>
   );
 }

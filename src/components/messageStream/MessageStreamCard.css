@@ -1,0 +1,40 @@
+.messageStreamCard {
+  background-color: #2B2520;
+  border-style: solid;
+  border-color: #3A312A;
+  border-width: 1px;
+  border-radius: 20px;
+  height: auto;
+  width: auto;
+  padding: 20px 20px;
+  font-family: var(--font-main);
+  margin: 0 15px 15px;
+}
+
+.messageStreamCard h1 {
+  color: #A89F96;
+  font-size: medium;
+  margin: 0;
+}
+
+.messageStreamCardDesc {
+  color: #DCD5CD;
+  font-size: smaller;
+  opacity: 75%;
+  margin: 0px 0px 10px;
+}
+
+.messageStreamCardHeadings {
+  text-align: center;
+  font-size: small;
+  display: grid;
+  align-items: center;
+  grid-template-columns: 150px 150px repeat(6, 1fr) 125px;
+  gap: 10px;
+  opacity: 75%;
+}
+
+.messageStreamCardHR {
+  margin: 0;
+  opacity: 50%;
+}

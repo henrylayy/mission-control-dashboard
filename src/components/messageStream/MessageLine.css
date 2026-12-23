@@ -1,0 +1,73 @@
+.messageLine {
+  height: auto;
+  width: auto;
+  text-align: center;
+  font-size: medium;
+  display: grid;
+  align-items: center;
+  grid-template-columns: 150px 150px 1fr 125px;
+  gap: 10px;
+  color: #DCD5CD;
+}
+
+.messageLineID {
+  font-style: italic;
+}
+
+.messageLine .messageLineState.state-delivered {
+  font-size: small;
+  font-weight: 600;
+  color: #ffffff;
+  background: #87AE73;
+  background-size: 10px;
+  padding: 6px 8px;
+  border-radius: 4px;
+  margin: 0;
+  justify-self: center;
+  align-self: center;
+  width: fit-content;
+}
+
+.messageLine .messageLineState.state-transiting {
+  font-size: small;
+  font-weight: 600;
+  color: #ffffff;
+  background: #AFA074;
+  background-size: 10px;
+  padding: 6px 8px;
+  border-radius: 4px;
+  margin: 0;
+  justify-self: center;
+  width: fit-content;
+}
+
+.messageLine .messageLineState.state-killed {
+  font-size: small;
+  font-weight: 600;
+  color: #ffffff;
+  background: #AE7373;
+  background-size: 10px;
+  padding: 6px 8px;
+  border-radius: 4px;
+  margin: 0;
+  justify-self: center;
+  width: fit-content;
+}
+
+.messageBar .segmented-bar[data-direction="upstream"][data-progress="1"] .segment:nth-child(-n+1),
+.messageBar .segmented-bar[data-direction="upstream"][data-progress="2"] .segment:nth-child(-n+2),
+.messageBar .segmented-bar[data-direction="upstream"][data-progress="3"] .segment:nth-child(-n+3),
+.messageBar .segmented-bar[data-direction="upstream"][data-progress="4"] .segment:nth-child(-n+4),
+.messageBar .segmented-bar[data-direction="upstream"][data-progress="5"] .segment:nth-child(-n+5),
+.messageBar .segmented-bar[data-direction="upstream"][data-progress="6"] .segment:nth-child(-n+6) {
+  background-color: #87AE73;
+}
+
+.messageBar .segmented-bar[data-direction="downstream"][data-progress="1"] .segment:nth-last-child(-n+1),
+.messageBar .segmented-bar[data-direction="downstream"][data-progress="2"] .segment:nth-last-child(-n+2),
+.messageBar .segmented-bar[data-direction="downstream"][data-progress="3"] .segment:nth-last-child(-n+3),
+.messageBar .segmented-bar[data-direction="downstream"][data-progress="4"] .segment:nth-last-child(-n+4),
+.messageBar .segmented-bar[data-direction="downstream"][data-progress="5"] .segment:nth-last-child(-n+5),
+.messageBar .segmented-bar[data-direction="downstream"][data-progress="6"] .segment:nth-last-child(-n+6) {
+  background-color: #87AE73;
+}

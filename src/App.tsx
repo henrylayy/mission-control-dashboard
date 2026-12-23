@@ -4,6 +4,8 @@ import { SummaryRow } from "./components/summary/SummaryRow";
 import { HealthRow } from "./components/health/HealthRow";
 import { OrientationRow } from "./components/orientation/OrientationRow";
 import { useStatusTelemetry, useOrientationTelemetry, useHealthTelemetry } from "./hooks/useTelemetry";
+import { MessageStreamCard } from "./components/messageStream/MessageStreamCard";
+import { useMessage } from "./hooks/useMessage";
 
 function App() {
   const statusTelemetry = useStatusTelemetry();
@@ -16,8 +18,8 @@ function App() {
   ];
 
   const healthTelemetry = useHealthTelemetry();
-
   const orientationTelemetry = useOrientationTelemetry();
+  const messageStream = useMessage(statusTelemetry.beaconName);
 
   return (
     <main>
@@ -26,6 +28,7 @@ function App() {
       <SummaryRow cards={testCards}/>
       <HealthRow telemetry={healthTelemetry}/>
       <OrientationRow telemetry={orientationTelemetry}/>
+      <MessageStreamCard messages={messageStream}></MessageStreamCard>
     </main>
   );
 }

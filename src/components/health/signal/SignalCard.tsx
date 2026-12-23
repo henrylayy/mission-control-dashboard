@@ -13,7 +13,7 @@ export function SignalCard({ signalTime } : SignalCardComp) {
         <span>/ 10</span>
       </div>
 
-      <div className="progressBar">
+      <div className="signalBar">
         <div className="segmented-bar" data-progress={signalTime}>
           <div className="segment"></div>
           <div className="segment"></div>

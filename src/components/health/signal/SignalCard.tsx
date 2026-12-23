@@ -41,11 +41,11 @@ type signalState = {
 
 function signalBarColour(signalTime: number | null): signalState {
   let signalState = "unknown";
-  if (signalTime! <= 2) {
+  if (signalTime! <= 4) {
     signalState = "critical"
-  } else if (signalTime! > 2 && signalTime! < 5) {
+  } else if (signalTime! > 4 && signalTime! < 7) {
     signalState = "warning";
-  } else if (signalTime! >= 5) {
+  } else if (signalTime! >= 7) {
     signalState = "normal";
   }
 

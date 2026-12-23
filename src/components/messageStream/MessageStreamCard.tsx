@@ -10,6 +10,7 @@ export function MessageStreamCard({ messages }: MessagesCollection) {
     <div className="messageStreamCard">
       <h1>Message Stream</h1>
       <p className="messageStreamCardDesc">
+        Obtains the beacon's 10 most recent messages.
         Upstream messages start and load from the left.
         Downstream message start and load from the right.
       </p>

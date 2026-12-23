@@ -8,7 +8,7 @@ export type MessageLineComp = {
 }
 
 export function MessageLine({ messageID, direction, killed, currentNode }: MessageLineComp) {
-  const progressBarPos = nodeBarPosition(currentNode);
+  const progressBarPos = nodeBarPosition(currentNode, direction);
   const formattedMessageState = formatMessageState(direction, killed, currentNode);
 
   return (
@@ -16,7 +16,7 @@ export function MessageLine({ messageID, direction, killed, currentNode }: Messa
       <p className="messageLineID">{messageID}</p>
       <p className="messageLineDir">{direction}</p>
       <div className="messageBar">
-        <div className="segmented-bar" data-direction={direction} data-progress={progressBarPos}>
+        <div className="segmented-bar" data-state={formattedMessageState.state} data-direction={direction} data-progress={progressBarPos}>
           <div className="segment"></div>
           <div className="segment"></div>
           <div className="segment"></div>
@@ -60,20 +60,28 @@ function formatMessageState(direction: string, killed: boolean, currentNode: str
 }
 
 // HELPER FUNCTION : determines what part of the progress bar is coloured
-function nodeBarPosition(currentNode: string): number {
+function nodeBarPosition(currentNode: string, direction: string): number {
+  let nodePos = 0;
+
+  // starts off as 'upstream' values
   if (currentNode === "mission_control") {
-    return 1;
+    nodePos = 1;
   } else if (currentNode === "ant61_cloud") {
-    return 2;
+    nodePos = 2;
   } else if (currentNode === "relay_ground_station") {
-    return 3;
+    nodePos = 3;
   } else if (currentNode === "relay_constellation") {
-    return 4;
+    nodePos = 4;
   } else if (currentNode === "beacon") {
-    return 5;
+    nodePos = 5;
   } else if (currentNode === "obc") {
-    return 6;
+    nodePos = 6;
   }
 
-  return 0;
+  // changes value if 'downstream'
+  if (direction === "downstream") {
+    nodePos = 7 - nodePos;
+  }
+
+  return nodePos;
 }

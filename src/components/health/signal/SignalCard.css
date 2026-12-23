@@ -32,15 +32,43 @@
   transition: background-color 0.3s ease;
 }
 
-.signalBar .segmented-bar[data-progress="1"] .segment:nth-child(-n+1),
-.signalBar .segmented-bar[data-progress="2"] .segment:nth-child(-n+2),
-.signalBar .segmented-bar[data-progress="3"] .segment:nth-child(-n+3),
-.signalBar .segmented-bar[data-progress="4"] .segment:nth-child(-n+4),
-.signalBar .segmented-bar[data-progress="5"] .segment:nth-child(-n+5),
-.signalBar .segmented-bar[data-progress="6"] .segment:nth-child(-n+6),
-.signalBar .segmented-bar[data-progress="7"] .segment:nth-child(-n+7),
-.signalBar .segmented-bar[data-progress="8"] .segment:nth-child(-n+8),
-.signalBar .segmented-bar[data-progress="9"] .segment:nth-child(-n+9),
-.signalBar .segmented-bar[data-progress="10"] .segment:nth-child(-n+10) {
+.signalBar .segmented-bar[data-colour="state-normal"][data-progress="1"] .segment:nth-child(-n+1),
+.signalBar .segmented-bar[data-colour="state-normal"][data-progress="2"] .segment:nth-child(-n+2),
+.signalBar .segmented-bar[data-colour="state-normal"][data-progress="3"] .segment:nth-child(-n+3),
+.signalBar .segmented-bar[data-colour="state-normal"][data-progress="4"] .segment:nth-child(-n+4),
+.signalBar .segmented-bar[data-colour="state-normal"][data-progress="5"] .segment:nth-child(-n+5),
+.signalBar .segmented-bar[data-colour="state-normal"][data-progress="6"] .segment:nth-child(-n+6),
+.signalBar .segmented-bar[data-colour="state-normal"][data-progress="7"] .segment:nth-child(-n+7),
+.signalBar .segmented-bar[data-colour="state-normal"][data-progress="8"] .segment:nth-child(-n+8),
+.signalBar .segmented-bar[data-colour="state-normal"][data-progress="9"] .segment:nth-child(-n+9),
+.signalBar .segmented-bar[data-colour="state-normal"][data-progress="10"] .segment:nth-child(-n+10) {
   background-color: #87AE73;
 }
+
+.signalBar .segmented-bar[data-colour="state-warning"][data-progress="1"] .segment:nth-child(-n+1),
+.signalBar .segmented-bar[data-colour="state-warning"][data-progress="2"] .segment:nth-child(-n+2),
+.signalBar .segmented-bar[data-colour="state-warning"][data-progress="3"] .segment:nth-child(-n+3),
+.signalBar .segmented-bar[data-colour="state-warning"][data-progress="4"] .segment:nth-child(-n+4),
+.signalBar .segmented-bar[data-colour="state-warning"][data-progress="5"] .segment:nth-child(-n+5),
+.signalBar .segmented-bar[data-colour="state-warning"][data-progress="6"] .segment:nth-child(-n+6),
+.signalBar .segmented-bar[data-colour="state-warning"][data-progress="7"] .segment:nth-child(-n+7),
+.signalBar .segmented-bar[data-colour="state-warning"][data-progress="8"] .segment:nth-child(-n+8),
+.signalBar .segmented-bar[data-colour="state-warning"][data-progress="9"] .segment:nth-child(-n+9),
+.signalBar .segmented-bar[data-colour="state-warning"][data-progress="10"] .segment:nth-child(-n+10) {
+  background-color: #AFA074;
+}
+
+.signalBar .segmented-bar[data-colour="state-critical"][data-progress="1"] .segment:nth-child(-n+1),
+.signalBar .segmented-bar[data-colour="state-critical"][data-progress="2"] .segment:nth-child(-n+2),
+.signalBar .segmented-bar[data-colour="state-critical"][data-progress="3"] .segment:nth-child(-n+3),
+.signalBar .segmented-bar[data-colour="state-critical"][data-progress="4"] .segment:nth-child(-n+4),
+.signalBar .segmented-bar[data-colour="state-critical"][data-progress="5"] .segment:nth-child(-n+5),
+.signalBar .segmented-bar[data-colour="state-critical"][data-progress="6"] .segment:nth-child(-n+6),
+.signalBar .segmented-bar[data-colour="state-critical"][data-progress="7"] .segment:nth-child(-n+7),
+.signalBar .segmented-bar[data-colour="state-critical"][data-progress="8"] .segment:nth-child(-n+8),
+.signalBar .segmented-bar[data-colour="state-critical"][data-progress="9"] .segment:nth-child(-n+9),
+.signalBar .segmented-bar[data-colour="state-critical"][data-progress="10"] .segment:nth-child(-n+10) {
+  background-color: #AE7373;
+}
+
+

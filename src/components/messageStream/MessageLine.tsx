@@ -78,7 +78,7 @@ function nodeBarPosition(currentNode: string, direction: string): number {
     nodePos = 6;
   }
 
-  // changes values if 'downstream'
+  // changes value if 'downstream'
   if (direction === "downstream") {
     nodePos = 7 - nodePos;
   }

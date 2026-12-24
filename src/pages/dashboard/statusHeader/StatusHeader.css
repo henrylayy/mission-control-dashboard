@@ -36,22 +36,20 @@
   gap: 6px;
 }
 
-.statusHeaderCircle.Connected {
+.statusHeaderCircle {
   width: 10px;
   height: 10px;
-  background-color: #87AE73;
   border-radius: 50%;
   display: block;
   flex-shrink: 0;
 }
 
+.statusHeaderCircle.Connected {
+  background-color: var(--state-green);
+}
+
 .statusHeaderCircle.Disconnected {
-  width: 10px;
-  height: 10px;
-  background-color: #AE7373;
-  border-radius: 50%;
-  display: block;
-  flex-shrink: 0;
+  background-color: var(--state-red);
 }
 
 .statusHeaderBot {
@@ -86,17 +84,17 @@
 }
 
 .state-activated {
-  background: #87AE73;
+  background: var(--state-green);
 }
 
 .state-deactivated {
-  background: #AE7373;
+  background: var(--state-red);
 }
 
 .state-not-activated {
-  background: #AFA074;
+  background: var(--state-yellow);
 }
 
 .state-unknown {
-  background: #919191;
+  background: var(--state-unknown);
 }

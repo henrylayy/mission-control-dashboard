@@ -14,11 +14,10 @@
   font-style: italic;
 }
 
-.messageLine .messageLineState.state-delivered {
+.messageLine .messageLineState {
   font-size: small;
   font-weight: 600;
   color: #ffffff;
-  background: #87AE73;
   background-size: 10px;
   padding: 6px 8px;
   border-radius: 4px;
@@ -28,30 +27,16 @@
   width: fit-content;
 }
 
+.messageLine .messageLineState.state-delivered {
+  background: var(--state-green);
+}
+
 .messageLine .messageLineState.state-transiting {
-  font-size: small;
-  font-weight: 600;
-  color: #ffffff;
-  background: #AFA074;
-  background-size: 10px;
-  padding: 6px 8px;
-  border-radius: 4px;
-  margin: 0;
-  justify-self: center;
-  width: fit-content;
+  background: var(--state-yellow);
 }
 
 .messageLine .messageLineState.state-killed {
-  font-size: small;
-  font-weight: 600;
-  color: #ffffff;
-  background: #AE7373;
-  background-size: 10px;
-  padding: 6px 8px;
-  border-radius: 4px;
-  margin: 0;
-  justify-self: center;
-  width: fit-content;
+  background: var(--state-red);
 }
 
 /* UPSTREAM LOGIC */
@@ -61,7 +46,7 @@
 .messageBar .segmented-bar[data-direction="upstream"][data-progress="4"] .segment:nth-child(-n+4),
 .messageBar .segmented-bar[data-direction="upstream"][data-progress="5"] .segment:nth-child(-n+5),
 .messageBar .segmented-bar[data-direction="upstream"][data-progress="6"] .segment:nth-child(-n+6) {
-  background-color: #87AE73;
+  background-color: var(--state-green);
 }
 
 .messageBar .segmented-bar[data-state="IN TRANSIT"][data-direction="upstream"][data-progress="1"] .segment:nth-child(1),
@@ -70,7 +55,7 @@
 .messageBar .segmented-bar[data-state="IN TRANSIT"][data-direction="upstream"][data-progress="4"] .segment:nth-child(4),
 .messageBar .segmented-bar[data-state="IN TRANSIT"][data-direction="upstream"][data-progress="5"] .segment:nth-child(5),
 .messageBar .segmented-bar[data-state="IN TRANSIT"][data-direction="upstream"][data-progress="6"] .segment:nth-child(6) {
-  background-color: #AFA074;
+  background-color: var(--state-yellow);
 }
 
 .messageBar .segmented-bar[data-state="KILLED"][data-direction="upstream"][data-progress="1"] .segment:nth-child(1),
@@ -79,7 +64,7 @@
 .messageBar .segmented-bar[data-state="KILLED"][data-direction="upstream"][data-progress="4"] .segment:nth-child(4),
 .messageBar .segmented-bar[data-state="KILLED"][data-direction="upstream"][data-progress="5"] .segment:nth-child(5),
 .messageBar .segmented-bar[data-state="KILLED"][data-direction="upstream"][data-progress="6"] .segment:nth-child(6) {
-  background-color: #AE7373;
+  background-color: var(--state-red);
 }
 
 /* DOWNSTREAM LOGIC */
@@ -89,7 +74,7 @@
 .messageBar .segmented-bar[data-direction="downstream"][data-progress="4"] .segment:nth-last-child(-n+4),
 .messageBar .segmented-bar[data-direction="downstream"][data-progress="5"] .segment:nth-last-child(-n+5),
 .messageBar .segmented-bar[data-direction="downstream"][data-progress="6"] .segment:nth-last-child(-n+6) {
-  background-color: #87AE73;
+  background-color: var(--state-green);
 }
 
 .messageBar .segmented-bar[data-state="IN TRANSIT"][data-direction="downstream"][data-progress="1"] .segment:nth-last-child(1),
@@ -98,7 +83,7 @@
 .messageBar .segmented-bar[data-state="IN TRANSIT"][data-direction="downstream"][data-progress="4"] .segment:nth-last-child(4),
 .messageBar .segmented-bar[data-state="IN TRANSIT"][data-direction="downstream"][data-progress="5"] .segment:nth-last-child(5),
 .messageBar .segmented-bar[data-state="IN TRANSIT"][data-direction="downstream"][data-progress="6"] .segment:nth-last-child(6) {
-  background-color: #AFA074;
+  background-color: var(--state-yellow);
 }
 
 .messageBar .segmented-bar[data-state="KILLED"][data-direction="downstream"][data-progress="1"] .segment:nth-last-child(1),
@@ -107,5 +92,5 @@
 .messageBar .segmented-bar[data-state="KILLED"][data-direction="downstream"][data-progress="4"] .segment:nth-last-child(4),
 .messageBar .segmented-bar[data-state="KILLED"][data-direction="downstream"][data-progress="5"] .segment:nth-last-child(5),
 .messageBar .segmented-bar[data-state="KILLED"][data-direction="downstream"][data-progress="6"] .segment:nth-last-child(6) {
-  background-color: #AE7373;
+  background-color: var(--state-red);
 }

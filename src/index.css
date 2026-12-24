@@ -1,9 +1,17 @@
 @import url('https://rsms.me/inter/inter.css');
 
 :root {
+  /* Overall Background + Text Colour */
   --bg-colour: #1E1A17;
   --text-colour: #ffffff;
-  --primary-colour: #3b82f6;
+
+  /* State Colours */
+  --state-green: #87AE73;
+  --state-yellow: #AFA074;
+  --state-red: #AE7373;
+  --state-unknown: #919191;
+  
+  /* Font */
   --font-main: Inter, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   font-feature-settings: 'liga' 1, 'calt' 1;
 }

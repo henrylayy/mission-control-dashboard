@@ -28,11 +28,11 @@
 }
 
 .progress.state-batt-charged {
-  background-color: #87AE73;
+  background-color: var(--state-green);
 }
 
 .progress.state-batt-charging {
-  background-color: #AFA074;
+  background-color: var(--state-yellow);
 }
 
 .circle {

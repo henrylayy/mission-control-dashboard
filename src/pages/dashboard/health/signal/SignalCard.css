@@ -42,7 +42,7 @@
 .signalBar .segmented-bar[data-colour="state-normal"][data-progress="8"] .segment:nth-child(-n+8),
 .signalBar .segmented-bar[data-colour="state-normal"][data-progress="9"] .segment:nth-child(-n+9),
 .signalBar .segmented-bar[data-colour="state-normal"][data-progress="10"] .segment:nth-child(-n+10) {
-  background-color: #87AE73;
+  background-color: var(--state-green);
 }
 
 .signalBar .segmented-bar[data-colour="state-warning"][data-progress="1"] .segment:nth-child(-n+1),
@@ -55,7 +55,7 @@
 .signalBar .segmented-bar[data-colour="state-warning"][data-progress="8"] .segment:nth-child(-n+8),
 .signalBar .segmented-bar[data-colour="state-warning"][data-progress="9"] .segment:nth-child(-n+9),
 .signalBar .segmented-bar[data-colour="state-warning"][data-progress="10"] .segment:nth-child(-n+10) {
-  background-color: #AFA074;
+  background-color: var(--state-yellow);
 }
 
 .signalBar .segmented-bar[data-colour="state-critical"][data-progress="1"] .segment:nth-child(-n+1),
@@ -68,5 +68,5 @@
 .signalBar .segmented-bar[data-colour="state-critical"][data-progress="8"] .segment:nth-child(-n+8),
 .signalBar .segmented-bar[data-colour="state-critical"][data-progress="9"] .segment:nth-child(-n+9),
 .signalBar .segmented-bar[data-colour="state-critical"][data-progress="10"] .segment:nth-child(-n+10) {
-  background-color: #AE7373;
+  background-color: var(--state-red);
 }

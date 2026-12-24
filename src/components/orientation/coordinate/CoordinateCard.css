@@ -23,15 +23,16 @@
   width: 100%;
 }
 
-.coordinateCardRow {
+.coordinateCardRow .p1,
+.coordinateCardRow .p2 {
   margin: 0;
   padding-right: 10px;
 }
 
-.p1 {
+.coordinateCardRow .p1 {
   color: #A89F96;
 }
 
-.p2 {
+.coordinateCardRow .p2 {
   color: #DCD5CD;
 }

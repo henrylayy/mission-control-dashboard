@@ -30,36 +30,33 @@
   font-weight: 500;
 }
 
+
 .healthCardHeader .state-batt-charged,
-.healthCardHeader .state-normal {
+.healthCardHeader .state-normal,
+.healthCardHeader .state-batt-charging,
+.healthCardHeader .state-warning,
+.healthCardHeader .state-critical,
+.healthCardHeader .state-unknown {
   font-size: 10px;
   font-weight: 600;
-  background: #87AE73;
   padding: 6px 8px;
   border-radius: 4px;
+}
+
+.healthCardHeader .state-batt-charged,
+.healthCardHeader .state-normal {
+  background: #87AE73;
 }
 
 .healthCardHeader .state-batt-charging,
 .healthCardHeader .state-warning {
-  font-size: 10px;
-  font-weight: 600;
   background: #AFA074;
-  padding: 6px 8px;
-  border-radius: 4px;
 }
 
 .healthCardHeader .state-critical {
-  font-size: 10px;
-  font-weight: 600;
   background: #AE7373;
-  padding: 6px 8px;
-  border-radius: 4px;
 }
 
 .healthCardHeader .state-unknown {
-  font-size: 10px;
-  font-weight: 600;
   background: #919191;
-  padding: 6px 8px;
-  border-radius: 4px;
 }

@@ -42,7 +42,7 @@ function formatHealthState(children: React.ReactNode) : healthState {
     return unknownState;
   }
 
-  // One-liner: if any prop on the card is null or undefined, return UNKNOWN immediately
+  // if any prop on the card is null/undefined, return UNKNOWN state
   if (Object.values(children.props as Record<string, unknown>).some((v) => v == null)) {
     return unknownState;
   }

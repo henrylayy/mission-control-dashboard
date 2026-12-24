@@ -4,7 +4,6 @@ export type SignalCardComp = {
   signalTime: number | null
 }
 
-// TO ADD : logic for state of signal
 export function SignalCard({ signalTime } : SignalCardComp) {
   const barColour = signalBarColour(signalTime);
 

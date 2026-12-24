@@ -1,7 +1,6 @@
-import "./OrientationRow.css";
-
-import { CoordinateCard, type CoordinateCardComp } from "./coordinate/CoordinateCard";
 import { AttitudeCard, type AttitudeCardComp } from "./attitude/AttitudeCard";
+import { CoordinateCard, type CoordinateCardComp } from "./coordinate/CoordinateCard";
+import "./OrientationRow.css";
 
 type OrientationRowItems = {
   telemetry: {

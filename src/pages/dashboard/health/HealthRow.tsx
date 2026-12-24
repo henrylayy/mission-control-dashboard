@@ -1,9 +1,9 @@
-import "./HealthRow.css"
 import { HealthCard } from "./HealthCard";
 import { BatteryCard, type BatteryCardComp } from "./battery/BatteryCard";
 import { LatencyCard, type LatencyCardComp } from "./latency/LatencyCard";
 import { SignalCard, type SignalCardComp } from "./signal/SignalCard";
 import { TemperatureCard, type TemperatureCardComp } from "./temperature/TemperatureCard";
+import "./HealthRow.css"
 
 export type HealthRowItems = {
   telemetry: {

@@ -1,10 +1,10 @@
 import React from "react";
-import "./HealthCard.css";
 import { BatteryCard, type BatteryCardComp } from "./battery/BatteryCard";
 import { LatencyCard, type LatencyCardComp } from "./latency/LatencyCard";
 import { SignalCard, type SignalCardComp } from "./signal/SignalCard";
 import { TemperatureCard, type TemperatureCardComp } from "./temperature/TemperatureCard";
 import { formatBatteryState, formatLatencyState, formatSignalState, formatTemperatureState, type ComponentStatus } from "../../../utils/stateHelpers"
+import "./HealthCard.css";
 
 type HealthCardComp = {
   title: string,

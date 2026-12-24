@@ -1,0 +1,55 @@
+.progressWrapper {
+  width: 200px;
+  height: 100px;
+  position: relative;
+  overflow: hidden;
+  margin: 0 auto;
+}
+
+.bg {
+  width: 200px;
+  height: 100px;
+  background-color: #eee;
+  border-radius: 999px 999px 0 0;
+  position: absolute;
+  top: 0;
+  bottom: 0;
+}
+
+.progress {
+  width: 200px;
+  height: 100px;
+  border-radius: 0 0 999px 999px;
+  position: absolute;
+  top: 100%;
+  bottom: 0;
+  transform: rotate(calc(var(--circle-rotation) / 100 * 180deg));
+  transform-origin: center top;
+}
+
+.progress.state-batt-charged {
+  background-color: var(--state-green);
+}
+
+.progress.state-batt-charging {
+  background-color: var(--state-yellow);
+}
+
+.circle {
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  background: #2B2520;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: -80px;
+}
+
+.data {
+  color: #DCD5CD;
+  position: absolute;
+  left: 50%;
+  bottom: -15px;
+  transform: translateX(-50%);
+}

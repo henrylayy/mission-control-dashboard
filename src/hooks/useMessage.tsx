@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
 import { fetchJWT } from "../api/auth";
-import { subscribeToMessages } from "../api/subscriptions";
-import { type Message } from "../api/subscriptions";
+import { subscribeToMessages, type Message } from "../api/subscriptions";
  
 // Reruns when beaconAlias has changed
 export function useMessage(beaconAlias: string) {

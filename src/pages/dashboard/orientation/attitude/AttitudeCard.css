@@ -1,0 +1,62 @@
+.attitudeCard {
+  background-color: #2B2520;
+  border-style: solid;
+  border-color: #3A312A;
+  border-width: 1px;
+  border-radius: 20px;
+  height: auto;
+  width: auto;
+  padding: 20px 25px;
+  font-family: var(--font-main);
+}
+
+.attitudeCard h1 {
+  color: #A89F96;
+  font-size: medium;
+  margin: 0;
+}
+
+.attitudeCardRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+
+.attitudeCardRow .p1 {
+  color: #A89F96;
+  margin: 0;
+  padding-right: 10px;
+}
+
+.attitudeCardRow .p2 {
+  color: #DCD5CD;
+  margin: 0;
+  padding-left: 10px;
+}
+
+.attitudeCardRow .p3 {
+  color: #DCD5CD;
+  margin: 0;
+  padding-left: 10px;
+}
+
+.attitudeCardRow .verifyBox {
+  font-size: 10px;
+  font-weight: 600;
+  padding: 6px 8px;
+  border-radius: 4px;
+  margin: 0;
+}
+
+.attitudeCardRow .verifyBox.state-verified {
+  background: var(--state-green);
+}
+
+.attitudeCardRow .verifyBox.state-unverified {
+  background: var(--state-red);
+}
+
+.attitudeCardRow .verifyBox.state-unknown {
+  background: var(--state-unknown);
+}

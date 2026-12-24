@@ -1,0 +1,61 @@
+.healthCard {
+  background-color: #2B2520;
+  border-style: solid;
+  border-color: #3A312A;
+  border-width: 1px;
+  border-radius: 20px;
+  height: auto;
+  width: auto;
+  padding: 20px 25px;
+  font-family: var(--font-main);
+
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: space-between;
+  padding-bottom: 40px;
+}
+
+.healthCardHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  margin-bottom: 30px;
+}
+
+.healthCardHeader h1 {
+  font-size: 16px;
+  color: #A89F96;
+  font-weight: 500;
+}
+
+.healthCardHeader .state-batt-charged,
+.healthCardHeader .state-normal,
+.healthCardHeader .state-batt-charging,
+.healthCardHeader .state-warning,
+.healthCardHeader .state-critical,
+.healthCardHeader .state-unknown {
+  font-size: 10px;
+  font-weight: 600;
+  padding: 6px 8px;
+  border-radius: 4px;
+}
+
+.healthCardHeader .state-batt-charged,
+.healthCardHeader .state-normal {
+  background: var(--state-green);
+}
+
+.healthCardHeader .state-batt-charging,
+.healthCardHeader .state-warning {
+  background: var(--state-yellow);
+}
+
+.healthCardHeader .state-critical {
+  background: var(--state-red);
+}
+
+.healthCardHeader .state-unknown {
+  background: var(--state-unknown);
+}

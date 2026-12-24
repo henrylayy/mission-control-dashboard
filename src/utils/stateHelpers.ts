@@ -1,8 +1,7 @@
-import type { BatteryCardComp } from "../components/health/battery/BatteryCard"
-import type { LatencyCardComp } from "../components/health/latency/LatencyCard";
-import type { SignalCardComp } from "../components/health/signal/SignalCard";
-import type { TemperatureCardComp } from "../components/health/temperature/TemperatureCard";
-
+import type { BatteryCardComp } from "../pages/dashboard/health/battery/BatteryCard";
+import type { LatencyCardComp } from "../pages/dashboard/health/latency/LatencyCard";
+import type { SignalCardComp } from "../pages/dashboard/health/signal/SignalCard";
+import type { TemperatureCardComp } from "../pages/dashboard/health/temperature/TemperatureCard";
 
 export type ComponentStatus = {
   state: string,

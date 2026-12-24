@@ -1,4 +1,5 @@
 import "./MessageLine.css";
+import { type ComponentStatus } from "../../utils/stateHelpers";
 
 export type MessageLineComp = {
   messageID: number,
@@ -30,13 +31,8 @@ export function MessageLine({ messageID, direction, killed, currentNode }: Messa
   );
 }
 
-// HELPER TYPE + FUNCTION : formats message state + provides colour class
-type msgState = {
-  state: string,
-  stateColour: string
-}
-
-function formatMessageState(direction: string, killed: boolean, currentNode: string): msgState {
+// HELPER FUNCTION : formats message state + provides colour class
+function formatMessageState(direction: string, killed: boolean, currentNode: string): ComponentStatus {
   let msg: "killed" | "delivered" | "inTransit";
   if (killed === true) {
     msg = "killed";
@@ -49,7 +45,7 @@ function formatMessageState(direction: string, killed: boolean, currentNode: str
     msg = "inTransit";
   }
 
-  const possibleStates: Record<string, msgState> = {
+  const possibleStates: Record<string, ComponentStatus> = {
     delivered: { state: "DELIVERED", stateColour: "state-delivered" },
     inTransit: { state: "IN TRANSIT", stateColour: "state-transiting" },
     killed: { state: "KILLED", stateColour: "state-killed" },

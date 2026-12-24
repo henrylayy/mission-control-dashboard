@@ -1,4 +1,5 @@
 import "./AttitudeCard.css";
+import { type ComponentStatus } from "../../../utils/stateHelpers";
 
 export type AttitudeCardComp = {
   acceleration: {
@@ -63,14 +64,9 @@ export function AttitudeCard({ acceleration, rotation, orientation, precision, f
   );
 }
 
-// HELPER TYPE + FUNCTION : formats CRC state + provides colour class
-type crcState = {
-  state: string,
-  stateColour: string
-}
-
+// HELPER FUNCTION : formats CRC state + provides colour class
 // Later put into a helper to minimise DRY
-function formatCRCState(crc_state: boolean | null): crcState {
+function formatCRCState(crc_state: boolean | null): ComponentStatus {
   let crc = "unknown";
   if (crc_state === true) {
     crc = "verified";
@@ -78,7 +74,7 @@ function formatCRCState(crc_state: boolean | null): crcState {
     crc = "unverifed";
   }
 
-  const possibleStates: Record<string, crcState> = {
+  const possibleStates: Record<string, ComponentStatus> = {
     verified: { state: "VERIFIED", stateColour: "state-verified" },
     unverifed: { state: "UNVERIFIED", stateColour: "state-unverified" },
     unknown: { state: "UNKNOWN", stateColour: "state-unknown" }

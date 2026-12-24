@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { type ComponentStatus } from "../../utils/stateHelpers";
 import "./StatusHeader.css";
 
 type StatusHeaderComp = {
@@ -74,14 +75,9 @@ function connectionLabelState(timeDiff: string): [label: string, isConnected: bo
   return [label, isConnected];
 }
 
-// HELPER TYPE + FUNCTION : formats beacon state string passed in + provides colour class
-type beaconState = {
-  state: string,
-  stateColour: string
-}
-
-function formatBeaconState(beaconState: string) : beaconState {
-  const possibleStates: Record<string, beaconState> = {
+// HELPER FUNCTION : formats beacon state string passed in + provides colour class
+function formatBeaconState(beaconState: string) : ComponentStatus {
+  const possibleStates: Record<string, ComponentStatus> = {
     activated: { state: "ACTIVATED", stateColour: "state-activated"},
     deactivated: { state: "DEACTIVATED", stateColour: "state-deactivated"},
     not_activated: { state: "NOT ACTIVATED", stateColour: "state-not-activated" },

@@ -4,6 +4,7 @@ import { BatteryCard, type BatteryCardComp } from "./battery/BatteryCard";
 import { LatencyCard, type LatencyCardComp } from "./latency/LatencyCard";
 import { SignalCard, type SignalCardComp } from "./signal/SignalCard";
 import { TemperatureCard, type TemperatureCardComp } from "./temperature/TemperatureCard";
+import { type ComponentStatus } from "../../utils/stateHelpers";
 
 type HealthCardComp = {
   title: string,
@@ -26,15 +27,10 @@ export function HealthCard({ title, children } : HealthCardComp) {
   )
 }
 
-// HELPER TYPE + FUNCTION
-type healthState = {
-  state: string,
-  stateColour: string
-}
-
-function formatHealthState(children: React.ReactNode) : healthState {
-  let possibleStates: Record<string, healthState>;
-  const unknownState: healthState = { state: "UNKNOWN", stateColour: "state-unknown" };
+// HELPER FUNCTION
+function formatHealthState(children: React.ReactNode) : ComponentStatus {
+  let possibleStates: Record<string, ComponentStatus>;
+  const unknownState: ComponentStatus = { state: "UNKNOWN", stateColour: "state-unknown" };
 
   if (!React.isValidElement(children)) {
     return unknownState;

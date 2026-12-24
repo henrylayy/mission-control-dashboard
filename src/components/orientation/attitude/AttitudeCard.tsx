@@ -26,7 +26,6 @@ export type AttitudeCardComp = {
 
 export function AttitudeCard({ acceleration, rotation, orientation, precision, firmware, crc_state } : AttitudeCardComp
 ) {
-
   const formattedCRCState = formatCRCState(crc_state);
 
   return (

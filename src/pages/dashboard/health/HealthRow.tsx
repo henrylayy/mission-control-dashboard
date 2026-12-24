@@ -1,6 +1,5 @@
-import { HealthCard } from "./HealthCard";
 import "./HealthRow.css"
-
+import { HealthCard } from "./HealthCard";
 import { BatteryCard, type BatteryCardComp } from "./battery/BatteryCard";
 import { LatencyCard, type LatencyCardComp } from "./latency/LatencyCard";
 import { SignalCard, type SignalCardComp } from "./signal/SignalCard";

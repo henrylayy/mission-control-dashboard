@@ -10,13 +10,7 @@ type StatusHeaderComp = {
 
 export function StatusHeader({ beaconName, beaconState, lastSeenAt, latestUpdate } : StatusHeaderComp) {
   const timeDiff = TimeDiffCalc(latestUpdate); 
-  let label = "Disconnected";
-  let isConnected = false;
-  if (timeDiff !== "--") {
-    label = "Connected";
-    isConnected = true;
-  }
-
+  const [label, isConnected] = connectionLabelState(timeDiff);
   const formattedBeaconState = formatBeaconState(beaconState);
 
   return (
@@ -66,6 +60,18 @@ function TimeDiffCalc(latestUpdate: number | null): string {
   }
 
   return timeDiff;
+}
+
+// HELPER FUNCTION : determines state of connection indicator + label
+function connectionLabelState(timeDiff: string): [label: string, isConnected: boolean]  {
+  let label = "Disconnected";
+  let isConnected = false;
+  if (timeDiff !== "--") {
+    label = "Connected";
+    isConnected = true;
+  }
+
+  return [label, isConnected];
 }
 
 // HELPER TYPE + FUNCTION : formats beacon state string passed in + provides colour class

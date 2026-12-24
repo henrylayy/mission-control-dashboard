@@ -1,5 +1,5 @@
 import "./MessageLine.css";
-import { formatMessageState } from "../../utils/stateHelpers";
+import { formatMessageState } from "../../../utils/stateHelpers";
 
 export type MessageLineComp = {
   messageID: number,

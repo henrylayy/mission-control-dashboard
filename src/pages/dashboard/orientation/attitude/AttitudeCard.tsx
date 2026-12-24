@@ -1,5 +1,5 @@
 import "./AttitudeCard.css";
-import { formatCRCState } from "../../../utils/stateHelpers";
+import { formatCRCState } from "../../../../utils/stateHelpers";
 
 export type AttitudeCardComp = {
   acceleration: {

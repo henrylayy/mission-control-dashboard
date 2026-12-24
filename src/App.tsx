@@ -1,10 +1,10 @@
 import { PageHeader } from "./components/pageHeader/PageHeader";
-import { StatusHeader } from "./components/statusHeader/StatusHeader";
-import { SummaryRow } from "./components/summary/SummaryRow";
-import { HealthRow } from "./components/health/HealthRow";
-import { OrientationRow } from "./components/orientation/OrientationRow";
+import { StatusHeader } from "./pages/dashboard/statusHeader/StatusHeader";
+import { SummaryRow } from "./pages/dashboard/summary/SummaryRow";
+import { HealthRow } from "./pages/dashboard/health/HealthRow";
+import { OrientationRow } from "./pages/dashboard/orientation/OrientationRow";
 import { useStatusTelemetry, useOrientationTelemetry, useHealthTelemetry } from "./hooks/useTelemetry";
-import { MessageStreamCard } from "./components/messageStream/MessageStreamCard";
+import { MessageStreamCard } from "./pages/dashboard/messageStream/MessageStreamCard";
 import { useMessage } from "./hooks/useMessage";
 
 function App() {

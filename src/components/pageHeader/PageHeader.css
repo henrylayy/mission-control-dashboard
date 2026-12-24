@@ -62,12 +62,7 @@
   transition: background-color 0.15s, color 0.15s, border-color 0.15s;
 }
 
-.dashboardButtonIcon {
-  width: 16px;
-  height: 16px;
-  padding-right: 5px;
-}
-
+.dashboardButtonIcon,
 .messageButtonIcon {
   width: 18px;
   height: 18px;

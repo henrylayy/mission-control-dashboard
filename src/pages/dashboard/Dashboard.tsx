@@ -8,12 +8,12 @@ import { useMessage } from "../../hooks/useMessage";
 
 export function Dashboard() {
   const statusTelemetry = useStatusTelemetry();
-  
+
   const testCards = [
     { label: "Overall Status", value: "SAFE", desc: "3 issues require attention" },
+    { label: "Satellite Trajectory", value: "ON TRACK", desc: "Current dashboard information is up-to-date" },
     { label: "Active Alerts", value: 3, desc: "3 active alerts" },
     { label: "Messages in Transit", value: 5, desc: "5 messsages transittng" },
-    { label: "Data State", value: "FRESH", desc: "Current dashboard information is up-to-date" },
   ];
 
   const healthTelemetry = useHealthTelemetry();

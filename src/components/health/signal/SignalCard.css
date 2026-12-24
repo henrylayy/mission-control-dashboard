@@ -70,5 +70,3 @@
 .signalBar .segmented-bar[data-colour="state-critical"][data-progress="10"] .segment:nth-child(-n+10) {
   background-color: #AE7373;
 }
-
-

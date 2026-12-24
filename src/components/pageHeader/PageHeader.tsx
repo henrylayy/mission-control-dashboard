@@ -1,5 +1,3 @@
-// Page Header of dashboard
-
 import "./PageHeader.css";
 import { IoGridOutline } from "react-icons/io5";
 import { IoTerminalOutline } from "react-icons/io5";

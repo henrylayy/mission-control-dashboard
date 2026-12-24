@@ -42,9 +42,10 @@ export function StatusHeader({ beaconName, beaconState, lastSeenAt, latestUpdate
 function TimeDiffCalc(latestUpdate: number | null): string {
   const [now, setNow] = useState(() => Date.now());
 
+  // ticks on every second (1000ms)
   useEffect(() => {
-    const id = setInterval(() => setNow(Date.now()), 1000);   // tick every second
-    return () => clearInterval(id);                           // stop the timer on cleanup
+    const id = setInterval(() => setNow(Date.now()), 1000);
+    return () => clearInterval(id);
   }, []);
 
   let timeDiff: string | number | null = latestUpdate

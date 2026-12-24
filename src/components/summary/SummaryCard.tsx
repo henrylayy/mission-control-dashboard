@@ -1,5 +1,3 @@
-// Summary Card of dashboard
-
 import "./SummaryCard.css";
 
 export type SummaryCardComp = {

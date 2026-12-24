@@ -125,7 +125,6 @@ export function subscribeToOrientationTelemetry(token: string, onData: (data: Ra
 }
 
 // SUBSCRIPTION : MESSAGES
-// NOTE : add percentage progression for each bar for future iteration
 export type Message = {
   custom_id: number,
   direction: string,

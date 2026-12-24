@@ -1,10 +1,10 @@
-import { PageHeader } from "./components/pageHeader/PageHeader";
+import { NavigationBar } from "./components/navigationBar/NavigationBar";
 import { Dashboard } from "./pages/dashboard/Dashboard";
 
 function App() {
   return (
     <main>
-      <PageHeader/>
+      <NavigationBar/>
       <Dashboard/>
     </main>
   );

@@ -1,5 +1,5 @@
 import "./MessageLine.css";
-import { type ComponentStatus } from "../../utils/stateHelpers";
+import { formatMessageState } from "../../utils/stateHelpers";
 
 export type MessageLineComp = {
   messageID: number,
@@ -29,29 +29,6 @@ export function MessageLine({ messageID, direction, killed, currentNode }: Messa
       <p className={`messageLineState ${formattedMessageState.stateColour}`}>{formattedMessageState.state}</p>
     </div>
   );
-}
-
-// HELPER FUNCTION : formats message state + provides colour class
-function formatMessageState(direction: string, killed: boolean, currentNode: string): ComponentStatus {
-  let msg: "killed" | "delivered" | "inTransit";
-  if (killed === true) {
-    msg = "killed";
-  } else if (
-    (killed === false && (direction === "upstream" && currentNode === "obc")) ||
-    (killed === false && (direction === "downstream" && currentNode === "mission_control"))
-  ) {
-    msg = "delivered";
-  } else {
-    msg = "inTransit";
-  }
-
-  const possibleStates: Record<string, ComponentStatus> = {
-    delivered: { state: "DELIVERED", stateColour: "state-delivered" },
-    inTransit: { state: "IN TRANSIT", stateColour: "state-transiting" },
-    killed: { state: "KILLED", stateColour: "state-killed" },
-  }
-
-  return possibleStates[msg];
 }
 
 // HELPER FUNCTION : determines what part of the progress bar is coloured

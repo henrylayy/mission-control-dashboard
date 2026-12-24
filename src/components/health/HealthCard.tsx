@@ -4,7 +4,7 @@ import { BatteryCard, type BatteryCardComp } from "./battery/BatteryCard";
 import { LatencyCard, type LatencyCardComp } from "./latency/LatencyCard";
 import { SignalCard, type SignalCardComp } from "./signal/SignalCard";
 import { TemperatureCard, type TemperatureCardComp } from "./temperature/TemperatureCard";
-import { type ComponentStatus } from "../../utils/stateHelpers";
+import { formatBatteryState, formatLatencyState, formatSignalState, formatTemperatureState, type ComponentStatus } from "../../utils/stateHelpers";
 
 type HealthCardComp = {
   title: string,
@@ -29,96 +29,25 @@ export function HealthCard({ title, children } : HealthCardComp) {
 
 // HELPER FUNCTION
 function formatHealthState(children: React.ReactNode) : ComponentStatus {
-  let possibleStates: Record<string, ComponentStatus>;
   const unknownState: ComponentStatus = { state: "UNKNOWN", stateColour: "state-unknown" };
 
-  if (!React.isValidElement(children)) {
-    return unknownState;
-  }
-
-  // if any prop on the card is null/undefined, return UNKNOWN state
-  if (Object.values(children.props as Record<string, unknown>).some((v) => v == null)) {
+  // 1st : children is valid element in React
+  // 2nd : if any prop on the card is null/undefined, return UNKNOWN state
+  if (
+    (!React.isValidElement(children)) ||
+    (Object.values(children.props as Record<string, unknown>).some((v) => v == null))
+  ) {
     return unknownState;
   }
   
   if (children.type === BatteryCard) {
-    const { charging } = children.props as BatteryCardComp;
-
-    let chargeState = "unknown";
-    if (charging === true) {
-      chargeState = "charging";
-    } else if (charging === false) {
-      chargeState = "charged"
-    }
-
-    possibleStates = {
-      charging: { state: "CHARGING", stateColour: "state-batt-charging" },
-      charged: { state: "CHARGED", stateColour: "state-batt-charged" }
-    }
-
-    return possibleStates[chargeState];
+    return formatBatteryState(children.props as BatteryCardComp);
   } else if (children.type === TemperatureCard) {
-    const { temperatureDeg } = children.props as TemperatureCardComp;
-
-    // determined via https://satsearch.co/products/ant61-beacon-s
-    let temperatureState = "unknown";
-    if (temperatureDeg! < -40 || temperatureDeg! > 70) {
-      temperatureState = "critical";
-    } else if (
-      temperatureDeg! >= -40 && temperatureDeg! < -35 || temperatureDeg! > 65 && temperatureDeg! <= 70
-    ) {
-      temperatureState = "warning";
-    } else if (temperatureDeg! >= -35 && temperatureDeg! <= 65) {
-      temperatureState = "normal"
-    }
-    
-    possibleStates = {
-      critical: { state: "CRITICAL", stateColour: "state-critical" },
-      warning: { state: "WARNING", stateColour: "state-warning" },
-      normal: { state: "NORMAL", stateColour: "state-normal" }
-    }
-
-    return possibleStates[temperatureState];
+    return formatTemperatureState(children.props as TemperatureCardComp);
   } else if (children.type === LatencyCard) {
-    const { latencyTime } = children.props as LatencyCardComp;
-
-    let latencyState = "unknown";
-    if (latencyTime! > 100) {
-      latencyState = "critical";
-    } else if (latencyTime! > 50 && latencyTime! <= 100) {
-      latencyState = "warning";
-    }
-    if (latencyTime! >= 0 && latencyTime! <= 50) {
-      latencyState = "normal";
-    }
-
-    possibleStates = {
-      critical: { state: "CRITICAL", stateColour: "state-critical" },
-      warning: { state: "WARNING", stateColour: "state-warning" },
-      normal: { state: "NORMAL", stateColour: "state-normal" }
-    }
-
-    return possibleStates[latencyState];
+    return formatLatencyState(children.props as LatencyCardComp);
   } else if (children.type === SignalCard) {
-    const { signalTime } = children.props as SignalCardComp;
-
-    // API states "Latest signal quality: 0 to 10"
-    let signalState = "unknown";
-    if (signalTime! <= 4) {
-      signalState = "critical"
-    } else if (signalTime! > 4 && signalTime! < 7) {
-      signalState = "warning";
-    } else if (signalTime! >= 7) {
-      signalState = "normal";
-    }
-    
-    possibleStates = {
-      critical: { state: "CRITICAL", stateColour: "state-critical" },
-      warning: { state: "WARNING", stateColour: "state-warning" },
-      normal: { state: "NORMAL", stateColour: "state-normal" }
-    }
-
-    return possibleStates[signalState];
+    return formatSignalState(children.props as SignalCardComp);
   }
 
   return unknownState;

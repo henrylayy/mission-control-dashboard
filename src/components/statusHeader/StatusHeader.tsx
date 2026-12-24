@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { type ComponentStatus } from "../../utils/stateHelpers";
+import { formatBeaconState, connectionLabelState } from "../../utils/stateHelpers";
 import "./StatusHeader.css";
 
 type StatusHeaderComp = {
@@ -61,28 +61,4 @@ function TimeDiffCalc(latestUpdate: number | null): string {
   }
 
   return timeDiff;
-}
-
-// HELPER FUNCTION : determines state of connection indicator + label
-function connectionLabelState(timeDiff: string): [label: string, isConnected: boolean]  {
-  let label = "Disconnected";
-  let isConnected = false;
-  if (timeDiff !== "--") {
-    label = "Connected";
-    isConnected = true;
-  }
-
-  return [label, isConnected];
-}
-
-// HELPER FUNCTION : formats beacon state string passed in + provides colour class
-function formatBeaconState(beaconState: string) : ComponentStatus {
-  const possibleStates: Record<string, ComponentStatus> = {
-    activated: { state: "ACTIVATED", stateColour: "state-activated"},
-    deactivated: { state: "DEACTIVATED", stateColour: "state-deactivated"},
-    not_activated: { state: "NOT ACTIVATED", stateColour: "state-not-activated" },
-    unknown: { state: "UNKNOWN", stateColour: "state-unknown" }
-  };
-
-  return possibleStates[beaconState];
 }

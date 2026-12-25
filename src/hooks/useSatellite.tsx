@@ -3,10 +3,10 @@ import { fetchJWT } from "../api/auth";
 import { querySatelliteInfo, type RawSatelliteInfo, type SatelliteInfo } from "../api/queries";
 
 export type SatelliteInfoComp = {
-  name: string;
-  missionDuration: number;
-  satcatID: number;
-  status: string;
+  name: string | null;
+  missionDuration: number | null;
+  satcatID: number | null;
+  status: string | null;
 };
 
 export function useSatelliteInfo(satelliteUID: string) {
@@ -14,9 +14,7 @@ export function useSatelliteInfo(satelliteUID: string) {
 
   useEffect(() => {
     // satellite UID is NULL -> no satellite connected
-    if (!satelliteUID) {
-      return;
-    }
+    if (!satelliteUID) return;
 
     let cancelled = false;
 

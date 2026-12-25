@@ -11,13 +11,14 @@ import { useBeaconInfo } from "../../hooks/useBeacon";
 export function Dashboard() {
   // Beacon Information needed for other components
   const beaconInfo = useBeaconInfo();
-  const uid = beaconInfo?.uid ?? "";
+  const beaconUID = beaconInfo?.uid ?? "";
+  const beaconAlias = beaconInfo?.alias ?? "";
   const satelliteUID = beaconInfo?.satelliteUID ?? "";
 
-  const statusTelemetry = useStatusTelemetry(uid);
-  const healthTelemetry = useHealthTelemetry(uid);
-  const orientationTelemetry = useOrientationTelemetry(uid);
-  const messageStream = useMessage(statusTelemetry.beaconName);
+  const statusTelemetry = useStatusTelemetry(beaconUID);
+  const healthTelemetry = useHealthTelemetry(beaconUID);
+  const orientationTelemetry = useOrientationTelemetry(beaconUID);
+  const messageStream = useMessage(beaconAlias);
   
   // satelliteInfo only available if beacon provides a satellite UID
   const satelliteInfo = useSatelliteInfo(satelliteUID);

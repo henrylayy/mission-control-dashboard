@@ -1,9 +1,16 @@
 import { useEffect, useState } from "react";
 import { fetchJWT } from "../api/auth";
-import { querySatelliteInfo } from "../api/queries";
+import { querySatelliteInfo, type RawSatelliteInfo, type SatelliteInfo } from "../api/queries";
+
+export type SatelliteInfoComp = {
+  name: string;
+  missionDuration: number;
+  satcatID: number;
+  status: string;
+};
 
 export function useSatelliteInfo(satelliteUID: string) {
-  const [satInfo, setSatInfo] = useState<any>(null);
+  const [satInfo, setSatInfo] = useState<SatelliteInfo | null>(null);
 
   useEffect(() => {
     // satellite UID is NULL -> no satellite connected
@@ -18,9 +25,9 @@ export function useSatelliteInfo(satelliteUID: string) {
         const { token } = await fetchJWT();
         if (cancelled) return;
 
-        const data = await querySatelliteInfo(token, satelliteUID);
+        const data: RawSatelliteInfo = (await querySatelliteInfo(token, satelliteUID)) as RawSatelliteInfo;
         console.log("Satellite Info Data:", data);
-        setSatInfo(data);
+        setSatInfo(data.satellite[0]);
       } catch (err) {
         if (!cancelled) {
           console.error("Authentication failed:", err);

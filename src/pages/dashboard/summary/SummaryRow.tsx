@@ -1,12 +1,13 @@
 import type { HealthRowItems } from "../health/HealthRow";
 import type { MessagesCollection } from "../messageStream/MessageStreamCard";
 import { SummaryCard, type SummaryCardComp } from "./SummaryCard";
+import { type SatelliteInfoComp } from "../../../hooks/useSatellite";
 import "./SummaryRow.css";
 
 type SummaryRowComp = {
   telemetry: HealthRowItems["telemetry"],
   messages: MessagesCollection["messages"],
-  satelliteInfo: any
+  satelliteInfo: SatelliteInfoComp
 }
 
 export function SummaryRow({ telemetry, messages, satelliteInfo }: SummaryRowComp) {
@@ -25,7 +26,7 @@ export function SummaryRow({ telemetry, messages, satelliteInfo }: SummaryRowCom
   );
 }
 
-function satelliteCardInit(satelliteInfo: any): SummaryCardComp {
+function satelliteCardInit(satelliteInfo: SatelliteInfoComp): SummaryCardComp {
   if (!satelliteInfo?.status) {
     return { label: "Satellite Status", value: "UNAVAILABLE", desc: "Invalid satellite UID" };
   }

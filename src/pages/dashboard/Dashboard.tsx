@@ -9,15 +9,18 @@ import { useSatelliteInfo } from "../../hooks/useSatellite";
 import { useBeaconInfo } from "../../hooks/useBeacon";
 
 export function Dashboard() {
+  // Beacon Information needed for other components
   const beaconInfo = useBeaconInfo();
+  const uid = beaconInfo?.uid ?? "";
+  const satelliteUID = beaconInfo?.satelliteUID ?? "";
 
-  const statusTelemetry = useStatusTelemetry(beaconInfo.uid);
-  const healthTelemetry = useHealthTelemetry(beaconInfo.uid);
-  const orientationTelemetry = useOrientationTelemetry(beaconInfo.uid);
+  const statusTelemetry = useStatusTelemetry(uid);
+  const healthTelemetry = useHealthTelemetry(uid);
+  const orientationTelemetry = useOrientationTelemetry(uid);
   const messageStream = useMessage(statusTelemetry.beaconName);
   
   // satelliteInfo only available if beacon provides a satellite UID
-  const satelliteInfo = useSatelliteInfo(beaconInfo.satelliteUID);
+  const satelliteInfo = useSatelliteInfo(satelliteUID);
 
   return (
     <main>

@@ -1,9 +1,9 @@
 import { useEffect, useState } from "react";
 import { fetchJWT } from "../api/auth";
-import { queryBeaconInfo } from "../api/queries";
+import { queryBeaconInfo, type BeaconInfo, type RawBeaconInfo } from "../api/queries";
 
 export function useBeaconInfo() {
-  const [beacInfo, setBeacInfo] = useState<any>(null);
+  const [beacInfo, setBeacInfo] = useState<BeaconInfo | null>(null);
 
   useEffect(() => {
     let cancelled = false;
@@ -13,7 +13,7 @@ export function useBeaconInfo() {
         const { token } = await fetchJWT();
         if (cancelled) return;
 
-        const data: any = await queryBeaconInfo(token);
+        const data: RawBeaconInfo = (await queryBeaconInfo(token)) as RawBeaconInfo;
         console.log("Beacon Info Data:", data);
         setBeacInfo(data.beacon[0]);
       } catch (err) {

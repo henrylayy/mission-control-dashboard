@@ -1,4 +1,4 @@
-import { MessageLine, type MessageLineComp } from "./MessageLine";
+import { MessageLine, type MessageLineComp } from "./MessageStreamLine";
 import "./MessageStreamCard.css";
 
 export type MessagesCollection= {

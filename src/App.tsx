@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { NavigationBar } from "./components/navigationBar/NavigationBar";
 import { Dashboard } from "./pages/dashboard/Dashboard";
-import { Message } from "./pages/messages/Message";
+import { Message } from "./pages/message/Message";
 
 function App() {
   const [page, setPage] = useState('dashboard');

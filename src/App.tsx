@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { NavigationBar } from "./components/navigationBar/NavigationBar";
 import { Dashboard } from "./pages/dashboard/Dashboard";
-import { Message } from "./pages/message/Message";
+import { MessagePage } from "./pages/message/MessagePage";
 
 function App() {
   const [page, setPage] = useState('dashboard');
@@ -14,7 +14,7 @@ function App() {
         <Dashboard/>
       </div>
       <div hidden={page === "dashboard"}>
-        <Message/>
+        <MessagePage/>
       </div>
     </main>
   );

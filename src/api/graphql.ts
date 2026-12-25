@@ -1,7 +1,7 @@
 import { createClient, type Client } from "graphql-ws";
 
 // FOR GRAPHQL QUERIES + MUTATIONS
-export async function gqlFetch<T>(token: string, query: string, variables?: Record<string, unknown>) : Promise<T> {
+export async function gqlFetch<T = unknown>(token: string, query: string, variables?: Record<string, unknown>) : Promise<T> {
   const url = import.meta.env.VITE_GRAPHQL_URL
 
   const response = await fetch(url, {

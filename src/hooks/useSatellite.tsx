@@ -14,9 +14,7 @@ export function useSatelliteInfo(satelliteUID: string) {
 
   useEffect(() => {
     // satellite UID is NULL -> no satellite connected
-    if (!satelliteUID) {
-      return;
-    }
+    if (!satelliteUID) return;
 
     let cancelled = false;
 

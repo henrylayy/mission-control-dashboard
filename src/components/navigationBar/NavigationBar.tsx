@@ -2,16 +2,28 @@ import { IoGridOutline } from "react-icons/io5";
 import { IoTerminalOutline } from "react-icons/io5";
 import "./NavigationBar.css";
 
-export function NavigationBar() {
+type NavigationBarComp = {
+  setPage: (page: string) => void;
+}
+
+export function NavigationBar({ setPage }: NavigationBarComp) {
   return (
     <header className="navBar">
       <div className="navBarTitle">Mission Control</div>
         <nav className="navBarButtonGroup">
-          <button className="navBarDashboardButton">
+          <button
+            type="button"
+            onClick={() => setPage("dashboard")}
+            className="navBarDashboardButton"
+          >
             <IoGridOutline className="dashboardButtonIcon"></IoGridOutline>
             <span>Dashboard</span>
           </button>
-          <button className="navBarMessageButton">
+          <button 
+            type="button"
+            onClick={() => setPage("message")}
+            className="navBarMessageButton"
+          >
             <IoTerminalOutline className="messageButtonIcon"></IoTerminalOutline>
             <span>Message</span>
           </button>

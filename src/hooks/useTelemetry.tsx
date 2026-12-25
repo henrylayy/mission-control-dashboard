@@ -2,58 +2,8 @@ import { useEffect, useState } from "react";
 import { fetchJWT } from "../api/auth";
 import { subscribeToStatusTelemetry, subscribeToOrientationTelemetry, subscribeToHealthTelemetry, type StatusTelemetry, type OrientationTelemetry, type HealthTelemetry } from "../api/subscriptions";
 
-export function useStatusTelemetry() {
+export function useStatusTelemetry(beaconUID: string) {
   const [telemetry, setTelemetry] = useState<StatusTelemetry | null>(null);
-
-  useEffect(() => {
-    let stop: (() => void) | undefined;
-    let cancelled = false;
-
-    async function load() {
-      // Token authentication
-      let token: string;
-      try {
-        ({ token } = await fetchJWT());
-      } catch (err) {
-        if (!cancelled) {
-          console.error("Authentication failed:", err);
-        }
-        return;
-      }
-      if (cancelled) return;
-
-      try {
-        stop = subscribeToStatusTelemetry(token, (data) => {
-          console.log("Status Telemetry data:", data);
-          setTelemetry(data.beacon[0]);
-        });
-      } catch (err) {
-        if (!cancelled) {
-          console.error("Status telemetry subscription failed:", err);
-        }
-      }
-    }
-    
-    load();
-
-    return () => {
-      cancelled = true;
-      stop?.();
-    };
-  }, []);
-
-  const statusTelemetry = {
-    beaconName: telemetry?.alias ?? "N/A",
-    beaconState: telemetry?.status ?? "unknown",
-    lastSeenAt: telemetry?.last_seen_at ?? null,
-    latestUpdate: telemetry?.updated_at ?? null
-  };
-
-  return statusTelemetry;
-}
-
-export function useOrientationTelemetry() {
-  const [telemetry, setTelemetry] = useState<OrientationTelemetry | null>(null);
 
   useEffect(() => {
     let stop: (() => void) | undefined;
@@ -64,10 +14,10 @@ export function useOrientationTelemetry() {
         const { token } = await fetchJWT();
         if (cancelled) return;
         
-        stop = subscribeToOrientationTelemetry(token, (data) => {
-          console.log("Orientation Telemetry data:", data);
-          setTelemetry(data.beacon_telemetry_message[0]);
-        }
+        stop = subscribeToStatusTelemetry(token, (data) => {
+          console.log("Status Telemetry data:", data);
+          setTelemetry(data.beacon[0]);
+        }, beaconUID
       );
       } catch (err) {
         if (!cancelled) {
@@ -82,7 +32,52 @@ export function useOrientationTelemetry() {
       cancelled = true;
       stop?.();
     };
-  }, []);
+  }, [beaconUID]);
+
+  const statusTelemetry = {
+    beaconName: telemetry?.alias ?? "N/A",
+    beaconState: telemetry?.status ?? "unknown",
+    lastSeenAt: telemetry?.last_seen_at ?? null,
+    latestUpdate: telemetry?.updated_at ?? null
+  };
+
+  return statusTelemetry;
+}
+
+export function useOrientationTelemetry(beaconUID: string) {
+  const [telemetry, setTelemetry] = useState<OrientationTelemetry | null>(null);
+
+  useEffect(() => {
+    // When beaconUID hasn't been retrieved yet
+    if (!beaconUID) return;
+
+    let stop: (() => void) | undefined;
+    let cancelled = false;
+
+    async function load() {
+      try {
+        const { token } = await fetchJWT();
+        if (cancelled) return;
+        
+        stop = subscribeToOrientationTelemetry(token, (data) => {
+          console.log("Orientation Telemetry data:", data);
+          setTelemetry(data.beacon_telemetry_message[0]);
+        }, beaconUID
+      );
+      } catch (err) {
+        if (!cancelled) {
+          console.error("Authentication failed:", err);
+        }
+      }
+    }
+
+    load();
+
+    return () => {
+      cancelled = true;
+      stop?.();
+    };
+  }, [beaconUID]);
 
   const orientationTelemetry = {
     coordinate: {
@@ -120,7 +115,7 @@ export function useOrientationTelemetry() {
   return orientationTelemetry;
 }
 
-export function useHealthTelemetry() {
+export function useHealthTelemetry(beaconUID: string) {
   const [telemetry, setTelemetry] = useState<HealthTelemetry | null>(null);
 
   useEffect(() => {
@@ -135,7 +130,7 @@ export function useHealthTelemetry() {
         stop = subscribeToHealthTelemetry(token, (data) => {
           console.log("Health Telemetry data:", data);
           setTelemetry(data.beacon_telemetry_message[0]);
-        }
+        }, beaconUID
       );
       } catch (err) {
         if (!cancelled) {
@@ -150,7 +145,7 @@ export function useHealthTelemetry() {
       cancelled = true;
       stop?.();
     };
-  }, []);
+  }, [beaconUID]);
 
   const healthTelemetry = {
     charging: telemetry?.battery_charging ?? null,

@@ -8,7 +8,7 @@ import { useMessage } from "../../hooks/useMessage";
 import { useSatelliteInfo } from "../../hooks/useSatellite";
 import { useBeaconInfo } from "../../hooks/useBeacon";
 
-export function Dashboard() {
+export function DashboardPage() {
   // Beacon Information needed for other components
   const beaconInfo = useBeaconInfo();
   const beaconUID = beaconInfo?.uid ?? "";

@@ -46,21 +46,23 @@ function satelliteCardInit(satelliteInfo: any): SummaryCardComp {
 // can cross relation with stateHelper.ts LATER
 function alertCardInit(telemetry: HealthRowItems["telemetry"]): SummaryCardComp {
   let numAlerts: number = 0;
+
+  // using != instead of !== to also capture undefined
   
   // for battery its alert below 20% is assumed "critical"
-  if (telemetry.batteryPercent! <= 20) {
+  if (telemetry.batteryPercent != null && telemetry.batteryPercent <= 20) {
     numAlerts += 1;
   }
 
-  if (telemetry.temperatureDeg! < -35 || telemetry.temperatureDeg! > 65) {
+  if (telemetry.temperatureDeg != null && (telemetry.temperatureDeg < -35 || telemetry.temperatureDeg > 65)) {
     numAlerts += 1;
   }
 
-  if (telemetry.latencyTime! > 50) {
+  if (telemetry.latencyTime != null && telemetry.latencyTime > 50) {
     numAlerts += 1;
   }
 
-  if (telemetry.signalTime! < 7) {
+  if (telemetry.signalTime != null && telemetry.signalTime < 7) {
     numAlerts += 1;
   }
 

@@ -2,28 +2,31 @@ import { StatusHeader } from "./statusHeader/StatusHeader";
 import { SummaryRow } from "./summary/SummaryRow";
 import { HealthRow } from "./health/HealthRow";
 import { OrientationRow } from "./orientation/OrientationRow";
-import { useStatusTelemetry, useOrientationTelemetry, useHealthTelemetry } from "../../hooks/useTelemetry";
 import { MessageStreamCard } from "./messageStream/MessageStreamCard";
+import { useStatusTelemetry, useOrientationTelemetry, useHealthTelemetry } from "../../hooks/useTelemetry";
 import { useMessage } from "../../hooks/useMessage";
+import { useSatelliteInfo } from "../../hooks/useSatellite";
+import { useBeaconInfo } from "../../hooks/useBeacon";
 
 export function Dashboard() {
-  const statusTelemetry = useStatusTelemetry();
+  const beaconInfo = useBeaconInfo();
 
-  const testCards = [
-    { label: "Overall Status", value: "SAFE", desc: "3 issues require attention" },
-    { label: "Satellite Trajectory", value: "ON TRACK", desc: "Current dashboard information is up-to-date" },
-    { label: "Active Alerts", value: 3, desc: "3 active alerts" },
-    { label: "Messages in Transit", value: 5, desc: "5 messsages transittng" },
-  ];
-
-  const healthTelemetry = useHealthTelemetry();
-  const orientationTelemetry = useOrientationTelemetry();
+  const statusTelemetry = useStatusTelemetry(beaconInfo.uid);
+  const healthTelemetry = useHealthTelemetry(beaconInfo.uid);
+  const orientationTelemetry = useOrientationTelemetry(beaconInfo.uid);
   const messageStream = useMessage(statusTelemetry.beaconName);
+  
+  // satelliteInfo only available if beacon provides a satellite UID
+  const satelliteInfo = useSatelliteInfo(beaconInfo.satelliteUID);
 
   return (
     <main>
-      <StatusHeader {...statusTelemetry} />
-      <SummaryRow cards={testCards}/>
+      <StatusHeader {...statusTelemetry}/>
+      <SummaryRow 
+        telemetry={healthTelemetry}
+        messages={messageStream}
+        satelliteInfo={satelliteInfo}
+      />
       <HealthRow telemetry={healthTelemetry}/>
       <OrientationRow telemetry={orientationTelemetry}/>
       <MessageStreamCard messages={messageStream}></MessageStreamCard>

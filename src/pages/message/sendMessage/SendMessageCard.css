@@ -9,8 +9,6 @@
   padding: 20px 20px;
   font-family: var(--font-main);
   margin: 0 15px 15px;
-
-  /* to add the row feature where it adds like gaps left and right of box */
 }
 
 .sendMessageCard h1 {
@@ -74,4 +72,14 @@
   border-color: #5E8262;
   color: #5E8262;
   border-width: 2px;
+}
+
+.messageSendRes {
+  background-color: var(--state-green);
+  padding: 3px 5px;
+  border-radius: 5px;
+  align-self: center;
+  font-size: small;
+  font-weight: bold;
+  margin-bottom: 0;
 }

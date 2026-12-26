@@ -38,6 +38,7 @@ export function useMessage(beaconAlias: string) {
   }, [beaconAlias]);
 
   const messages = telemetry?.map((msg: Message) => ({
+    messageUID: msg.uid ?? null,
     messageID: msg.custom_id ?? null,
     direction: msg.direction ?? null,
     killed: msg.killed ?? null,

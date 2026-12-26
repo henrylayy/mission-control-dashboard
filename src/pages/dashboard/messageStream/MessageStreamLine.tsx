@@ -2,6 +2,7 @@ import { formatMessageState } from "../../../utils/stateHelpers";
 import "./MessageStreamLine.css";
 
 export type MessageLineComp = {
+  messageUID?: string,
   messageID: number,
   direction: string,
   killed: boolean,

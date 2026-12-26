@@ -7,6 +7,8 @@ export function useMessage(beaconAlias: string) {
   const [telemetry, setTelemetry] = useState<Message[]>();
 
   useEffect(() => {
+    if (!beaconAlias) return;
+
     let stop: (() => void) | undefined;
     let cancelled = false;
 

@@ -1,0 +1,72 @@
+.sendMessageCard {
+  background-color: #2B2520;
+  border-style: solid;
+  border-color: #3A312A;
+  border-width: 1px;
+  border-radius: 20px;
+  height: auto;
+  width: auto;
+  padding: 20px 20px;
+  font-family: var(--font-main);
+  margin: 0 15px 15px;
+
+  /* to add the row feature where it adds like gaps left and right of box */
+}
+
+.sendMessageCard h1 {
+  color: #A89F96;
+  font-size: medium;
+  margin: 0;
+}
+
+.sendMessageCardDesc {
+  color: #DCD5CD;
+  font-size: smaller;
+  opacity: 75%;
+  margin: 0px 0px 10px;
+}
+
+.inputRow {
+  display: flex;
+  flex-direction: column;
+}
+
+.sendMessageCard input {
+  align-self: center;
+  box-sizing: border-box;
+  background-color: #332F2A;
+  height: 35px;
+  width: 100%;
+
+  border: solid;
+  border-color: #4A453E;
+  border-width: 1px;
+  border-radius: 5px;
+
+  color: #ffffff;
+  caret-color: #ffffff;
+  font-family: inherit;
+
+  padding: 10px;
+  margin-bottom: 10px;
+}
+
+.sendMessageCard button {
+  background-color: #E6DFD5;
+  height: 35px;
+
+  border: solid;
+  border-color: #C7BEB0;
+  border-width: 1px;
+  border-radius: 5px;
+  
+  color: #26231F;
+  font-family: inherit;
+  font-weight: bold;
+}
+
+.sendMessageCard button:hover {
+  border-color: #5E8262;
+  color: #5E8262;
+  border-width: 2px;
+}

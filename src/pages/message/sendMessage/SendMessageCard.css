@@ -51,6 +51,11 @@
   margin-bottom: 10px;
 }
 
+.sendMessageCard input:focus::placeholder {
+  /* brighten the filler text on click */
+  color: #DCD5CD;
+}
+
 .sendMessageCard button {
   background-color: #E6DFD5;
   height: 35px;

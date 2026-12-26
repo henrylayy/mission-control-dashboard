@@ -1,21 +1,18 @@
-import { StatusHeader } from "./statusHeader/StatusHeader";
 import { SummaryRow } from "./summary/SummaryRow";
 import { HealthRow } from "./health/HealthRow";
 import { OrientationRow } from "./orientation/OrientationRow";
 import { MessageStreamCard } from "./messageStream/MessageStreamCard";
-import { useStatusTelemetry, useOrientationTelemetry, useHealthTelemetry } from "../../hooks/useTelemetry";
+import { useOrientationTelemetry, useHealthTelemetry } from "../../hooks/useTelemetry";
 import { useMessage } from "../../hooks/useMessage";
 import { useSatelliteInfo } from "../../hooks/useSatellite";
-import { useBeaconInfo } from "../../hooks/useBeacon";
 
-export function Dashboard() {
-  // Beacon Information needed for other components
-  const beaconInfo = useBeaconInfo();
-  const beaconUID = beaconInfo?.uid ?? "";
-  const beaconAlias = beaconInfo?.alias ?? "";
-  const satelliteUID = beaconInfo?.satelliteUID ?? "";
+export type DashboardPageComp = {
+  beaconUID: string,
+  beaconAlias: string,
+  satelliteUID: string
+}
 
-  const statusTelemetry = useStatusTelemetry(beaconUID);
+export function DashboardPage({ beaconUID, beaconAlias, satelliteUID }: DashboardPageComp) {
   const healthTelemetry = useHealthTelemetry(beaconUID);
   const orientationTelemetry = useOrientationTelemetry(beaconUID);
   const messageStream = useMessage(beaconAlias);
@@ -25,7 +22,6 @@ export function Dashboard() {
 
   return (
     <main>
-      <StatusHeader {...statusTelemetry}/>
       <SummaryRow 
         telemetry={healthTelemetry}
         messages={messageStream}

@@ -6,6 +6,8 @@ export function useStatusTelemetry(beaconUID: string) {
   const [telemetry, setTelemetry] = useState<StatusTelemetry | null>(null);
 
   useEffect(() => {
+    if (!beaconUID) return;
+
     let stop: (() => void) | undefined;
     let cancelled = false;
 
@@ -48,7 +50,6 @@ export function useOrientationTelemetry(beaconUID: string) {
   const [telemetry, setTelemetry] = useState<OrientationTelemetry | null>(null);
 
   useEffect(() => {
-    // When beaconUID hasn't been retrieved yet
     if (!beaconUID) return;
 
     let stop: (() => void) | undefined;
@@ -119,6 +120,8 @@ export function useHealthTelemetry(beaconUID: string) {
   const [telemetry, setTelemetry] = useState<HealthTelemetry | null>(null);
 
   useEffect(() => {
+    if (!beaconUID) return;
+
     let stop: (() => void) | undefined;
     let cancelled = false;
 

@@ -1,15 +1,16 @@
 import { useEffect, useState } from "react";
-import { formatBeaconState, connectionLabelState } from "../../../utils/stateHelpers";
+import { formatBeaconState, connectionLabelState } from "../../utils/stateHelpers";
 import "./StatusHeader.css";
 
 type StatusHeaderComp = {
+  pageName: string,
   beaconName: string,
   beaconState: string,
   lastSeenAt: string | null,
   latestUpdate: number | null
 }
 
-export function StatusHeader({ beaconName, beaconState, lastSeenAt, latestUpdate } : StatusHeaderComp) {
+export function StatusHeader({ pageName, beaconName, beaconState, lastSeenAt, latestUpdate } : StatusHeaderComp) {
   const timeDiff = TimeDiffCalc(latestUpdate); 
   const [label, isConnected] = connectionLabelState(timeDiff);
   const formattedBeaconState = formatBeaconState(beaconState);
@@ -17,7 +18,7 @@ export function StatusHeader({ beaconName, beaconState, lastSeenAt, latestUpdate
   return (
     <div className="statusHeader">
       <div className="statusHeaderTop">
-        <h1 className="statusHeaderTitle">Dashboard</h1>
+        <h1 className="statusHeaderTitle">{pageName}</h1>
         <div className="statusHeaderState">
           <span className={`statusHeaderCircle ${isConnected ? "Connected" : "Disconnected"}`}></span>
           <p>{isConnected ? `${label} · updated ${timeDiff}` : "Disconnected"}</p>

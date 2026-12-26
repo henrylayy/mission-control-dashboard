@@ -1,4 +1,4 @@
-import { MessageLine, type MessageLineComp } from "./MessageLine";
+import { MessageLine, type MessageLineComp } from "./MessageStreamLine";
 import "./MessageStreamCard.css";
 
 export type MessagesCollection= {
@@ -29,7 +29,7 @@ export function MessageStreamCard({ messages }: MessagesCollection) {
       <div className="messageStreamCardLines">
         {messages?.map((msg: MessageLineComp) => (
           <MessageLine
-            key={msg.messageID}
+            key={msg.messageUID}
             messageID={msg.messageID}
             direction={msg.direction}
             killed={msg.killed}

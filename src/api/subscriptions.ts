@@ -126,6 +126,7 @@ export function subscribeToOrientationTelemetry(token: string, onData: (data: Ra
 
 // SUBSCRIPTION : MESSAGES
 export type Message = {
+  uid: string,
   custom_id: number,
   direction: string,
   killed: boolean,
@@ -143,6 +144,7 @@ const WATCH_MESSAGES = `
       order_by: { created_at: desc }
       where: { direction: { _in: [downstream, upstream] }, beacon: { alias: { _eq: $beaconAlias } } }
     ) {
+      uid
       custom_id
       direction
       killed

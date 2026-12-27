@@ -6,8 +6,7 @@ export type BeaconInfo = {
   alias: string,
   satellite_uid: string | null,
   beacon_type: string,
-  send_mode: string,
-  imei: string
+  send_mode: string
 }
 
 export type RawBeaconInfo = {
@@ -26,7 +25,6 @@ const FETCH_BEACON_INFO = `
       # Beacon Info Card Fields
       beacon_type
       send_mode
-      imei
     }
   }
 `;

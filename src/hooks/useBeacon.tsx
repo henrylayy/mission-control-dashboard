@@ -35,8 +35,7 @@ export function useBeaconInfo() {
     alias: beacInfo?.alias ?? null,
     satelliteUID: beacInfo?.satellite_uid ?? null,
     beaconType: beacInfo?.beacon_type ?? null,
-    sendMode: beacInfo?.send_mode ?? null,
-    imei: beacInfo?.imei ?? null
+    sendMode: beacInfo?.send_mode ?? null
   };
 
   return beaconInfo;

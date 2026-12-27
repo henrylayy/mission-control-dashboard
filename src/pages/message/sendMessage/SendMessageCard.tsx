@@ -2,7 +2,11 @@ import { useState } from "react";
 import "./SendMessageCard.css";
 import { useSendMessage } from "../../../hooks/useSendMessage";
 
-export function SendMessageCard() {
+type SendMessageCardComp = {
+  beaconUID: string
+}
+
+export function SendMessageCard({ beaconUID } : SendMessageCardComp) {
   const [string, saveString] = useState<string>("");
   const { message, sendMessage } = useSendMessage();
 
@@ -21,7 +25,7 @@ export function SendMessageCard() {
           onChange={msg => saveString(msg.target.value)}
         />
         <button
-          onClick={() => sendMessage(string)}
+          onClick={() => sendMessage(string, beaconUID)}
         >Send</button>
         <p className="messageSendRes" hidden={!message}>
           {message ? "Message Succesfully Sent" : null}

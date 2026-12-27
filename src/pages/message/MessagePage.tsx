@@ -2,14 +2,15 @@ import { SendMessageCard } from "./sendMessage/SendMessageCard";
 import { MessageStreamCard } from "./messageStream/MessageStreamCard";
 import type { MessageLineComp } from "./messageStream/MessageStreamLine";
 
-type MessagePageComp = {
+export type MessagePageComp = {
+  beaconUID: string,
   messageStream: MessageLineComp[] | undefined
 }
 
-export function MessagePage({ messageStream }: MessagePageComp) {
+export function MessagePage({ beaconUID, messageStream }: MessagePageComp) {
   return (
     <div className="messagePage">
-      <SendMessageCard/>
+      <SendMessageCard beaconUID={beaconUID}/>
       <MessageStreamCard messages={messageStream}/>
     </div>
   );

@@ -14,14 +14,14 @@ export type RawSendMessage = {
 }
 
 const SEND_MSG_STRING = `
-  mutation SendMessageString($payload_string: String!) {
+  mutation SendMessageString($payloadStr: String!, $beaconUid: uuid!) {
     insert_message(
       objects: [
         {
-          beacon_uid: "985141ba-f0f6-44bd-81ff-31a91fdf1925"
+          beacon_uid: $beaconUid
           direction: upstream
           custom_id: 1242123
-          payload_string: $payload_string
+          payload_string: $payloadStr
         }
       ]
     ) {
@@ -32,6 +32,6 @@ const SEND_MSG_STRING = `
   }
 `;
 
-export function mutateMessageString(token: string, payload_string: string) {
-  return gqlFetch(token, SEND_MSG_STRING, { payload_string });
+export function mutateMessageString(token: string, payloadStr: string, beaconUid: string) {
+  return gqlFetch(token, SEND_MSG_STRING, { payloadStr, beaconUid });
 }

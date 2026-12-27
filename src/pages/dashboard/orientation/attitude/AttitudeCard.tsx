@@ -35,20 +35,26 @@ export function AttitudeCard({ acceleration, rotation, orientation, precision, f
       <hr/>
       <div className="attitudeCardRow">
         <p className="p1">Acceleration X/Y/Z (g)</p>
-        <p className="p2">{acceleration.x} / {acceleration.y} / {acceleration.z} </p>
-        <p className="p3">± {precision.acceleration}</p>
+        <p className="p2">
+          {acceleration.x} / {acceleration.y} / {acceleration.z} 
+          <span className="precision"> (± {precision.acceleration})</span>
+        </p>
       </div>
       <hr/>
       <div className="attitudeCardRow">
         <p className="p1">Rotation X/Y/Z (DPS)</p>
-        <p className="p2">{rotation.x} / {rotation.y} / {rotation.z}</p>
-        <p className="p3">± {precision.rotation}</p>
+        <p className="p2">
+          {rotation.x} / {rotation.y} / {rotation.z}
+          <span className="precision"> (± {precision.rotation})</span>
+        </p>
       </div>
       <hr/>
       <div className="attitudeCardRow">
         <p className="p1">Orientation X/Y (°)</p>
-        <p className="p2">{orientation.x.toFixed(3)} / {orientation.y.toFixed(3)}</p>
-        <p className="p3">± {precision.orientation}</p>
+        <p className="p2">
+          {orientation.x.toFixed(3)} / {orientation.y.toFixed(3)}
+          <span className="precision"> (± {precision.orientation})</span>
+        </p>
       </div>
       <hr/>
       <div className="attitudeCardRow">

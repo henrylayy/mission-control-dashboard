@@ -32,7 +32,6 @@ function App() {
         setSelectedBeacon={setSelectedBeacon}
         {...statusTelemetry}
       />
-
       <div hidden={page === "message"}>
         <DashboardPage beaconInfo={beaconInfo} messageStream={messageStream}/>
       </div>

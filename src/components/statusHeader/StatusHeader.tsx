@@ -27,12 +27,11 @@ export function StatusHeader({ pageName, beaconList, selectedBeacon, setSelected
           <p>{isConnected ? `${label} · updated ${timeDiff}` : "Disconnected"}</p>
         </div>
       </div>
-
       <div className="statusHeaderBot">
         <select
           className="beaconSelect"
           value={selectedBeacon ?? ""}
-          onChange={(b) => setSelectedBeacon(b.target.value)}
+          onChange={(beacon) => setSelectedBeacon(beacon.target.value)}
         >
           {beaconList.map((beacon) => (
             <option key={beacon.uid} value={beacon.uid}>

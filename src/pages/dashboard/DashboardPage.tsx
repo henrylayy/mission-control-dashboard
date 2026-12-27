@@ -4,6 +4,8 @@ import { OrientationRow } from "./orientation/OrientationRow";
 import { useOrientationTelemetry, useHealthTelemetry } from "../../hooks/useTelemetry";
 import { useSatelliteInfo } from "../../hooks/useSatellite";
 import type { MessageLineComp } from "../message/messageStream/MessageStreamLine";
+import { VisualiserRow } from "./visualiser/VisualiserRow";
+import "./DashboardPage.css";
 
 export type DashboardPageComp = {
   beaconInfo: {
@@ -32,6 +34,7 @@ export function DashboardPage({ beaconInfo, messageStream }: DashboardPageComp) 
         satelliteInfo={satelliteInfo}
       />
       <HealthRow telemetry={healthTelemetry}/>
+      <VisualiserRow/>
       <OrientationRow telemetry={orientationTelemetry}/>
     </main>
   );

@@ -1,0 +1,28 @@
+.satelliteViewerCard {
+  background-color: #2B2520;
+  border-style: solid;
+  border-color: #3A312A;
+  border-width: 1px;
+  border-radius: 20px;
+  height: auto;
+  width: auto;
+  padding: 20px 25px;
+  font-family: var(--font-main);
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  grid-column: span 3;  
+}
+
+.satelliteViewerCard h1 {
+  color: #A89F96;
+  font-size: medium;
+  margin: 0;
+}
+
+.satelliteViewerCard img {
+  width: 300px;
+  align-self: center;
+}

@@ -2,28 +2,38 @@ import type { HealthRowItems } from "../health/HealthRow";
 import type { MessagesCollection } from "../../message/messageStream/MessageStreamCard";
 import { SummaryCard, type SummaryCardComp } from "./SummaryCard";
 import { type SatelliteInfoComp } from "../../../hooks/useSatellite";
+import type { DashboardPageComp } from "../DashboardPage";
 import "./SummaryRow.css";
 
 type SummaryRowComp = {
+  beaconInfo: DashboardPageComp["beaconInfo"],
   telemetry: HealthRowItems["telemetry"],
   messages: MessagesCollection["messages"],
   satelliteInfo: SatelliteInfoComp | null
 }
 
-export function SummaryRow({ telemetry, messages, satelliteInfo }: SummaryRowComp) {
-  const placeholder = { label: "CHANGE TO BEACON INFO", value: "-----", desc: "-----" }
+export function SummaryRow({ beaconInfo, telemetry, messages, satelliteInfo }: SummaryRowComp) {
+  const beaconInfoCard = beaconInfoCardInit(beaconInfo);
   const satelliteCard = satelliteCardInit(satelliteInfo);
   const alertCard = alertCardInit(telemetry);
   const msgTransitCard = msgTransitCardInit(messages);
 
   return (
     <div className="summaryRow">
-      <SummaryCard {...placeholder} />
+      <SummaryCard {...beaconInfoCard} />
       <SummaryCard {...satelliteCard} />
       <SummaryCard {...alertCard} />
       <SummaryCard {...msgTransitCard} />
     </div>
   );
+}
+
+function beaconInfoCardInit(beaconInfo: SummaryRowComp["beaconInfo"]): SummaryCardComp {
+  if (beaconInfo?.sendMode === null && beaconInfo?.beaconType === null) {
+    return { label: "Beacon Information", value: "N/A", desc: "Send Mode · Type"};
+  }
+
+  return { label: "Beacon Information", value: `${beaconInfo?.sendMode} · ${beaconInfo?.beaconType}`, desc: "Send Mode · Type"};
 }
 
 function satelliteCardInit(satelliteInfo: SummaryRowComp["satelliteInfo"]): SummaryCardComp {

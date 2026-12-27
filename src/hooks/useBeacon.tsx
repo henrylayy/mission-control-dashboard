@@ -31,10 +31,11 @@ export function useBeaconInfo() {
   }, []);
 
   const beaconInfo = {
-    uid: beacInfo?.uid,
+    uid: beacInfo?.uid ?? null,
     alias: beacInfo?.alias ?? null,
-    satcatID: beacInfo?.beacon_type ?? null,
-    satelliteUID: beacInfo?.satellite_uid ?? null
+    satelliteUID: beacInfo?.satellite_uid ?? null,
+    beaconType: beacInfo?.beacon_type ?? null,
+    sendMode: beacInfo?.send_mode ?? null
   };
 
   return beaconInfo;

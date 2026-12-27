@@ -4,8 +4,9 @@ import { gqlFetch } from "./graphql";
 export type BeaconInfo = {
   uid: string,
   alias: string,
+  satellite_uid: string | null,
   beacon_type: string,
-  satellite_uid: string | null
+  send_mode: string
 }
 
 export type RawBeaconInfo = {
@@ -19,8 +20,11 @@ const FETCH_BEACON_INFO = `
     ) {
       uid
       alias
-      beacon_type
       satellite_uid
+      
+      # Beacon Info Card Fields
+      beacon_type
+      send_mode
     }
   }
 `;

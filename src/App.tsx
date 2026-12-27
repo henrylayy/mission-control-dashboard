@@ -28,7 +28,7 @@ function App() {
         <DashboardPage beaconUID={beaconUID} satelliteUID={satelliteUID} messageStream={messageStream}/>
       </div>
       <div hidden={page === "dashboard"}>
-        <MessagePage messageStream={messageStream}/>
+        <MessagePage beaconUID={beaconUID} messageStream={messageStream}/>
       </div>
     </main>
   );

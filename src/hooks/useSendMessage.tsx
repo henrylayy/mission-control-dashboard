@@ -16,13 +16,13 @@ export function useSendMessage() {
     return () => clearTimeout(timer);
   }, [message]);
 
-  async function sendMessage(payloadStr: string) {
+  async function sendMessage(payloadStr: string, beaconUID: string) {
     // UI requires minimum 1 character
     if (payloadStr === "") return;
 
     try {
       const { token } = await fetchJWT();
-      const data = (await mutateMessageString(token, payloadStr)) as RawSendMessage;
+      const data = (await mutateMessageString(token, payloadStr, beaconUID)) as RawSendMessage;
       console.log("Sent Message response:", data);
 
       // null case would hit useEffect and do nothing

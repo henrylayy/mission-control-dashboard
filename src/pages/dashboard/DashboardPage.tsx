@@ -5,22 +5,28 @@ import { useOrientationTelemetry, useHealthTelemetry } from "../../hooks/useTele
 import { useSatelliteInfo } from "../../hooks/useSatellite";
 import type { MessageLineComp } from "../message/messageStream/MessageStreamLine";
 
-type DashboardPageComp = {
-  beaconUID: string,
-  satelliteUID: string,
+export type DashboardPageComp = {
+  beaconInfo: {
+    uid: string | null,
+    alias: string | null,
+    satelliteUID: string | null,
+    beaconType: string | null,
+    sendMode: string | null
+  },
   messageStream: MessageLineComp[] | undefined
 }
 
-export function DashboardPage({ beaconUID, satelliteUID, messageStream }: DashboardPageComp) {
-  const healthTelemetry = useHealthTelemetry(beaconUID);
-  const orientationTelemetry = useOrientationTelemetry(beaconUID);
+export function DashboardPage({ beaconInfo, messageStream }: DashboardPageComp) {
+  const healthTelemetry = useHealthTelemetry(beaconInfo.uid ?? "");
+  const orientationTelemetry = useOrientationTelemetry(beaconInfo.uid ?? "");
   
   // satelliteInfo only available if beacon provides a satellite UID
-  const satelliteInfo = useSatelliteInfo(satelliteUID);
+  const satelliteInfo = useSatelliteInfo(beaconInfo.satelliteUID ?? "");
 
   return (
     <main>
-      <SummaryRow 
+      <SummaryRow
+        beaconInfo={beaconInfo}
         telemetry={healthTelemetry}
         messages={messageStream}
         satelliteInfo={satelliteInfo}

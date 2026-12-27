@@ -14,7 +14,7 @@ function App() {
   const beaconInfo = useBeaconInfo();
   const beaconUID = beaconInfo?.uid ?? "";
   const beaconAlias = beaconInfo?.alias ?? "";
-  const satelliteUID = beaconInfo?.satelliteUID ?? "";
+  
   const statusTelemetry = useStatusTelemetry(beaconUID);
   const messageStream = useMessage(beaconAlias);
   
@@ -25,7 +25,7 @@ function App() {
       <StatusHeader pageName={page === "dashboard" ? "Dashboard" : "Message"} {...statusTelemetry}></StatusHeader>
 
       <div hidden={page === "message"}>
-        <DashboardPage beaconUID={beaconUID} satelliteUID={satelliteUID} messageStream={messageStream}/>
+        <DashboardPage beaconInfo={beaconInfo} messageStream={messageStream}/>
       </div>
       <div hidden={page === "dashboard"}>
         <MessagePage beaconUID={beaconUID} messageStream={messageStream}/>

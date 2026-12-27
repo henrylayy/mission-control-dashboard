@@ -1,75 +1,39 @@
-# React + TypeScript + Vite
+# Mission Control Dashboard
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+This is a frontend project that connects to ANT61's Beacon System API, serving as an interface between the users and the underlying system. The objective was to *"develop a mission control dashboard that gives an operator meaningful insight into the current state of the system"* as requested by ANT61 for their Web Stream Internship Task.
 
-Currently, two official plugins are available:
+## 📋 Prerequisites
+Please ensure that you have the following installed :
+- [NodeJS](https://nodejs.org/)
+- [NPM (Node Package Manager)](https://www.npmjs.com/)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## 🚀 Installation Guide
 
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+### 1. Clone the repository
+```
+git clone <repository-URL>
+cd telemetry-dashboard
+```
+### 2. Install relevant dependencies
+```
+npm install
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+### 3. Configure environment variables
+Create a `.env` file in the root directory of the project and add the following environment variables. Ensure that you have changed `<API_KEY_HERE>` with your API key.
 ```
+VITE_AUTH_URL=/auth-api
+VITE_GRAPHQL_URL=https://api-demo.beacon.ant61.com/v1/graphql
+VITE_API_KEY=<API_KEY_HERE>
+```
+
+### 3. Start the application
+You can start the application by running :
+```
+npm run dev
+```
+
+## 📄 License
+This project utilises [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0.html).
+
+Any utilisation of ANT61's logo throughout this project has been authorised by ANT61 (see copy of [authorisation email (PDF)](docs/ant61-authorisation.pdf)). Please not that any "blacked out" areas are for privacy reasons.

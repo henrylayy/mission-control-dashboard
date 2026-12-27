@@ -1,21 +1,19 @@
 import { SummaryRow } from "./summary/SummaryRow";
 import { HealthRow } from "./health/HealthRow";
 import { OrientationRow } from "./orientation/OrientationRow";
-import { MessageStreamCard } from "./messageStream/MessageStreamCard";
 import { useOrientationTelemetry, useHealthTelemetry } from "../../hooks/useTelemetry";
-import { useMessage } from "../../hooks/useMessage";
 import { useSatelliteInfo } from "../../hooks/useSatellite";
+import type { MessageLineComp } from "../message/messageStream/MessageStreamLine";
 
-export type DashboardPageComp = {
+type DashboardPageComp = {
   beaconUID: string,
-  beaconAlias: string,
-  satelliteUID: string
+  satelliteUID: string,
+  messageStream: MessageLineComp[] | undefined
 }
 
-export function DashboardPage({ beaconUID, beaconAlias, satelliteUID }: DashboardPageComp) {
+export function DashboardPage({ beaconUID, satelliteUID, messageStream }: DashboardPageComp) {
   const healthTelemetry = useHealthTelemetry(beaconUID);
   const orientationTelemetry = useOrientationTelemetry(beaconUID);
-  const messageStream = useMessage(beaconAlias);
   
   // satelliteInfo only available if beacon provides a satellite UID
   const satelliteInfo = useSatelliteInfo(satelliteUID);
@@ -29,7 +27,6 @@ export function DashboardPage({ beaconUID, beaconAlias, satelliteUID }: Dashboar
       />
       <HealthRow telemetry={healthTelemetry}/>
       <OrientationRow telemetry={orientationTelemetry}/>
-      <MessageStreamCard messages={messageStream}></MessageStreamCard>
     </main>
   );
 }

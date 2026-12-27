@@ -133,7 +133,7 @@ export type Message = {
   current_node: string
 }
 
-type RawMessages = {
+export type RawMessages = {
   message: Message[]
 }
 

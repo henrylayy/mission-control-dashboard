@@ -5,6 +5,7 @@ import { MessagePage } from "./pages/message/MessagePage";
 import { StatusHeader } from "./components/statusHeader/StatusHeader";
 import { useBeaconInfo } from "./hooks/useBeacon";
 import { useStatusTelemetry } from "./hooks/useTelemetry";
+import { useMessage } from "./hooks/useMessage";
 
 function App() {
   const [page, setPage] = useState('dashboard');
@@ -15,6 +16,7 @@ function App() {
   const beaconAlias = beaconInfo?.alias ?? "";
   const satelliteUID = beaconInfo?.satelliteUID ?? "";
   const statusTelemetry = useStatusTelemetry(beaconUID);
+  const messageStream = useMessage(beaconAlias);
   
   // Using hidden so it doesn't have to keep calling API to regenerate page
   return (
@@ -23,10 +25,10 @@ function App() {
       <StatusHeader pageName={page === "dashboard" ? "Dashboard" : "Message"} {...statusTelemetry}></StatusHeader>
 
       <div hidden={page === "message"}>
-        <DashboardPage beaconUID={beaconUID} beaconAlias={beaconAlias} satelliteUID={satelliteUID}/>
+        <DashboardPage beaconUID={beaconUID} satelliteUID={satelliteUID} messageStream={messageStream}/>
       </div>
       <div hidden={page === "dashboard"}>
-        <MessagePage/>
+        <MessagePage messageStream={messageStream}/>
       </div>
     </main>
   );

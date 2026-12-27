@@ -1,5 +1,5 @@
 import type { HealthRowItems } from "../health/HealthRow";
-import type { MessagesCollection } from "../messageStream/MessageStreamCard";
+import type { MessagesCollection } from "../../message/messageStream/MessageStreamCard";
 import { SummaryCard, type SummaryCardComp } from "./SummaryCard";
 import { type SatelliteInfoComp } from "../../../hooks/useSatellite";
 import "./SummaryRow.css";

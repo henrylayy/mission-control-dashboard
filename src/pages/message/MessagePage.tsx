@@ -1,6 +1,6 @@
 import { SendMessageCard } from "./sendMessage/SendMessageCard";
-import { MessageStreamCard } from "../dashboard/messageStream/MessageStreamCard";
-import type { MessageLineComp } from "../dashboard/messageStream/MessageStreamLine";
+import { MessageStreamCard } from "./messageStream/MessageStreamCard";
+import type { MessageLineComp } from "./messageStream/MessageStreamLine";
 
 type MessagePageComp = {
   messageStream: MessageLineComp[] | undefined

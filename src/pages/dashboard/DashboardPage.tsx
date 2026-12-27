@@ -3,7 +3,7 @@ import { HealthRow } from "./health/HealthRow";
 import { OrientationRow } from "./orientation/OrientationRow";
 import { useOrientationTelemetry, useHealthTelemetry } from "../../hooks/useTelemetry";
 import { useSatelliteInfo } from "../../hooks/useSatellite";
-import type { MessageLineComp } from "./messageStream/MessageStreamLine";
+import type { MessageLineComp } from "../message/messageStream/MessageStreamLine";
 
 type DashboardPageComp = {
   beaconUID: string,

@@ -1,16 +1,19 @@
 import { useEffect, useState } from "react";
 import { formatBeaconState, connectionLabelState } from "../../utils/stateHelpers";
+import { type BeaconSelect } from "../../api/queries";
 import "./StatusHeader.css";
 
 type StatusHeaderComp = {
   pageName: string,
-  beaconName: string,
+  beaconList: BeaconSelect[],
+  selectedBeacon: string | null,
+  setSelectedBeacon: (beaconUID: string) => void,
   beaconState: string,
   lastSeenAt: string | null,
-  latestUpdate: number | null
+  latestUpdate: number | null,
 }
 
-export function StatusHeader({ pageName, beaconName, beaconState, lastSeenAt, latestUpdate } : StatusHeaderComp) {
+export function StatusHeader({ pageName, beaconList, selectedBeacon, setSelectedBeacon, beaconState, lastSeenAt, latestUpdate } : StatusHeaderComp) {
   const timeDiff = TimeDiffCalc(latestUpdate); 
   const [label, isConnected] = connectionLabelState(timeDiff);
   const formattedBeaconState = formatBeaconState(beaconState);
@@ -24,9 +27,18 @@ export function StatusHeader({ pageName, beaconName, beaconState, lastSeenAt, la
           <p>{isConnected ? `${label} · updated ${timeDiff}` : "Disconnected"}</p>
         </div>
       </div>
-
       <div className="statusHeaderBot">
-        <p className="p1">Beacon: <i>{beaconName}</i></p>
+        <select
+          className="beaconSelect"
+          value={selectedBeacon ?? ""}
+          onChange={(beacon) => setSelectedBeacon(beacon.target.value)}
+        >
+          {beaconList.map((beacon) => (
+            <option key={beacon.uid} value={beacon.uid}>
+              {beacon.alias}
+            </option>
+          ))}
+        </select>
         <p className={`p2 ${formattedBeaconState.stateColour}`}>{formattedBeaconState.state}</p>
         <p className="p3">{lastSeenAt ? `· Last Seen ${new Date(lastSeenAt).toLocaleString("en-AU")}` : ""}</p>
       </div>

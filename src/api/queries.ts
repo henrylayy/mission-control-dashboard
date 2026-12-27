@@ -1,6 +1,28 @@
 import { gqlFetch } from "./graphql";
 
-// QUERY : BEACON INFO
+export type BeaconSelect = {
+  uid: string,
+  alias: string
+}
+
+export type RawBeaconSelect = {
+  beacon: BeaconSelect[]
+}
+
+const FETCH_BEACON_SELECT = `
+  query FetchBeaconSelect {
+    beacon {
+      uid
+      alias
+    }
+  }
+`;
+
+export function queryBeaconSelect(token: string) {
+  return gqlFetch(token, FETCH_BEACON_SELECT);
+}
+
+// QUERY : SINGULAR BEACON INFO
 export type BeaconInfo = {
   uid: string,
   alias: string,
@@ -14,9 +36,9 @@ export type RawBeaconInfo = {
 }
 
 const FETCH_BEACON_INFO = `
-  query FetchBeaconInfo {
+  query FetchBeaconInfo($beaconUid: uuid!) {
     beacon(
-      where: { uid: { _eq: "985141ba-f0f6-44bd-81ff-31a91fdf1925" } }
+      where: { uid: { _eq: $beaconUid } }
     ) {
       uid
       alias
@@ -29,8 +51,8 @@ const FETCH_BEACON_INFO = `
   }
 `;
 
-export function queryBeaconInfo(token: string) {
-  return gqlFetch(token, FETCH_BEACON_INFO);
+export function queryBeaconInfo(token: string, beaconUid: string) {
+  return gqlFetch(token, FETCH_BEACON_INFO, { beaconUid });
 }
 
 // QUERY : SATELLITE INFO

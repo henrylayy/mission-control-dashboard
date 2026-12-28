@@ -1,16 +1,17 @@
 import { gqlFetch } from "./graphql";
 
-export type BeaconSelect = {
+// QUERY : LIST OF AVAILABLE BEACONS
+export type BeaconList = {
   uid: string,
   alias: string
 }
 
-export type RawBeaconSelect = {
-  beacon: BeaconSelect[]
+export type RawBeaconList = {
+  beacon: BeaconList[]
 }
 
-const FETCH_BEACON_SELECT = `
-  query FetchBeaconSelect {
+const FETCH_BEACON_LIST = `
+  query FetchBeaconList {
     beacon {
       uid
       alias
@@ -18,11 +19,11 @@ const FETCH_BEACON_SELECT = `
   }
 `;
 
-export function queryBeaconSelect(token: string) {
-  return gqlFetch(token, FETCH_BEACON_SELECT);
+export function queryBeaconList(token: string) {
+  return gqlFetch(token, FETCH_BEACON_LIST);
 }
 
-// QUERY : SINGULAR BEACON INFO
+// QUERY : REQUESTED INFO OF A BEACON
 export type BeaconInfo = {
   uid: string,
   alias: string,

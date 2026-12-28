@@ -1,9 +1,9 @@
 import { useEffect, useState } from "react";
 import { fetchJWT } from "../api/auth";
-import { queryBeaconSelect, queryBeaconInfo, type BeaconInfo, type RawBeaconInfo, type BeaconSelect, type RawBeaconSelect } from "../api/queries";
+import { queryBeaconList, queryBeaconInfo, type BeaconInfo, type RawBeaconInfo, type BeaconList, type RawBeaconList } from "../api/queries";
 
-export function useBeaconSelect() {
-  const [bSelect, setBSelect] = useState<BeaconSelect[]>([]);
+export function useBeaconList() {
+  const [bList, setBList] = useState<BeaconList[]>([]);
 
   useEffect(() => {
     let cancelled = false;
@@ -13,9 +13,9 @@ export function useBeaconSelect() {
         const { token } = await fetchJWT();
         if (cancelled) return;
 
-        const data = (await queryBeaconSelect(token)) as RawBeaconSelect;
-        console.log("Beacon Info Data:", data);
-        setBSelect(data.beacon);
+        const data = (await queryBeaconList(token)) as RawBeaconList;
+        console.log("Beacon List:", data);
+        setBList(data.beacon);
       } catch (err) {
         if (!cancelled) {
           console.error("Authentication failed:", err);
@@ -30,7 +30,7 @@ export function useBeaconSelect() {
     };
   }, []);
 
-  const beaconUidList = bSelect.map((b) => ({
+  const beaconUidList = bList.map((b) => ({
     uid: b?.uid ?? "",
     alias: b?.alias ?? ""
   }));
@@ -38,10 +38,8 @@ export function useBeaconSelect() {
   return beaconUidList;
 }
 
-
-// SINGULAR BEACON INFO
 export function useBeaconInfo(beaconUID: string) {
-  const [beacInfo, setBeacInfo] = useState<BeaconInfo | null>(null);
+  const [bInfo, setBInfo] = useState<BeaconInfo | null>(null);
 
   useEffect(() => {
     if (!beaconUID) return;
@@ -53,8 +51,8 @@ export function useBeaconInfo(beaconUID: string) {
         if (cancelled) return;
 
         const data: RawBeaconInfo = (await queryBeaconInfo(token, beaconUID)) as RawBeaconInfo;
-        console.log("Beacon List:", data);
-        setBeacInfo(data.beacon[0]);
+        console.log("Selected Beacon:", data);
+        setBInfo(data.beacon[0]);
       } catch (err) {
         if (!cancelled) {
           console.error("Authentication failed:", err);
@@ -70,11 +68,11 @@ export function useBeaconInfo(beaconUID: string) {
   }, [beaconUID]);
 
   const beaconInfo = {
-    uid: beacInfo?.uid ?? null,
-    alias: beacInfo?.alias ?? null,
-    satelliteUID: beacInfo?.satellite_uid ?? null,
-    beaconType: beacInfo?.beacon_type ?? null,
-    sendMode: beacInfo?.send_mode ?? null
+    uid: bInfo?.uid ?? null,
+    alias: bInfo?.alias ?? null,
+    satelliteUID: bInfo?.satellite_uid ?? null,
+    beaconType: bInfo?.beacon_type ?? null,
+    sendMode: bInfo?.send_mode ?? null
   };
 
   return beaconInfo;

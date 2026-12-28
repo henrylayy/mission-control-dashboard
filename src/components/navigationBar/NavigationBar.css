@@ -1,5 +1,3 @@
-/* NOTE : to add transitions + fill of button boxes when associated pages have been created */
-
 .navBar {
   background-color: #3A312A;
   width: 100%;
@@ -42,6 +40,11 @@
 .navBarMessageButton:hover {
   border-color: #B5AA9E;
   border-width: 2px;
+}
+
+.navBarDashboardButton.active,
+.navBarMessageButton.active {
+  background-color: #1E1A17;
 }
 
 .navBarDashboardButton,

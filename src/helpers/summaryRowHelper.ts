@@ -30,8 +30,6 @@ export function satelliteCardInit(satelliteInfo: SummaryRowComp["satelliteInfo"]
 }
 
 // HELPER FUNCTION : initalises `Alert Card` in Summary Row
-// Includes warning + critical state to determine numAlerts
-// can cross relation with stateHelper.ts LATER
 export function alertCardInit(telemetry: HealthRowItems["telemetry"]): SummaryCardComp {
   let numAlerts: number = 0;
 

@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { formatBeaconState, connectionLabelState } from "../../utils/stateHelpers";
+import { formatBeaconState, connectionLabelState } from "../../helpers/telemetryStateHelper";
 import { type BeaconSelect } from "../../api/queries";
 import "./StatusHeader.css";
 

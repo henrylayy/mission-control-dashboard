@@ -3,7 +3,7 @@ import { BatteryCard, type BatteryCardComp } from "./battery/BatteryCard";
 import { LatencyCard, type LatencyCardComp } from "./latency/LatencyCard";
 import { SignalCard, type SignalCardComp } from "./signal/SignalCard";
 import { TemperatureCard, type TemperatureCardComp } from "./temperature/TemperatureCard";
-import { formatBatteryState, formatLatencyState, formatSignalState, formatTemperatureState, type ComponentStatus } from "../../../utils/stateHelpers"
+import { formatBatteryState, formatLatencyState, formatSignalState, formatTemperatureState, type ComponentStatus } from "../../../helpers/telemetryStateHelper"
 import "./HealthCard.css";
 
 type HealthCardComp = {
@@ -27,7 +27,7 @@ export function HealthCard({ title, children } : HealthCardComp) {
   )
 }
 
-// HELPER FUNCTION
+// HELPER FUNCTION : formats the state message + colour of each card
 function formatHealthState(children: React.ReactNode) : ComponentStatus {
   const unknownState: ComponentStatus = { state: "UNKNOWN", stateColour: "state-unknown" };
 

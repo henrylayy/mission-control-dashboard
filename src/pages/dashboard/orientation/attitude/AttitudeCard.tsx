@@ -1,4 +1,4 @@
-import { formatCRCState } from "../../../../utils/stateHelpers";
+import { formatCRCState } from "../../../../helpers/telemetryStateHelper";
 import "./AttitudeCard.css";
 
 export type AttitudeCardComp = {

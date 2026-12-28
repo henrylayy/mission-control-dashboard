@@ -1,4 +1,4 @@
-import { formatMessageState } from "../../../utils/stateHelpers";
+import { formatMessageState } from "../../../helpers/telemetryStateHelper";
 import "./MessageStreamLine.css";
 
 export type MessageLineComp = {

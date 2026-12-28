@@ -7,7 +7,7 @@ Please ensure that you have the following installed :
 - [NodeJS](https://nodejs.org/)
 - [NPM (Node Package Manager)](https://www.npmjs.com/)
 
-## 🚀 Installation Guide
+## 🚀 Setup Guide
 
 ### 1. Clone the repository
 ```
@@ -20,20 +20,53 @@ npm install
 ```
 
 ### 3. Configure environment variables
-Create a `.env` file in the root directory of the project and add the following environment variables. Ensure that you have changed `<API_KEY_HERE>` with your API key.
+Create a `.env` file in the root directory of the project and add the following environment variables. Ensure that you have changed `<YOUR_API_KEY_HERE>` with your API key. (an example file is also provided in the root directory as `.env.example`).
 ```
 VITE_AUTH_URL=/auth-api
 VITE_GRAPHQL_URL=https://api-demo.beacon.ant61.com/v1/graphql
-VITE_API_KEY=<API_KEY_HERE>
+VITE_API_KEY=<YOUR_API_KEY_HERE>
 ```
 
 ### 3. Start the application
 You can start the application by running :
-```
-npm run dev
-```
+
+<div align="center">
+
+| Command | Description |
+| :---: | :---: |
+| `npm run dev` | Starts local dev server with hot reload |
+| `npm run build` | Creates a production build in `dist/` directory |
+| `npm run preview` | Starts production build locally (need to run `npm run build` first) |
+
+</div>
+
+**Recommended for Review :** Run `npm run build` followed by `npm run preview` to view the production build.
+
+However, simply launching the application with run `npm run dev` will function the same but *Vite Dev. Tool Dock* may be visible in the bottom left of the page.
 
 ## 📄 License
 This project utilises [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0.html).
 
 Any utilisation of ANT61's logo throughout this project has been authorised by ANT61 (see copy of [authorisation email (PDF)](docs/ant61-authorisation.pdf)). Please note that any "blacked out" areas are for privacy reasons.
+
+## 📁 Project Structure
+```text
+telemetry-dashboard/
+├── 📁 docs/                  # Documentation and images
+├── 📁 public/                # Contains logo + favicon files
+├── 📁 src/                   # Project source code
+│    ├── 📁 api/              # GraphQL -> authentication + API operations
+│    ├── 📁 components/       # Shared UI elements
+│    ├── 📁 helpers/          # Helper functions
+│    ├── 📁 hooks/            # API hooks
+│    ├── 📁 pages/            # Dashboard & Message Page
+│    ├── 📄 App.tsx           # Base application component + routing
+│    ├── 📄 index.css         # Global styles
+│    └── 📄 main.tsx          # Application entry point
+├── 📄 .env.example           # Sample environment variables
+├── 📄 index.html             # HTML template
+├── 📄 LICENSE                # Apache 2.0 license
+├── 📄 package.json           # Project dependencies
+├── 📄 README.md              # Project overview + setup guide
+└── 📄 vite.config.ts         # Vite configuration
+```

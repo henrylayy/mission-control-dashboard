@@ -1,11 +1,11 @@
 import { useEffect, useState } from "react";
 import { formatBeaconState, connectionLabelState } from "../../helpers/telemetryStateHelper";
-import { type BeaconSelect } from "../../api/queries";
+import { type BeaconList } from "../../api/queries";
 import "./StatusHeader.css";
 
 type StatusHeaderComp = {
   pageName: string,
-  beaconList: BeaconSelect[],
+  beaconList: BeaconList[],
   selectedBeacon: string | null,
   setSelectedBeacon: (beaconUID: string) => void,
   beaconState: string,

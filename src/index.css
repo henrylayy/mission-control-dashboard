@@ -10,6 +10,10 @@
   --state-yellow: #AFA074;
   --state-red: #AE7373;
   --state-unknown: #919191;
+
+  /* Card Colours */
+  --card-bg-colour: #2B2520;
+  --card-border-colour: #3A312A;
   
   /* Font */
   --font-main: Inter, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;

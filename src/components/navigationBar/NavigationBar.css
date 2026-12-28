@@ -38,13 +38,14 @@
 
 .navBarDashboardButton:hover,
 .navBarMessageButton:hover {
-  border-color: #B5AA9E;
+  border-color: #E6DFD5;
   border-width: 2px;
 }
 
 .navBarDashboardButton.active,
 .navBarMessageButton.active {
-  background-color: #1E1A17;
+  background-color: #E6DFD5;
+  color: #26231F;
 }
 
 .navBarDashboardButton,

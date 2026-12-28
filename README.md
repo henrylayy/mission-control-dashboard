@@ -20,11 +20,11 @@ npm install
 ```
 
 ### 3. Configure environment variables
-Create a `.env` file in the root directory of the project and add the following environment variables. Ensure that you have changed `<API_KEY_HERE>` with your API key.
+Create a `.env` file in the root directory of the project and add the following environment variables. Ensure that you have changed `<YOUR_API_KEY_HERE>` with your API key. (an example file is also provided in the root directory as `.env.example`).
 ```
 VITE_AUTH_URL=/auth-api
 VITE_GRAPHQL_URL=https://api-demo.beacon.ant61.com/v1/graphql
-VITE_API_KEY=<API_KEY_HERE>
+VITE_API_KEY=<YOUR_API_KEY_HERE>
 ```
 
 ### 3. Start the application

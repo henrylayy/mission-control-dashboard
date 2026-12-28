@@ -3,7 +3,7 @@ import { NavigationBar } from "./components/navigationBar/NavigationBar";
 import { DashboardPage } from "./pages/dashboard/DashboardPage";
 import { MessagePage } from "./pages/message/MessagePage";
 import { StatusHeader } from "./components/statusHeader/StatusHeader";
-import { useBeaconInfo, useBeaconSelect } from "./hooks/useBeacon";
+import { useBeaconInfo, useBeaconList } from "./hooks/useBeacon";
 import { useStatusTelemetry } from "./hooks/useTelemetry";
 import { useMessage } from "./hooks/useMessage";
 
@@ -11,7 +11,7 @@ function App() {
   const [page, setPage] = useState('dashboard');
   const [selectedBeacon, setSelectedBeacon] = useState("");
 
-  const beaconList = useBeaconSelect();
+  const beaconList = useBeaconList();
   const activeBeaconUID = selectedBeacon || beaconList[0]?.uid || "";
 
   // Beacon Information needed for Dashboard Page + Status Telemetry for Header

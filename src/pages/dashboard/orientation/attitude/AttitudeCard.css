@@ -1,19 +1,11 @@
-.attitudeCard {
-  background-color: #2B2520;
-  border-style: solid;
-  border-color: #3A312A;
-  border-width: 1px;
-  border-radius: 20px;
-  height: auto;
-  width: auto;
-  padding: 20px 25px;
-  font-family: var(--font-main);
-}
-
 .attitudeCard h1 {
   color: #A89F96;
   font-size: medium;
   margin: 0;
+}
+
+.attitudeCard hr {
+  opacity: 50%;
 }
 
 .attitudeCardRow {

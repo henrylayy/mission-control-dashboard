@@ -1,12 +1,12 @@
 .sendMessageCard {
-  background-color: #2B2520;
+  background-color: var(--card-bg-colour);
   border-style: solid;
-  border-color: #3A312A;
+  border-color: var(--card-border-colour);
   border-width: 1px;
   border-radius: 20px;
   height: auto;
   width: auto;
-  padding: 20px 20px;
+  padding: 20px 25px;
   font-family: var(--font-main);
   margin: 0 15px 15px;
 }

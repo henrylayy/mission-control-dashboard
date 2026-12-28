@@ -1,14 +1,14 @@
 import "./BatteryCard.css";
 
-export type BatteryCardComp = {
-  charging: boolean | null,
-  batteryPercent: number | null
-}
-
 declare module "react" {
   interface CSSProperties {
     "--circle-rotation": number;
   }
+}
+
+export type BatteryCardComp = {
+  charging: boolean | null,
+  batteryPercent: number | null
 }
 
 export function BatteryCard({ charging, batteryPercent } : BatteryCardComp) {

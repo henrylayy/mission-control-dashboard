@@ -1,3 +1,4 @@
+import { formatSignalState } from "../../../../helpers/telemetryStateHelper";
 import "./SignalCard.css";
 
 export type SignalCardComp = {
@@ -5,7 +6,7 @@ export type SignalCardComp = {
 }
 
 export function SignalCard({ signalTime } : SignalCardComp) {
-  const barColour = signalBarColour(signalTime);
+  const barColour = formatSignalState({ signalTime });
 
   return (
     <div title="Signal">
@@ -30,30 +31,4 @@ export function SignalCard({ signalTime } : SignalCardComp) {
       </div>
     </div>
   )
-}
-
-// MAKE INTO A HELPER FUNCTION LATER - 'HealthCard.tsx' uses as well
-type signalState = {
-  state: string,
-  stateColour: string
-}
-
-function signalBarColour(signalTime: number | null): signalState {
-  let signalState = "unknown";
-  if (signalTime! <= 4) {
-    signalState = "critical"
-  } else if (signalTime! > 4 && signalTime! < 7) {
-    signalState = "warning";
-  } else if (signalTime! >= 7) {
-    signalState = "normal";
-  }
-
-  const possibleStates: Record<string, signalState> = {
-    critical: { state: "CRITICAL", stateColour: "state-critical" },
-    warning: { state: "WARNING", stateColour: "state-warning" },
-    normal: { state: "NORMAL", stateColour: "state-normal" },
-    unknown: { state: "UNKNOWN", stateColour: "state-unknown" }
-  }
-
-  return possibleStates[signalState];
 }

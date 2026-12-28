@@ -39,7 +39,7 @@
   width: 160px;
   height: 160px;
   border-radius: 50%;
-  background: #2B2520;
+  background: var(--card-bg-colour);
   position: absolute;
   left: 50%;
   transform: translateX(-50%);

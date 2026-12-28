@@ -36,4 +36,4 @@ npm run dev
 ## 📄 License
 This project utilises [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0.html).
 
-Any utilisation of ANT61's logo throughout this project has been authorised by ANT61 (see copy of [authorisation email (PDF)](docs/ant61-authorisation.pdf)). Please not that any "blacked out" areas are for privacy reasons.
+Any utilisation of ANT61's logo throughout this project has been authorised by ANT61 (see copy of [authorisation email (PDF)](docs/ant61-authorisation.pdf)). Please note that any "blacked out" areas are for privacy reasons.

@@ -30,7 +30,7 @@ export function AttitudeCard({ acceleration, rotation, orientation, precision, f
   const formattedCRCState = formatCRCState(crc_state);
 
   return (
-    <div className="attitudeCard">
+    <div className="baseCard attitudeCard">
       <h1>Attitude</h1>
       <hr/>
       <div className="attitudeCardRow">

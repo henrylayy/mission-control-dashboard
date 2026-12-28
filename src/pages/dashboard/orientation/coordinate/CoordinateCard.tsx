@@ -10,7 +10,7 @@ export type CoordinateCardComp = {
 
 export function CoordinateCard({ latitude, longitude, altitude, precision, timestamp } : CoordinateCardComp) {
   return (
-    <div className="coordinateCard">
+    <div className="baseCard coordinateCard">
       <h1>Coordinate</h1>
       <hr/>
       <div className="coordinateCardRow">

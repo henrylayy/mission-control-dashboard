@@ -35,3 +35,15 @@ body {
   margin: 0;
   padding: 0;
 }
+
+.baseCard {
+  background-color: var(--card-bg-colour);
+  border-style: solid;
+  border-color: var(--card-border-colour);
+  border-width: 1px;
+  border-radius: 20px;
+  height: auto;
+  width: auto;
+  padding: 20px 25px;
+  font-family: var(--font-main);
+}

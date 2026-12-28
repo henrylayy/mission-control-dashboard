@@ -15,7 +15,7 @@ export function HealthCard({ title, children } : HealthCardComp) {
   const formattedHealthState = formatHealthState(children);
 
   return (
-    <div className="healthCard">
+    <div className="baseCard healthCard">
       <div className="healthCardHeader">
         <h1>{title}</h1>
         <p className={formattedHealthState.stateColour}>{formattedHealthState.state}</p>

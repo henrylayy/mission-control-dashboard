@@ -7,7 +7,7 @@ export type MessagesCollection= {
 
 export function MessageStreamCard({ messages }: MessagesCollection) {
   return (
-    <div className="messageStreamCard">
+    <div className="baseCard messageStreamCard">
       <h1>Message Stream</h1>
       <p className="messageStreamCardDesc">
         Obtains the beacon's 10 most recent messages.

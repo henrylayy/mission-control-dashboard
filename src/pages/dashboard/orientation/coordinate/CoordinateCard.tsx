@@ -1,11 +1,11 @@
 import "./CoordinateCard.css";
 
 export type CoordinateCardComp = {
-  latitude: number,
-  longitude: number,
-  altitude: number,
-  precision: number,
-  timestamp: string
+  latitude: number | null,
+  longitude: number | null,
+  altitude: number | null,
+  precision: number | null,
+  timestamp: string | null
 }
 
 export function CoordinateCard({ latitude, longitude, altitude, precision, timestamp } : CoordinateCardComp) {
@@ -15,27 +15,27 @@ export function CoordinateCard({ latitude, longitude, altitude, precision, times
       <hr/>
       <div className="coordinateCardRow">
         <p className="p1">Latitude</p>
-        <p className="p2">{latitude.toFixed(3)} °</p>
+        <p className="p2">{latitude === null ? "--.---" : latitude.toFixed(3)}°</p>
       </div>
       <hr/>
       <div className="coordinateCardRow">
         <p className="p1">Longitude</p>
-        <p className="p2">{longitude.toFixed(3)} °</p>
+        <p className="p2">{longitude === null ? "--.---" : longitude.toFixed(3)}°</p>
       </div>
       <hr/>
       <div className="coordinateCardRow">
         <p className="p1">Altitude</p>
-        <p className="p2">{altitude} m</p>
+        <p className="p2">{altitude === null ? "--" : altitude} m</p>
       </div>
       <hr/>
       <div className="coordinateCardRow">
         <p className="p1">Precision</p>
-        <p className="p2">± {precision} mm</p>
+        <p className="p2">± {precision === null ? "--" : precision} mm</p>
       </div>
       <hr/>
       <div className="coordinateCardRow">
         <p className="p1">Coordinate Acquired</p>
-        <p className="p2">{new Date(timestamp).toLocaleString("en-AU")}</p>
+        <p className="p2">{timestamp === null ? "DD/MM/YYYY, HH:MM:SS" : new Date(timestamp).toLocaleString("en-AU")}</p>
       </div>
     </div>
   );

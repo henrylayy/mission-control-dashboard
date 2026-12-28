@@ -8,7 +8,7 @@ type StatusHeaderComp = {
   beaconList: BeaconList[],
   selectedBeacon: string | null,
   setSelectedBeacon: (beaconUID: string) => void,
-  beaconState: string,
+  beaconState: string | null,
   lastSeenAt: string | null,
   latestUpdate: number | null,
 }
@@ -16,7 +16,7 @@ type StatusHeaderComp = {
 export function StatusHeader({ pageName, beaconList, selectedBeacon, setSelectedBeacon, beaconState, lastSeenAt, latestUpdate } : StatusHeaderComp) {
   const timeDiff = TimeDiffCalc(latestUpdate); 
   const [label, isConnected] = connectionLabelState(timeDiff);
-  const formattedBeaconState = formatBeaconState(beaconState);
+  const formattedBeaconState = (beaconState === null ? formatBeaconState("unknown") : formatBeaconState(beaconState));
 
   return (
     <div className="statusHeader">

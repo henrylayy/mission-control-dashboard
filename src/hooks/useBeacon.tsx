@@ -31,8 +31,8 @@ export function useBeaconList() {
   }, []);
 
   const beaconUidList = bList.map((b) => ({
-    uid: b?.uid ?? "",
-    alias: b?.alias ?? ""
+    uid: b?.uid ?? null,
+    alias: b?.alias ?? null
   }));
   
   return beaconUidList;

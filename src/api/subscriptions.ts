@@ -2,7 +2,7 @@ import { gqlSubscribe } from "./graphql";
 
 // SUBSCRIPTION : STATUS TELEMETRY
 
-// return value of 'telemetry' variable 
+// alias is kept for debugging tracing
 export type StatusTelemetry = {
   alias: string,
   status: string,

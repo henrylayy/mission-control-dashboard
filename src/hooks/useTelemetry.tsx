@@ -37,8 +37,8 @@ export function useStatusTelemetry(beaconUID: string) {
   }, [beaconUID]);
 
   const statusTelemetry = {
-    beaconName: telemetry?.alias ?? "N/A",
-    beaconState: telemetry?.status ?? "unknown",
+    beaconName: telemetry?.alias ?? null,
+    beaconState: telemetry?.status ?? null,
     lastSeenAt: telemetry?.last_seen_at ?? null,
     latestUpdate: telemetry?.updated_at ?? null
   };
@@ -82,33 +82,33 @@ export function useOrientationTelemetry(beaconUID: string) {
 
   const orientationTelemetry = {
     coordinate: {
-      latitude: telemetry?.location_latitude ?? 0,
-      longitude: telemetry?.location_longitude ?? 0,
-      altitude: telemetry?.location_altitude ?? 0,
-      precision: telemetry?.location_precision ?? 0,
-      timestamp: telemetry?.location_timestamp ?? "--"
+      latitude: telemetry?.location_latitude ?? null,
+      longitude: telemetry?.location_longitude ?? null,
+      altitude: telemetry?.location_altitude ?? null,
+      precision: telemetry?.location_precision ?? null,
+      timestamp: telemetry?.location_timestamp ?? null
     }, 
     attitude: {
       acceleration: {
-        x: telemetry?.imu_acc_x ?? 0,
-        y: telemetry?.imu_acc_y ?? 0,
-        z: telemetry?.imu_acc_z ?? 0
+        x: telemetry?.imu_acc_x ?? null,
+        y: telemetry?.imu_acc_y ?? null,
+        z: telemetry?.imu_acc_z ?? null
       },
       rotation: {
-        x: telemetry?.imu_rot_x ?? 0,
-        y: telemetry?.imu_rot_y ?? 0,
-        z: telemetry?.imu_rot_z ?? 0
+        x: telemetry?.imu_rot_x ?? null,
+        y: telemetry?.imu_rot_y ?? null,
+        z: telemetry?.imu_rot_z ?? null
       },
       orientation: {
-        x: telemetry?.orientation_x ?? 0,
-        y: telemetry?.orientation_y ?? 0
+        x: telemetry?.orientation_x ?? null,
+        y: telemetry?.orientation_y ?? null
       },
       precision: {
-        acceleration: telemetry?.imu_acc_precision ?? 0,
-        rotation: telemetry?.imu_rot_precision ?? 0,
-        orientation: telemetry?.orientation_precision ?? 0
+        acceleration: telemetry?.imu_acc_precision ?? null,
+        rotation: telemetry?.imu_rot_precision ?? null,
+        orientation: telemetry?.orientation_precision ?? null
       },
-      firmware: telemetry?.firmware_version || "N/A",
+      firmware: telemetry?.firmware_version || null,
       crc_state: telemetry?.crc_verified ?? null
     }
   };

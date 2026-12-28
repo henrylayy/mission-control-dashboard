@@ -16,6 +16,10 @@
   margin: 0;
 }
 
+.attitudeCard hr {
+  opacity: 50%;
+}
+
 .attitudeCardRow {
   display: flex;
   justify-content: space-between;

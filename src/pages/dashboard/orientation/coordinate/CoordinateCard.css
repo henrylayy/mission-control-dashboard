@@ -16,6 +16,10 @@
   margin: 0;
 }
 
+.coordinateCard hr {
+  opacity: 50%;
+}
+
 .coordinateCardRow {
   display: flex;
   justify-content: space-between;

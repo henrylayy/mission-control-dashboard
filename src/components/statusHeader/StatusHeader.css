@@ -78,7 +78,8 @@
   border-color: #3A312A;
   border-width: 1px;
   border-radius: 5px;
-  font-size: 12.5px;
+  font-size: 12px;
+  font-weight: bold;
 }
 
 .statusHeaderBot .p2 {

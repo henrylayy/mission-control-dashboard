@@ -27,7 +27,7 @@
 .healthCardHeader h1 {
   font-size: 16px;
   color: #A89F96;
-  font-weight: 500;
+  font-weight: bold;
 }
 
 .healthCardHeader .state-batt-charged,

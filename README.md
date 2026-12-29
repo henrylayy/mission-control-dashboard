@@ -59,7 +59,7 @@ telemetry-dashboard/
 │    ├── 📁 components/       # Shared UI elements
 │    ├── 📁 helpers/          # Helper functions
 │    ├── 📁 hooks/            # API hooks
-│    ├── 📁 pages/            # Dashboard & Message Page
+│    ├── 📁 pages/            # Overview & Message Page
 │    ├── 📄 App.tsx           # Base application component + routing
 │    ├── 📄 index.css         # Global styles
 │    └── 📄 main.tsx          # Application entry point

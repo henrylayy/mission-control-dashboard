@@ -8,7 +8,7 @@ type NavigationBarComp = {
 }
 
 export function NavigationBar({ setPage }: NavigationBarComp) {
-  const [activePage, setActivePage] = useState("dashboard");
+  const [activePage, setActivePage] = useState("overview");
 
   return (
     <header className="navBar">
@@ -17,13 +17,13 @@ export function NavigationBar({ setPage }: NavigationBarComp) {
           <button
             type="button"
             onClick={() => {
-              setPage("dashboard"); 
-              setActivePage("dashboard");
+              setPage("overview"); 
+              setActivePage("overview");
             }}
-            className={`navBarDashboardButton ${activePage === "dashboard" ? "active" : ""}`}
+            className={`navBarOverviewButton ${activePage === "overview" ? "active" : ""}`}
           >
-            <IoGridOutline className="dashboardButtonIcon"></IoGridOutline>
-            <span>Dashboard</span>
+            <IoGridOutline className="overviewButtonIcon"></IoGridOutline>
+            <span>Overview</span>
           </button>
           <button 
             type="button"

@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { NavigationBar } from "./components/navigationBar/NavigationBar";
-import { DashboardPage } from "./pages/dashboard/DashboardPage";
+import { OverviewPage } from "./pages/overview/OverviewPage";
 import { MessagePage } from "./pages/message/MessagePage";
 import { StatusHeader } from "./components/statusHeader/StatusHeader";
 import { useBeaconInfo, useBeaconList } from "./hooks/useBeacon";
@@ -8,13 +8,13 @@ import { useStatusTelemetry } from "./hooks/useTelemetry";
 import { useMessage } from "./hooks/useMessage";
 
 function App() {
-  const [page, setPage] = useState('dashboard');
+  const [page, setPage] = useState("overview");
   const [selectedBeacon, setSelectedBeacon] = useState("");
 
   const beaconList = useBeaconList();
   const activeBeaconUID = selectedBeacon || beaconList[0]?.uid || "";
 
-  // Beacon Information needed for Dashboard Page + Status Telemetry for Header
+  // Beacon Information needed for Overview Page + Status Telemetry for Header
   const beaconInfo = useBeaconInfo(activeBeaconUID);
   const beaconAlias = beaconInfo?.alias ?? "";
   
@@ -26,16 +26,16 @@ function App() {
     <main>
       <NavigationBar setPage={setPage} />
       <StatusHeader 
-        pageName={page === "dashboard" ? "Dashboard" : "Message"} 
+        pageName={page === "overview" ? "Overview" : "Message"} 
         beaconList={beaconList}
         selectedBeacon={activeBeaconUID}
         setSelectedBeacon={setSelectedBeacon}
         {...statusTelemetry}
       />
       <div hidden={page === "message"}>
-        <DashboardPage beaconInfo={beaconInfo} messageStream={messageStream}/>
+        <OverviewPage beaconInfo={beaconInfo} messageStream={messageStream}/>
       </div>
-      <div hidden={page === "dashboard"}>
+      <div hidden={page === "overview"}>
         <MessagePage beaconUID={activeBeaconUID} messageStream={messageStream}/>
       </div>
     </main>

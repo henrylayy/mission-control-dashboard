@@ -5,7 +5,7 @@ import { useOrientationTelemetry, useHealthTelemetry } from "../../hooks/useTele
 import { useSatelliteInfo } from "../../hooks/useSatellite";
 import type { MessageLineComp } from "../message/messageStream/MessageStreamLine";
 
-export type DashboardPageComp = {
+export type OverviewPageComp = {
   beaconInfo: {
     uid: string | null,
     alias: string | null,
@@ -16,7 +16,7 @@ export type DashboardPageComp = {
   messageStream: MessageLineComp[] | undefined
 }
 
-export function DashboardPage({ beaconInfo, messageStream }: DashboardPageComp) {
+export function OverviewPage({ beaconInfo, messageStream }: OverviewPageComp) {
   const healthTelemetry = useHealthTelemetry(beaconInfo.uid ?? "");
   const orientationTelemetry = useOrientationTelemetry(beaconInfo.uid ?? "");
   

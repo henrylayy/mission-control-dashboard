@@ -1,6 +1,6 @@
-import { type SummaryCardComp } from "../pages/dashboard/summary/SummaryCard";
-import { type SummaryRowComp } from "../pages/dashboard/summary/SummaryRow";
-import { type HealthRowItems } from "../pages/dashboard/health/HealthRow";
+import { type SummaryCardComp } from "../pages/overview/summary/SummaryCard";
+import { type SummaryRowComp } from "../pages/overview/summary/SummaryRow";
+import { type HealthRowItems } from "../pages/overview/health/HealthRow";
 import { type MessagesCollection } from "../pages/message/messageStream/MessageStreamCard";
 
 // HELPER FUNCTION : initialises 'Beacon Information Card' in Summary Row

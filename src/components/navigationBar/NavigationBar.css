@@ -36,19 +36,19 @@
   padding-right: 10px;
 }
 
-.navBarDashboardButton:hover,
+.navBarOverviewButton:hover,
 .navBarMessageButton:hover {
   border-color: #E6DFD5;
   border-width: 2px;
 }
 
-.navBarDashboardButton.active,
+.navBarOverviewButton.active,
 .navBarMessageButton.active {
   background-color: #E6DFD5;
   color: #26231F;
 }
 
-.navBarDashboardButton,
+.navBarOverviewButton,
 .navBarMessageButton {
   display: inline-flex;
   align-items: center;
@@ -66,7 +66,7 @@
   transition: background-color 0.15s, color 0.15s, border-color 0.15s;
 }
 
-.dashboardButtonIcon,
+.overviewButtonIcon,
 .messageButtonIcon {
   width: 18px;
   height: 18px;

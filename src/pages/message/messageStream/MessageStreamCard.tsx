@@ -15,7 +15,7 @@ export function MessageStreamCard({ messages }: MessagesCollection) {
         Downstream message/s start and load from the right.
       </p>
       <div className="messageStreamCardHeadings">
-        <p>Message ID</p>
+        <p>Customer Message ID</p>
         <p>Direction</p>
         <p>Mission Control</p>
         <p>ANT61 Cloud</p>

@@ -23,7 +23,6 @@ export function useSendMessage() {
     try {
       const { token } = await fetchJWT();
       const data = (await mutateMessageString(token, payloadStr, beaconUID)) as RawSendMessage;
-      console.log("Sent Message response:", data);
 
       // null case would hit useEffect and do nothing
       setMessage(data?.insert_message?.returning?.[0] ?? null);

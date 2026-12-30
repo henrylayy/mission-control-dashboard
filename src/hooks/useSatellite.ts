@@ -24,7 +24,6 @@ export function useSatelliteInfo(satelliteUID: string) {
         if (cancelled) return;
 
         const data: RawSatelliteInfo = (await querySatelliteInfo(token, satelliteUID)) as RawSatelliteInfo;
-        console.log("Satellite Info Data:", data);
         setSatInfo(data.satellite[0]);
       } catch (err) {
         if (!cancelled) {

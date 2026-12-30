@@ -18,7 +18,6 @@ export function useMessage(beaconAlias: string) {
         if (cancelled) return;
         
         stop = subscribeToMessages(token, (data) => {
-          console.log("Message data:", data);
           setTelemetry(data.message);
         }, beaconAlias
       );

@@ -14,7 +14,6 @@ export function useBeaconList() {
         if (cancelled) return;
 
         const data = (await queryBeaconList(token)) as RawBeaconList;
-        console.log("Beacon List:", data);
         setBList(data.beacon);
       } catch (err) {
         if (!cancelled) {
@@ -51,7 +50,6 @@ export function useBeaconInfo(beaconUID: string) {
         if (cancelled) return;
 
         const data: RawBeaconInfo = (await queryBeaconInfo(token, beaconUID)) as RawBeaconInfo;
-        console.log("Selected Beacon:", data);
         setBInfo(data.beacon[0]);
       } catch (err) {
         if (!cancelled) {

@@ -17,7 +17,6 @@ export function useStatusTelemetry(beaconUID: string) {
         if (cancelled) return;
         
         stop = subscribeToStatusTelemetry(token, (data) => {
-          console.log("Status Telemetry data:", data);
           setTelemetry(data.beacon[0]);
         }, beaconUID
       );
@@ -61,7 +60,6 @@ export function useOrientationTelemetry(beaconUID: string) {
         if (cancelled) return;
         
         stop = subscribeToOrientationTelemetry(token, (data) => {
-          console.log("Orientation Telemetry data:", data);
           setTelemetry(data.beacon_telemetry_message[0]);
         }, beaconUID
       );
@@ -131,7 +129,6 @@ export function useHealthTelemetry(beaconUID: string) {
         if (cancelled) return;
         
         stop = subscribeToHealthTelemetry(token, (data) => {
-          console.log("Health Telemetry data:", data);
           setTelemetry(data.beacon_telemetry_message[0]);
         }, beaconUID
       );

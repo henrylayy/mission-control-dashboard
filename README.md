@@ -12,7 +12,7 @@ Please ensure that you have the following installed :
 ### 1. Clone the repository
 ```
 git clone <repository-URL>
-cd telemetry-dashboard
+cd mission-control-dashboard
 ```
 ### 2. Install relevant dependencies
 ```
@@ -20,7 +20,7 @@ npm install
 ```
 
 ### 3. Configure environment variables
-Create a `.env` file in the root directory of the project and add the following environment variables. Ensure that you have changed `<YOUR_API_KEY_HERE>` with your API key. (an example file is also provided in the root directory as `.env.example`).
+Create a `.env` file in the root directory of the project and add the following environment variables. Ensure that you have changed `<YOUR_API_KEY_HERE>` with your API key. (An example file is also provided in the root directory as `.env.example`).
 ```
 VITE_AUTH_URL=/auth-api
 VITE_GRAPHQL_URL=https://api-demo.beacon.ant61.com/v1/graphql
@@ -47,11 +47,11 @@ However, simply launching the application with run `npm run dev` will function t
 ## 📄 License
 This project utilises [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0.html).
 
-Any utilisation of ANT61's logo throughout this project has been authorised by ANT61 (see copy of [authorisation email (PDF)](docs/ant61-authorisation.pdf)). Please note that any "blacked out" areas are for privacy reasons.
+Any utilisation of ANT61's logo throughout this project has been authorised by ANT61 (see copy of [authorisation email (PDF)](docs/ant61-authorisation.pdf)). Please note that any "blacked-out" areas are for privacy reasons.
 
 ## 📁 Project Structure
-```text
-telemetry-dashboard/
+```
+mission-control-dashboard/
 ├── 📁 docs/                  # Documentation and images
 ├── 📁 public/                # Contains logo + favicon files
 ├── 📁 src/                   # Project source code

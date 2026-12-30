@@ -51,9 +51,9 @@ async function newTokenRequest(): Promise<JWT> {
     }
 
     // unwrap the token so it's readable by TS
-    const currToken: JWT = await response.json();
-    cachedToken = currToken;
-    return currToken;
+    const { token, expiresAt } = await response.json();
+    cachedToken = { token, expiresAt };
+    return cachedToken;
   } finally {
     // token finished fetching -> reset back to null
     pendingToken = null;

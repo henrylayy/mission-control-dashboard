@@ -42,7 +42,7 @@ You can start the application by running :
 
 **Recommended for Review :** Run `npm run build` followed by `npm run preview` to view the production build.
 
-However, simply launching the application with `npm run dev` will function the same, but *Vite Dev. Tool Dock* may appear at the bottom-left corner of the page.
+However, simply launching the application with `npm run dev` will function the same but may load slower. Additionally, *Vite Dev. Tool Dock* may appear at the bottom-left corner of the page.
 
 ## 📄 License
 This project utilises [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0.html).
@@ -73,4 +73,5 @@ mission-control-dashboard/
 
 ## ✏️ Notes
 - For the status badges for the health row (i.e. battery, temperature, latency, and signal) the states `CRITICAL`, `WARNING`, and `NORMAL` were assumed based on research as the specifications did not provide sufficient information to address this.
-
+- As my objective was to create a MVP, the colour palette that the dashboard was inspired by was found online via [X / Twitter](https://x.com/heydamir/status/2127852614994075657). The specific colour palette is called *"Cedar Smoke"* (Attached image of the palette can be seen [here](docs/colour-scheme.jpg)).
+  - The MVP prioritised core functionality over visual refinements.

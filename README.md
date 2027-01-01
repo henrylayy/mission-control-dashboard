@@ -73,4 +73,5 @@ mission-control-dashboard/
 
 ## ✏️ Notes
 - For the status badges for the health row (i.e. battery, temperature, latency, and signal) the states `CRITICAL`, `WARNING`, and `NORMAL` were assumed based on research as the specifications did not provide sufficient information to address this.
-
+- As my objective was to create a MVP, the colour palette that the dashboard was inspired by was found online via [X / Twitter](https://x.com). The specific colour palette is called *"Cedar Smoke"* (Attached image of the palette can be seen [here](docs/colour-scheme.jpg)).
+  - The MVP prioritised core functionality over visual refinements.

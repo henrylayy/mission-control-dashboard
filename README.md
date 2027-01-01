@@ -70,3 +70,7 @@ mission-control-dashboard/
 ├── 📄 README.md              # Project overview + setup guide
 └── 📄 vite.config.ts         # Vite configuration
 ```
+
+## ✏️ Notes
+- For the status badges for the health row (i.e. battery, temperature, latency, and signal) the states `CRITICAL`, `WARNING`, and `NORMAL` were assumed based on research as the specifications did not provide sufficient information to address this.
+

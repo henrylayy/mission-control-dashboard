@@ -42,7 +42,7 @@ You can start the application by running :
 
 **Recommended for Review :** Run `npm run build` followed by `npm run preview` to view the production build.
 
-However, simply launching the application with `npm run dev` will function the same, but *Vite Dev. Tool Dock* may appear at the bottom-left corner of the page.
+However, simply launching the application with `npm run dev` will function the same but may load slower. Additionally, *Vite Dev. Tool Dock* may appear at the bottom-left corner of the page.
 
 ## 📄 License
 This project utilises [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0.html).

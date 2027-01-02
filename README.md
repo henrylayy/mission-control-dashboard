@@ -73,5 +73,7 @@ mission-control-dashboard/
 
 ## ✏️ Notes
 - For the status badges for the health row (i.e. battery, temperature, latency, and signal) the states `CRITICAL`, `WARNING`, and `NORMAL` were assumed based on research as the specifications did not provide sufficient information to address this.
-- As my objective was to create a MVP, the colour palette that the dashboard was inspired by was found online via [X / Twitter](https://x.com/heydamir/status/2127852614994075657). The specific colour palette is called *"Cedar Smoke"* (Attached image of the palette can be seen [here](docs/colour-palette.jpg)).
+- As my objective was to create a MVP, the colour palette that the dashboard was inspired by was found online via [X / Twitter](https://x.com/heydamir/status/2127852614994075657). The colour palette is called *"Cedar Smoke"* (an image of the palette is attached [here](docs/colour-palette.jpg)).
   - The MVP prioritised core functionality over visual refinements.
+- As the API was not delivering any satellite info even if the beacon had a valid satellite UID, I discarded the visualiser row I was planning to implement for the MVP. Despite this removal, you may see a *Satellite Status Card* in the summary row.
+  - This remains as if the API was correctly delivering satellite info; it would allow the operator to distinguish if the beacon is attached to a satellite.
